@@ -1,0 +1,110 @@
+import type { ComponentType } from "react"
+import { notFound } from "next/navigation"
+import { getTranslations } from "next-intl/server"
+import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { buildToolJsonLd } from "@/lib/jsonld-tools"
+import { getAlternates } from "@/lib/hreflang"
+import { getCanonicalUrl } from "@/lib/canonical"
+import JsonLdScript from "@/components/jsonld-script"
+import Breadcrumb from "@/components/breadcrumb"
+import Tips from "@/components/tools/tips"
+import HowTo from "@/components/tools/how-to"
+import About from "@/components/tools/about"
+import FAQ from "@/components/tools/faq"
+import TryOther from "@/components/tools/try-other"
+import { TOOL_PAGE_CONFIGS } from "@/config/tools"
+import type { Metadata } from "next"
+
+const heroImports: Record<string, () => Promise<{ default: ComponentType }>> = {
+  "heic-to-jpg": () =>
+    import("@/components/tools/image-convert/heic-to-jpg/hero"),
+  "heic-to-png": () =>
+    import("@/components/tools/image-convert/heic-to-png/hero"),
+  "heic-to-webp": () =>
+    import("@/components/tools/image-convert/heic-to-webp/hero"),
+}
+
+export async function generateStaticParams() {
+  return Object.keys(TOOL_PAGE_CONFIGS).map((toolId) => ({ toolId }))
+}
+
+export async function generateMetadata({
+  params,
+}: {
+  params: Promise<{ locale: string; toolId: string }>
+}): Promise<Metadata> {
+  const { locale, toolId } = await params
+  const config = TOOL_PAGE_CONFIGS[toolId]
+  if (!config) return { title: "Not Found" }
+
+  const t = await getTranslations({
+    locale,
+    namespace: config.metadataNamespace,
+  })
+  const { env } = await getCloudflareContext({ async: true })
+  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const name = env.NEXT_PUBLIC_APP_FULL_NAME || "File Convert Factory"
+  const toolUrl = `${baseUrl}/${locale}/tools/${toolId}`
+
+  return {
+    title: t("title"),
+    description: t("description"),
+    alternates: {
+      canonical: await getCanonicalUrl(`/tools/${toolId}`, locale),
+      ...(await getAlternates(`/tools/${toolId}`)),
+    },
+    openGraph: {
+      title: t("title"),
+      description: t("description"),
+      url: toolUrl,
+      siteName: name,
+      type: "website",
+      locale,
+      images: [
+        {
+          url: "https://img.file-convert-factory.org/preview.jpg",
+          width: 1200,
+          height: 630,
+          alt: name,
+        },
+      ],
+    },
+    twitter: {
+      card: "summary_large_image",
+      title: t("title"),
+      description: t("description"),
+      images: ["https://img.file-convert-factory.org/preview.jpg"],
+    },
+  }
+}
+
+export default async function ToolPage({
+  params,
+}: {
+  params: Promise<{ locale: string; toolId: string }>
+}) {
+  const { locale, toolId } = await params
+  const config = TOOL_PAGE_CONFIGS[toolId]
+  if (!config) notFound()
+
+  const heroImport = heroImports[toolId]
+  if (!heroImport) notFound()
+
+  const { default: Hero } = await heroImport()
+  const jsonLd = await buildToolJsonLd(toolId, locale)
+
+  return (
+    <>
+      <JsonLdScript data={jsonLd} />
+      <Breadcrumb toolId={toolId} />
+      <Hero />
+      <Tips toolId={toolId} />
+      <TryOther toolId={toolId} />
+      <div className="mt-12 py-12 border-t border-white/[0.04]">
+        <HowTo toolId={toolId} />
+        <About toolId={toolId} />
+        <FAQ toolId={toolId} />
+      </div>
+    </>
+  )
+}

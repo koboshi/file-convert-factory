@@ -1,0 +1,754 @@
+{
+  "home": {
+    "hero": {
+      "badge": "Kostenlos · Schnell · 100% im Browser",
+      "titleLine2": "Kostenloser HEIC-Bildkonverter",
+      "description": "Konvertiere HEIC-Bilder direkt in deinem Browser — keine Uploads, keine Server, kein Warten. Deine Dateien bleiben auf deinem Gerät.",
+      "sourceFormat": "HEIC",
+      "convertNow": "Jetzt konvertieren",
+      "searchShortcutBefore": "oder drück ",
+      "searchShortcutAfter": " zum Suchen"
+    },
+    "features": {
+      "title": "Funktionen",
+      "privacy": {
+        "title": "100% privat",
+        "description": "Deine Dateien verlassen nie dein Gerät. Alle Konvertierungen laufen lokal im Browser — kein Upload, keine Server, keine Logs."
+      },
+      "frictionless": {
+        "title": "Kein Aufwand",
+        "description": "Kein Account, kein Wasserzeichen, keine Limits. Datei rein, konvertieren, herunterladen. Das ist der ganze Ablauf."
+      },
+      "speed": {
+        "title": "Blitzschnell",
+        "description": "WebAssembly-Processing mit nahezu nativer Geschwindigkeit. Keine Server-Roundtrips, keine Warteschlangen, kein Warten."
+      }
+    },
+    "recentTools": {
+      "title": "Zuletzt genutzt"
+    },
+    "popularTools": {
+      "title": "Beliebte Tools"
+    },
+    "allTools": {
+      "viewAll": "Alle Tools anzeigen",
+      "title": "Alle Tools"
+    },
+    "whyChoose": {
+      "title": "Warum",
+      "quality": {
+        "title": "Originalqualität bleibt erhalten",
+        "description": "Jede Konvertierung behält die originale Auflösung und Farbgenauigkeit. Keine versteckte Kompression, kein Qualitätsverlust."
+      },
+      "install": {
+        "title": "Keine Software nötig",
+        "description": "Dein Browser reicht völlig. Keine Herunterladens, keine Installer, keine Plugins -- Seite öffnen und konvertieren."
+      },
+      "free": {
+        "title": "Wirklich kostenlos, für immer",
+        "description": "Keine Paywalls, keine Abo-Stufen, keine \"Upgrade für HD\"-Fallen. Jedes Feature ist kostenlos und bleibt das auch."
+      },
+      "focused": {
+        "title": "Klar & fokussiert",
+        "description": "Keine Werbung, keine Popups, kein überladenes Interface. Eine Seite, ein Ziel: Dateien umwandeln und fertig."
+      }
+    },
+    "whatIsHeic": {
+      "title": "Was ist HEIC?",
+      "paragraph1": "HEIC ist seit iOS 11 das Standard-Fotoformat auf jedem iPhone und iPad. Es ist ein Container — kein Kompressionsalgorithmus — basierend auf demselben ISO-Standard wie MP4, mit Bildern, die mittels HEVC (H.265) kodiert sind. Das Ergebnis: Dateigrößen von etwa der Hälfte vergleichbarer JPEGs bei gleicher Bildqualität.",
+      "paragraph2": "Der Kompromiss ist die Kompatibilität. Windows benötigt eine Microsoft Store-Erweiterung, um HEIC-Dateien zu öffnen. Chrome, Firefox und die meisten Android-Geräte unter Version 9 können sie überhaupt nicht anzeigen. Soziale Plattformen, E-Mail-Clients und Druckdienste lehnen das Format routinemäßig ab.",
+      "paragraph3": "Die Konvertierung von HEIC zu JPG, PNG oder WebP löst dies sofort. JPG wird auf jedem Gerät geöffnet. PNG bewahrt Transparenz für Designarbeiten. WebP liefert kleinere Dateien als JPG bei gleicher Qualität. Unser Konverter verarbeitet alle drei direkt in deinem Browser."
+    },
+    "howItWorks": {
+      "title": "So funktioniert es",
+      "steps": [
+        {
+          "title": "Dateien ablegen",
+          "description": "Ziehen Sie Fotos von Ihrem iPhone, der Fotos-App oder dem Dateimanager herein. Sie können mehrere Dateien oder einen ganzen Ordner auswählen. Wir lesen die Dateisignatur jedes Bildes, um zu bestätigen, dass es tatsächlich HEIC ist, bevor wir etwas anderes tun."
+        },
+        {
+          "title": "Format wählen",
+          "description": "Wählen Sie JPG für universelle Kompatibilität, PNG für verlustfreie Qualität mit Transparenz oder WebP für die kleinste Dateigröße. Sie können mehrere Dateien in einem Durchgang verarbeiten."
+        },
+        {
+          "title": "Lokal konvertieren",
+          "description": "Ein WebAssembly-Build von libheif läuft vollständig in Ihrem Browser. Kein Upload, keine Server-Warteschlange, kein Rechenzentrum. Ihre Dateien verlassen niemals Ihr Gerät."
+        },
+        {
+          "title": "Herunterladen",
+          "description": "Speichern Sie einzelne Bilder oder laden Sie alles als ZIP herunter. Die Ausgabe behält die Originalauflösung und Farbgenauigkeit bei. Die Standardqualität beträgt 90% — der Unterschied zur Quelle ist unsichtbar."
+        }
+      ]
+    },
+    "formatComparison": {
+      "title": "Welches Format solltest du wählen?",
+      "summary": "JPG ist die sichere Standardeinstellung. PNG ist das Richtige, wenn du pixelperfekte Qualität oder Transparenz brauchst. WebP ist die moderne Wahl für jeden digitalen Anwendungsfall, bei dem die Dateigröße wichtig ist. Alle drei werden aus derselben HEIC-Quelle ohne Server-Roundtrip generiert.",
+      "table": {
+        "headers": [
+          "Format",
+          "Kompression",
+          "Transparenz",
+          "Am besten geeignet für"
+        ],
+        "rows": [
+          [
+            "JPG",
+            "Verlustbehaftet",
+            "Nein",
+            "Teilen, Drucken, soziale Medien — überall öffnbar"
+          ],
+          [
+            "PNG",
+            "Verlustfrei",
+            "Ja",
+            "Design, Bearbeitung, Archivierung — keine Qualitätsverluste"
+          ],
+          [
+            "WebP",
+            "Verlustbehaftet",
+            "Ja",
+            "Websites, Apps, Speicher — 25-35% kleiner als JPG"
+          ]
+        ]
+      }
+    },
+    "homeFaq": {
+      "title": "Häufig gestellte Fragen",
+      "items": [
+        {
+          "question": "Ist das wirklich kostenlos?",
+          "answer": "Ja. Kein Account, keine Kreditkarte, keine Nutzungsbegrenzung. Der Konverter läuft in deinem Browser mit Open-Source-Software. Wir verstecken keine Features hinter einer Paywall."
+        },
+        {
+          "question": "Werden meine Dateien auf einen Server hochgeladen?",
+          "answer": "Nein. Die gesamte Konvertierung findet in deinem Browser via WebAssembly statt. Deine Fotos verlassen dein Gerät nie. Wir können sie weder sehen, speichern noch teilen — das ist so konzipiert."
+        },
+        {
+          "question": "Wie ist die Ausgabequalität?",
+          "answer": "JPG hat standardmäßig 90% Qualität bei der Originalauflösung. PNG ist pixelperfekt verlustfrei. WebP entspricht der JPG-Qualität bei kleinerer Dateigröße. Sie können den JPG-Qualitätsregler anpassen, wenn Sie kleinere Dateien benötigen."
+        },
+        {
+          "question": "Kann ich mehrere Dateien auf einmal konvertieren?",
+          "answer": "Ja. Zieh einen Ordner rein oder wähl mehrere Dateien aus. Das Tool reiht sie in die Warteschlange und konvertiert sie nacheinander. Du kannst einzelne Ergebnisse oder alles als ZIP-Archiv herunterladen."
+        }
+      ]
+    }
+  },
+  "demo": {
+    "title": "HEIC to JPG Demo",
+    "selectFile": "HEIC-Datei auswählen",
+    "converting": "Wird konvertiert...",
+    "downloadJpg": "JPG herunterladen",
+    "error": {
+      "jpeg": "Die hochgeladene Datei ist bereits im JPEG-Format, keine Konvertierung nötig",
+      "png": "Die hochgeladene Datei ist bereits im PNG-Format",
+      "webp": "Die hochgeladene Datei ist bereits im WebP-Format",
+      "unknown": "Format nicht erkannt. Stell sicher, dass es ein gültiges HEIC-Bild ist",
+      "conversionFailed": "Konvertierung fehlgeschlagen. Die Datei ist möglicherweise beschädigt oder das Format wird nicht unterstützt"
+    }
+  },
+  "header": {
+    "search": "Suchen",
+    "searchPlaceholder": "Tools suchen...",
+    "noResults": "Keine Ergebnisse gefunden",
+    "status": "Online",
+    "menu": "Menü umschalten",
+    "searchAria": "Tools suchen",
+    "chooseLanguage": "Sprache wählen",
+    "blog": "Blog",
+    "navigate": "Navigieren",
+    "open": "Öffnen",
+    "jump": "Springen",
+    "menuTitle": "Menü",
+    "closeMenu": "Menü schließen"
+  },
+  "sidebar": {
+    "home": "Startseite",
+    "blog": "Blog",
+    "proTipTitle": "Pro-Tipp",
+    "proTipTextBefore": "Drück ",
+    "proTipTextAfter": ", um schnell zu suchen und zu einem Tool zu springen.",
+    "categories": {
+      "imageConversion": "Bild konvertieren"
+    },
+    "tools": {
+      "heicToJpg": "Batch HEIC to JPG",
+      "heicToJpgDesc": "HEIC-Format in JPG-Format umwandeln",
+      "heicToPng": "Batch HEIC to PNG",
+      "heicToPngDesc": "HEIC-Format in PNG-Format umwandeln",
+      "heicToWebp": "Batch HEIC to WebP",
+      "heicToWebpDesc": "HEIC-Format in WebP-Format umwandeln"
+    }
+  },
+  "howTo": {
+    "title": "So geht's",
+    "tools": {
+      "heicToJpg": {
+        "heading": "HEIC in JPG umwandeln",
+        "steps": [
+          {
+            "title": "HEIC-Dateien ablegen",
+            "description": "Zieh Fotos von deinem iPhone oder Computer hierher, oder klick zum Durchsuchen. Wir nehmen mehrere Dateien auf einmal."
+          },
+          {
+            "title": "Sofort konvertieren",
+            "description": "Das Tool läuft komplett in deinem Browser. Kein Upload, kein Warten, keine Server-Warteschlange."
+          },
+          {
+            "title": "JPG herunterladen",
+            "description": "JPG herunterladen — universell auf jedem Gerät. Nutz den Qualitätsregler, um Größe und Qualität abzuwägen."
+          }
+        ]
+      },
+      "heicToPng": {
+        "heading": "HEIC in PNG umwandeln",
+        "steps": [
+          {
+            "title": "HEIC-Dateien ablegen",
+            "description": "Zieh Fotos von deinem iPhone oder Computer hierher, oder klick zum Durchsuchen. Wir nehmen mehrere Dateien auf einmal."
+          },
+          {
+            "title": "Sofort konvertieren",
+            "description": "Das Tool läuft komplett in deinem Browser. Kein Upload, kein Warten, keine Server-Warteschlange."
+          },
+          {
+            "title": "PNG herunterladen",
+            "description": "PNG herunterladen — verlustfrei mit erhaltener Transparenz. Ideal für Bearbeitung, Design und Archivierung."
+          }
+        ]
+      },
+      "heicToWebp": {
+        "heading": "HEIC in WebP umwandeln",
+        "steps": [
+          {
+            "title": "HEIC-Dateien ablegen",
+            "description": "Zieh Fotos von deinem iPhone oder Computer hierher, oder klick zum Durchsuchen. Wir nehmen mehrere Dateien auf einmal."
+          },
+          {
+            "title": "Sofort konvertieren",
+            "description": "Das Tool läuft komplett in deinem Browser. Kein Upload, kein Warten, keine Server-Warteschlange."
+          },
+          {
+            "title": "WebP herunterladen",
+            "description": "WebP herunterladen — kleiner als JPG bei gleicher Qualität. Perfekt für Websites und Apps."
+          }
+        ]
+      }
+    }
+  },
+  "about": {
+    "title": "Info",
+    "tools": {
+      "heicToJpg": {
+        "heading": "Über HEIC to JPG",
+        "paragraphs": [
+          "HEIC ist Apples Standard-Fotoformat seit iOS 11. Es komprimiert Bilder auf halbe Dateigröße im Vergleich zu JPG bei gleicher Bildqualität. Der Nachteil: die meisten Windows-PCs, Android-Geräte, Webplattformen und ältere Apps können es nicht öffnen.",
+          "Dieses Tool wandelt HEIC-Dateien direkt in deinem Browser in JPG um. Deine Fotos verlassen nie dein Gerät — die Konvertierung läuft lokal mit WebAssembly. Keine Upload-Warteschlange, keine Server-Verarbeitung, kein Datenschutzrisiko.",
+          "Die Ausgabe behält volle Auflösung und Farbgenauigkeit. Bei der Standardqualität von 90% ist der Unterschied zum Original mit bloßem Auge nicht erkennbar. JPG öffnet sich auf jedem Gerät ohne Zusatzsoftware — keine versteckte Kompression, kein Wasserzeichen, kein Limit."
+        ]
+      },
+      "heicToPng": {
+        "heading": "Über HEIC to PNG",
+        "paragraphs": [
+          "HEIC ist Apples Standard-Fotoformat seit iOS 11. Es komprimiert Bilder auf halbe Dateigröße im Vergleich zu JPG bei gleicher Bildqualität. Der Nachteil: die meisten Windows-PCs, Android-Geräte, Webplattformen und ältere Apps können es nicht öffnen.",
+          "Dieses Tool wandelt HEIC-Dateien direkt in deinem Browser in PNG um. PNG ist ein verlustfreies Format mit Transparenz-Unterstützung, ideal für Design, Bearbeitung und Archivierung. Deine Fotos verlassen nie dein Gerät — die Konvertierung läuft lokal mit WebAssembly.",
+          "Die Ausgabe ist pixelgenau: volle Auflösung, exakte Farben und erhaltene Transparenz. PNG nutzt verlustfreie Kompression, also wird nichts weggeworfen. Ideal für Design-Pipelines und Archivierung — kein Wasserzeichen, kein Limit."
+        ]
+      },
+      "heicToWebp": {
+        "heading": "Über HEIC to WebP",
+        "paragraphs": [
+          "HEIC ist Apples Standard-Fotoformat seit iOS 11. Es komprimiert Bilder auf halbe Dateigröße im Vergleich zu JPG bei gleicher Bildqualität. Der Nachteil: die meisten Windows-PCs, Android-Geräte, Webplattformen und ältere Apps können es nicht öffnen.",
+          "Dieses Tool wandelt HEIC-Dateien direkt in deinem Browser in WebP um. WebP ist ein modernes Bildformat von Google mit besserer Kompression als JPG und PNG. Deine Fotos verlassen nie dein Gerät — die Konvertierung läuft lokal mit WebAssembly.",
+          "Die Ausgabe entspricht dem Original in Auflösung und Farbe, aber mit 25–35% kleinerer Dateigröße als vergleichbares JPG. Jeder moderne Browser unterstützt es nativ — kein Plugin nötig, kein Wasserzeichen, kein Limit."
+        ]
+      }
+    }
+  },
+  "tryOther": {
+    "title": "Weiter damit"
+  },
+  "faq": {
+    "title": "Häufig gestellte Fragen",
+    "tools": {
+      "heicToJpg": [
+        {
+          "question": "Was ist HEIC und warum muss ich es umwandeln?",
+          "answer": "HEIC ist Apples Standard-Fotoformat auf iPhone und iPad. Es spart Speicherplatz, wird aber von vielen Apps, Websites und älteren Geräten nicht unterstützt. Die Umwandlung in JPG macht deine Fotos universell kompatibel."
+        },
+        {
+          "question": "Was ist das JPG-Format?",
+          "answer": "JPG (oder JPEG) ist das am weitesten verbreitete Bildformat im Internet. Es nutzt verlustbehaftete Kompression, um Dateigrößen klein zu halten und dabei akzeptable Bildqualität für Fotos zu bewahren. Jedes Gerät, jeder Browser und jeder Bildeditor unterstützt es ohne Plugins oder Konvertierung."
+        },
+        {
+          "question": "Bleibt die Bildqualität erhalten?",
+          "answer": "Auflösung und Farbgenauigkeit bleiben vollständig erhalten. JPG ist ein verlustbehaftetes Format, also werden bei der Kompression einige Daten verworfen — so werden die Dateien kleiner. Bei der Standardqualität von 90% ist der Unterschied mit bloßem Auge nicht sichtbar. Du kannst den Regler nach unten ziehen, wenn du kleinere Dateien brauchst, aber unter 70% können sichtbare Artefakte auftreten."
+        },
+        {
+          "question": "Gibt es ein Dateigrößenlimit?",
+          "answer": "Es gibt kein hartes Limit. Da die Verarbeitung lokal in deinem Browser läuft, hängt das praktische Limit vom Arbeitsspeicher deines Geräts ab. Die meisten iPhone-HEICs lassen sich sofort konvertieren."
+        },
+        {
+          "question": "Muss ich mich anmelden oder bezahlen?",
+          "answer": "Nein. Kein Account, kein Wasserzeichen, kein Abo und keine \"Upgrade für HD\"-Falle. Jedes Feature ist kostenlos und unbegrenzt."
+        },
+        {
+          "question": "Sind meine Fotos sicher?",
+          "answer": "Ja. Alle Konvertierungen laufen komplett in deinem Browser mit WebAssembly. Deine Fotos verlassen nie dein Gerät — kein Upload, keine Server, kein Logging."
+        }
+      ],
+      "heicToPng": [
+        {
+          "question": "Was ist HEIC und warum muss ich es umwandeln?",
+          "answer": "HEIC ist Apples Standard-Fotoformat auf iPhone und iPad. Es spart Speicherplatz, wird aber von vielen Apps, Websites und älteren Geräten nicht unterstützt. Die Umwandlung in PNG gibt dir ein verlustfreies Format mit Transparenz-Unterstützung."
+        },
+        {
+          "question": "Was ist das PNG-Format?",
+          "answer": "PNG ist ein verlustfreies Bildformat mit Transparenz-Unterstützung. Im Gegensatz zu JPG werden bei der Kompression keine Bilddaten verworfen, was es ideal für Grafiken mit scharfen Kanten, Text, Logos und jedes Bild mit transparentem Hintergrund macht."
+        },
+        {
+          "question": "Bleibt die Bildqualität erhalten?",
+          "answer": "Ja. PNG nutzt verlustfreie Kompression, es werden also keine Bilddaten verworfen. Auflösung, Farbgenauigkeit und Transparenz bleiben exakt erhalten. Der Kompromiss ist eine größere Dateigröße im Vergleich zu JPG oder WebP."
+        },
+        {
+          "question": "Gibt es ein Dateigrößenlimit?",
+          "answer": "Es gibt kein hartes Limit. Da die Verarbeitung lokal in deinem Browser läuft, hängt das praktische Limit vom Arbeitsspeicher deines Geräts ab. Die meisten iPhone-HEICs lassen sich sofort konvertieren."
+        },
+        {
+          "question": "Muss ich mich anmelden oder bezahlen?",
+          "answer": "Nein. Kein Account, kein Wasserzeichen, kein Abo und keine \"Upgrade für HD\"-Falle. Jedes Feature ist kostenlos und unbegrenzt."
+        },
+        {
+          "question": "Sind meine Fotos sicher?",
+          "answer": "Ja. Alle Konvertierungen laufen komplett in deinem Browser mit WebAssembly. Deine Fotos verlassen nie dein Gerät — kein Upload, keine Server, kein Logging."
+        }
+      ],
+      "heicToWebp": [
+        {
+          "question": "Was ist HEIC und warum muss ich es umwandeln?",
+          "answer": "HEIC ist Apples Standard-Fotoformat auf iPhone und iPad. Es spart Speicherplatz, wird aber von vielen Apps, Websites und älteren Geräten nicht unterstützt. Die Umwandlung in WebP gibt dir ein modernes Format mit exzellenter Kompression."
+        },
+        {
+          "question": "Was ist das WebP-Format?",
+          "answer": "WebP ist ein modernes Bildformat von Google. Es komprimiert besser als JPG und PNG — kleinere Dateien bei gleicher Bildqualität — und unterstützt sowohl verlustbehaftete als auch verlustfreie Kompression plus Transparenz. Die meisten modernen Browser und Plattformen unterstützen es mittlerweile."
+        },
+        {
+          "question": "Bleibt die Bildqualität erhalten?",
+          "answer": "Auflösung und Farbgenauigkeit bleiben vollständig erhalten. WebP nutzt eine effizientere verlustbehaftete Kompression als JPG, also bekommst du kleinere Dateien bei gleicher Bildqualität. Bei der Standardqualität von 90% ist der Unterschied zum Original nicht sichtbar. Du kannst den Regler anpassen, um deine bevorzugte Balance zwischen Größe und Qualität zu finden."
+        },
+        {
+          "question": "Gibt es ein Dateigrößenlimit?",
+          "answer": "Es gibt kein hartes Limit. Da die Verarbeitung lokal in deinem Browser läuft, hängt das praktische Limit vom Arbeitsspeicher deines Geräts ab. Die meisten iPhone-HEICs lassen sich sofort konvertieren."
+        },
+        {
+          "question": "Muss ich mich anmelden oder bezahlen?",
+          "answer": "Nein. Kein Account, kein Wasserzeichen, kein Abo und keine \"Upgrade für HD\"-Falle. Jedes Feature ist kostenlos und unbegrenzt."
+        },
+        {
+          "question": "Sind meine Fotos sicher?",
+          "answer": "Ja. Alle Konvertierungen laufen komplett in deinem Browser mit WebAssembly. Deine Fotos verlassen nie dein Gerät — kein Upload, keine Server, kein Logging."
+        }
+      ]
+    }
+  },
+  "blog": {
+    "title": "Blog",
+    "subtitle": "Einblicke, Updates und Deep Dives zu Dateiformaten und Konvertierung.",
+    "allArticles": "Alle Artikel",
+    "featured": "Angepinnt",
+    "latest": "Neueste",
+    "readTime": "{minutes} min Lesezeit",
+    "byAuthor": "von {author}",
+    "tldrLabel": "Zusammenfassung",
+    "tocTitle": "Auf dieser Seite",
+    "morePosts": "Mehr Blog-Posts zum Lesen",
+    "previousPost": "Zurück",
+    "nextPost": "Weiter",
+    "noResults": "Keine Artikel in dieser Kategorie gefunden.",
+    "categories": {
+      "image-formats": "Bildformate",
+      "privacy": "Privatsphäre",
+      "tutorials": "Anleitungen",
+      "updates": "Neuigkeiten",
+      "deep-dives": "Tiefenblick"
+    },
+    "pageTitle": "Dateiformat-Einblicke & Konvertierungsanleitungen"
+  },
+  "footer": {
+    "appShortName": "File Convert Factory",
+    "appDescription": "Kostenloser HEIC-Bildkonverter",
+    "privacy": "Privatsphäre",
+    "terms": "Nutzungsbedingungen",
+    "blog": "Blog"
+  },
+  "NotFoundPage": {
+    "code": "404",
+    "description": "Seite nicht gefunden",
+    "goHome": "Zur Startseite"
+  },
+  "Error": {
+    "code": "500",
+    "description": "Interner Fehler",
+    "goHome": "Zur Startseite"
+  },
+  "legal": {
+    "privacy": {
+      "title": "Datenschutzerklärung",
+      "lastUpdated": "Zuletzt aktualisiert: 18. Mai 2026",
+      "sections": [
+        {
+          "title": "Überblick",
+          "content": [
+            "File Convert Factory (\"wir\", \"uns\" oder \"unser\") betreibt diese Website. Wir schützen deine Privatsphäre. Diese Richtlinie erklärt, welche Informationen wir erheben, wie wir sie nutzen und welche Rechte du hast."
+          ]
+        },
+        {
+          "title": "Datenverarbeitung",
+          "content": [
+            "Alle Bildkonvertierungen auf File Convert Factory laufen komplett in deinem Browser mit WebAssembly-Technologie. Deine Bilder werden nie an unsere Server gesendet. Wir speichern, loggen oder haben keinen Zugriff auf Inhalte, die du mit unseren Tools verarbeitest."
+          ]
+        },
+        {
+          "title": "Informationen, die wir erheben",
+          "content": [
+            "Wir erheben minimale, nicht personenbezogene Daten über Drittanbieter-Dienste:",
+            "- Google Analytics — Wir nutzen Google Analytics, um zu verstehen, wie Besucher unsere Seite nutzen (Seitenaufrufe, Gerätetyp, Land). Diese Daten sind aggregiert und anonym. Google kann Cookies in deinem Browser setzen. Siehe Googles Datenschutzerklärung.",
+            "- Google AdSense — Wir nutzen Google AdSense, um Anzeigen anzuzeigen. Google kann Cookies und Tracking-Technologien nutzen, um personalisierte Anzeigen basierend auf deinem Surfverhalten auszuspielen. Siehe Wie Google Informationen von Websites nutzt, die seine Dienste verwenden."
+          ]
+        },
+        {
+          "title": "Cookies",
+          "content": [
+            "Wir setzen keine eigenen Cookies. Drittanbieter-Dienste (Google Analytics und Google AdSense) können Cookies in deinem Browser setzen. Du kannst das Cookie-Verhalten über deine Browsereinstellungen steuern."
+          ]
+        },
+        {
+          "title": "Lokaler Speicher",
+          "content": [
+            "Wir nutzen den lokalen Speicher deines Browsers, um Präferenzen wie zuletzt genutzte Tools zu speichern. Diese Daten verlassen nie dein Gerät und können über die Browsereinstellungen gelöscht werden."
+          ]
+        },
+        {
+          "title": "Links zu Drittanbietern",
+          "content": [
+            "Unsere Seite kann Links zu Websites von Drittanbietern enthalten. Wir sind nicht verantwortlich für die Datenschutzpraktiken dieser Seiten."
+          ]
+        },
+        {
+          "title": "Datenschutz für Kinder",
+          "content": [
+            "Unser Dienst richtet sich nicht an Kinder unter 13 Jahren. Wir erheben wissentlich keine persönlichen Daten von Kindern."
+          ]
+        },
+        {
+          "title": "Änderungen dieser Richtlinie",
+          "content": [
+            "Wir können diese Datenschutzerklärung von Zeit zu Zeit aktualisieren. Änderungen werden auf dieser Seite mit einem aktualisierten Datum veröffentlicht."
+          ]
+        },
+        {
+          "title": "Kontakt",
+          "content": [
+            "Wenn du Fragen zu dieser Datenschutzerklärung hast, melde dich bei uns."
+          ]
+        }
+      ],
+      "description": "Erfahre, wie File Convert Factory deine Privatsphäre schützt. Alle Dateien werden lokal in deinem Browser verarbeitet — keine Uploads, keine Server, keine Datenerfassung."
+    },
+    "terms": {
+      "title": "Nutzungsbedingungen",
+      "lastUpdated": "Zuletzt aktualisiert: 18. Mai 2026",
+      "sections": [
+        {
+          "title": "Annahme der Bedingungen",
+          "content": [
+            "Durch den Zugriff auf und die Nutzung von File Convert Factory stimmst du diesen Nutzungsbedingungen zu. Wenn du nicht einverstanden bist, nutze unseren Dienst bitte nicht."
+          ]
+        },
+        {
+          "title": "Beschreibung des Dienstes",
+          "content": [
+            "File Convert Factory bietet kostenlose, browserbasierte Bildkonvertierungs-Tools, darunter unter anderem HEIC to JPG Konvertierung. Alle Konvertierungen laufen komplett client-seitig in deinem Browser."
+          ]
+        },
+        {
+          "title": "Nutzung des Dienstes",
+          "content": [
+            "Du stimmst zu, File Convert Factory nur für rechtmäßige Zwecke zu nutzen. Du darfst nicht:",
+            "- Den Dienst für illegale oder nicht autorisierte Zwecke nutzen",
+            "- Versuchen, den Dienst zu stören oder zu unterbrechen",
+            "- Versuchen, unautorisierten Zugriff auf den Dienst oder seine Systeme zu erhalten",
+            "- Automatisierte Tools nutzen, um den Dienst zu scrapen oder zu überlasten"
+          ]
+        },
+        {
+          "title": "Deine Daten",
+          "content": [
+            "Die gesamte Datenverarbeitung findet lokal in deinem Browser statt. Wir speichern, übertragen oder haben keinen Zugriff auf Daten, die du in unsere Tools eingibst. Du bist allein verantwortlich für die Daten, die du verarbeitest, und jegliche erzeugte Ausgabe."
+          ]
+        },
+        {
+          "title": "Haftungsausschluss",
+          "content": [
+            "File Convert Factory wird \"wie besehen\" und \"wie verfügbar\" ohne jegliche Garantien bereitgestellt, weder ausdrücklich noch stillschweigend. Wir garantieren nicht, dass der Dienst ununterbrochen, fehlerfrei ist oder dass die Ergebnisse der Tools genau oder zuverlässig sind. Du nutzt den Dienst auf eigenes Risiko."
+          ]
+        },
+        {
+          "title": "Haftungsbegrenzung",
+          "content": [
+            "Soweit gesetzlich zulässig, haften File Convert Factory und seine Ersteller nicht für indirekte, zufällige, besondere, Folge- oder Strafschäden, die aus deiner Nutzung oder Unmöglichkeit der Nutzung des Dienstes resultieren."
+          ]
+        },
+        {
+          "title": "Geistiges Eigentum",
+          "content": [
+            "Der Name File Convert Factory, das Logo, das Design und der Code sind Eigentum ihrer jeweiligen Inhaber. Du darfst keinen Teil des Dienstes ohne Erlaubnis kopieren, modifizieren oder verbreiten."
+          ]
+        },
+        {
+          "title": "Änderungen der Bedingungen",
+          "content": [
+            "Wir behalten uns das Recht vor, diese Bedingungen jederzeit zu ändern. Die fortgesetzte Nutzung des Dienstes nach Änderungen bedeutet die Annahme der aktualisierten Bedingungen."
+          ]
+        },
+        {
+          "title": "Kontakt",
+          "content": [
+            "Wenn du Fragen zu diesen Bedingungen hast, melde dich bei uns."
+          ]
+        }
+      ],
+      "description": "Lies die Nutzungsbedingungen von File Convert Factory. Kostenlose browserbasierte Dateikonvertierung ohne Konto."
+    }
+  },
+  "tools": {
+    "heicToJpg": {
+      "hero": {
+        "chooseImages": "Bilder wählen",
+        "chooseFolder": "Ordner wählen",
+        "convert": "Konvertieren",
+        "quality": "Qualität",
+        "qualityHint": "Mindestens 50%, um starke Artefakte zu vermeiden",
+        "uploadTitle": "Hochladen",
+        "dropzoneTitle": "HEIC-Dateien oder Ordner hier ablegen",
+        "dropzoneActive": "Loslassen, um Dateien oder Ordner abzulegen",
+        "dropzoneHint": "Klick zum Durchsuchen — unterstützt .heic, .heif, .hif",
+        "dropzoneTitleWithFiles": "{count} Dateien bereit — mehr ablegen oder konvertieren",
+        "dropzoneHintWithFiles": "Klick, um mehr Dateien hinzuzufügen",
+        "filesAdded": "{count} HEIC-Dateien hinzugefügt",
+        "fileAdded": "1 HEIC-Datei hinzugefügt",
+        "fileListTitle": "Dateien ({count})",
+        "pendingCount": "{count} bereit",
+        "doneCount": "{count} fertig",
+        "failedCount": "{count} fehlgeschlagen",
+        "noHeicFound": "Keine HEIC-Dateien gefunden. Wähle Dateien mit der Endung .heic, .heif oder .hif.",
+        "downloadAll": "Alle herunterladen",
+        "clearFailed": "Fehlgeschlagene entfernen",
+        "clearAll": "Alle entfernen",
+        "tipsTitle": "Tipps",
+        "clearAllModalTitle": "Alle Dateien entfernen?",
+        "clearAllModalDescription": "Das entfernt alle Dateien inklusive konvertierter. Stell sicher, dass du alles heruntergeladen hast, was du brauchst.",
+        "cancel": "Abbrechen",
+        "confirmClear": "Alle entfernen",
+        "removeModalTitle": "Diese Datei entfernen?",
+        "removeModalDescription": "Das entfernt \"{name}\" aus der Liste. Wenn sie bereits konvertiert wurde, wird auch das Ergebnis gelöscht.",
+        "confirmRemove": "Entfernen",
+        "error": {
+          "unsupported": "Nicht unterstütztes Format",
+          "actuallyFormat": "Datei ist eigentlich {format}",
+          "conversionFailed": "Konvertierung fehlgeschlagen"
+        },
+        "statusPending": "Bereit",
+        "statusQueued": "Wartend",
+        "statusConverting": "Konvertierung",
+        "statusDone": "Fertig",
+        "statusError": "Fehlgeschlagen",
+        "queuedCount": "{count} wartend",
+        "convertingCount": "{count} konvertierung"
+      }
+    },
+    "heicToPng": {
+      "hero": {
+        "chooseImages": "Bilder wählen",
+        "chooseFolder": "Ordner wählen",
+        "convert": "Konvertieren",
+        "quality": "Qualität",
+        "qualityHint": "PNG ist verlustfrei — Qualitätseinstellung hat keinen Effekt",
+        "uploadTitle": "Hochladen",
+        "dropzoneTitle": "HEIC-Dateien oder Ordner hier ablegen",
+        "dropzoneActive": "Loslassen, um Dateien oder Ordner abzulegen",
+        "dropzoneHint": "Klick zum Durchsuchen — unterstützt .heic, .heif, .hif",
+        "dropzoneTitleWithFiles": "{count} Dateien bereit — mehr ablegen oder konvertieren",
+        "dropzoneHintWithFiles": "Klick, um mehr Dateien hinzuzufügen",
+        "filesAdded": "{count} HEIC-Dateien hinzugefügt",
+        "fileAdded": "1 HEIC-Datei hinzugefügt",
+        "fileListTitle": "Dateien ({count})",
+        "pendingCount": "{count} bereit",
+        "doneCount": "{count} fertig",
+        "failedCount": "{count} fehlgeschlagen",
+        "noHeicFound": "Keine HEIC-Dateien gefunden. Wähle Dateien mit der Endung .heic, .heif oder .hif.",
+        "downloadAll": "Alle herunterladen",
+        "clearFailed": "Fehlgeschlagene entfernen",
+        "clearAll": "Alle entfernen",
+        "tipsTitle": "Tipps",
+        "clearAllModalTitle": "Alle Dateien entfernen?",
+        "clearAllModalDescription": "Das entfernt alle Dateien inklusive konvertierter. Stell sicher, dass du alles heruntergeladen hast, was du brauchst.",
+        "cancel": "Abbrechen",
+        "confirmClear": "Alle entfernen",
+        "removeModalTitle": "Diese Datei entfernen?",
+        "removeModalDescription": "Das entfernt \"{name}\" aus der Liste. Wenn sie bereits konvertiert wurde, wird auch das Ergebnis gelöscht.",
+        "confirmRemove": "Entfernen",
+        "error": {
+          "unsupported": "Nicht unterstütztes Format",
+          "actuallyFormat": "Datei ist eigentlich {format}",
+          "conversionFailed": "Konvertierung fehlgeschlagen"
+        },
+        "statusPending": "Bereit",
+        "statusQueued": "Wartend",
+        "statusConverting": "Konvertierung",
+        "statusDone": "Fertig",
+        "statusError": "Fehlgeschlagen",
+        "queuedCount": "{count} wartend",
+        "convertingCount": "{count} konvertierung"
+      }
+    },
+    "heicToWebp": {
+      "hero": {
+        "chooseImages": "Bilder wählen",
+        "chooseFolder": "Ordner wählen",
+        "convert": "Konvertieren",
+        "quality": "Qualität",
+        "qualityHint": "Mindestens 50%, um starke Artefakte zu vermeiden",
+        "uploadTitle": "Hochladen",
+        "dropzoneTitle": "HEIC-Dateien oder Ordner hier ablegen",
+        "dropzoneActive": "Loslassen, um Dateien oder Ordner abzulegen",
+        "dropzoneHint": "Klick zum Durchsuchen — unterstützt .heic, .heif, .hif",
+        "dropzoneTitleWithFiles": "{count} Dateien bereit — mehr ablegen oder konvertieren",
+        "dropzoneHintWithFiles": "Klick, um mehr Dateien hinzuzufügen",
+        "filesAdded": "{count} HEIC-Dateien hinzugefügt",
+        "fileAdded": "1 HEIC-Datei hinzugefügt",
+        "fileListTitle": "Dateien ({count})",
+        "pendingCount": "{count} bereit",
+        "doneCount": "{count} fertig",
+        "failedCount": "{count} fehlgeschlagen",
+        "noHeicFound": "Keine HEIC-Dateien gefunden. Wähle Dateien mit der Endung .heic, .heif oder .hif.",
+        "downloadAll": "Alle herunterladen",
+        "clearFailed": "Fehlgeschlagene entfernen",
+        "clearAll": "Alle entfernen",
+        "tipsTitle": "Tipps",
+        "clearAllModalTitle": "Alle Dateien entfernen?",
+        "clearAllModalDescription": "Das entfernt alle Dateien inklusive konvertierter. Stell sicher, dass du alles heruntergeladen hast, was du brauchst.",
+        "cancel": "Abbrechen",
+        "confirmClear": "Alle entfernen",
+        "removeModalTitle": "Diese Datei entfernen?",
+        "removeModalDescription": "Das entfernt \"{name}\" aus der Liste. Wenn sie bereits konvertiert wurde, wird auch das Ergebnis gelöscht.",
+        "confirmRemove": "Entfernen",
+        "error": {
+          "unsupported": "Nicht unterstütztes Format",
+          "actuallyFormat": "Datei ist eigentlich {format}",
+          "conversionFailed": "Konvertierung fehlgeschlagen"
+        },
+        "statusPending": "Bereit",
+        "statusQueued": "Wartend",
+        "statusConverting": "Konvertierung",
+        "statusDone": "Fertig",
+        "statusError": "Fehlgeschlagen",
+        "queuedCount": "{count} wartend",
+        "convertingCount": "{count} konvertierung"
+      }
+    }
+  },
+  "tips": {
+    "tools": {
+      "heicToJpg": {
+        "title": "Tipps",
+        "items": [
+          {
+            "title": "HEIC",
+            "desc": "iPhone-Format. Halb so groß wie JPG, aber limitierte Unterstützung."
+          },
+          {
+            "title": "JPG",
+            "desc": "Universell. Öffnet sich auf jedem Gerät ohne Extra-Software."
+          },
+          {
+            "title": "Privatsphäre",
+            "desc": "Nur im Browser. Kein Upload, kein Serverzugriff."
+          },
+          {
+            "title": "Stapelverarbeitung",
+            "desc": "Ordner-Upload möglich. Fehler blockieren nicht die Warteschlange."
+          }
+        ]
+      },
+      "heicToPng": {
+        "title": "Tipps",
+        "items": [
+          {
+            "title": "HEIC",
+            "desc": "iPhone-Format. Halb so groß wie JPG, aber limitierte Unterstützung."
+          },
+          {
+            "title": "PNG",
+            "desc": "Verlustfrei mit Transparenz. Ideal zum Bearbeiten und Designen."
+          },
+          {
+            "title": "Privatsphäre",
+            "desc": "Nur im Browser. Kein Upload, kein Serverzugriff."
+          },
+          {
+            "title": "Stapelverarbeitung",
+            "desc": "Ordner-Upload möglich. Fehler blockieren nicht die Warteschlange."
+          }
+        ]
+      },
+      "heicToWebp": {
+        "title": "Tipps",
+        "items": [
+          {
+            "title": "HEIC",
+            "desc": "iPhone-Format. Halb so groß wie JPG, aber limitierte Unterstützung."
+          },
+          {
+            "title": "WebP",
+            "desc": "Modernes Format. Kleiner als JPG bei gleicher oder besserer Qualität."
+          },
+          {
+            "title": "Privatsphäre",
+            "desc": "Nur im Browser. Kein Upload, kein Serverzugriff."
+          },
+          {
+            "title": "Stapelverarbeitung",
+            "desc": "Ordner-Upload möglich. Fehler blockieren nicht die Warteschlange."
+          }
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "tools": {
+      "heicToJpg": {
+        "title": "HEIC in JPG umwandeln — Batch, kostenlos, privat",
+        "description": "Wandle mehrere HEIC-Dateien batchweise in JPG um. Kostenlos, ohne Upload, ohne Anmeldung. Deine Fotos verlassen nie deinen Browser."
+      },
+      "heicToPng": {
+        "title": "HEIC in PNG umwandeln — Batch, kostenlos, privat",
+        "description": "Wandle mehrere HEIC-Dateien auf einmal in PNG um. Kostenloser Batch-Konverter ohne Upload, ohne Anmeldung. Deine Fotos verlassen nie deinen Browser."
+      },
+      "heicToWebp": {
+        "title": "HEIC in WebP umwandeln — Batch, gratis, privat",
+        "description": "Wandle mehrere HEIC-Dateien auf einmal in WebP um. Kostenloser Batch-Konverter ohne Upload, ohne Anmeldung. Deine Fotos verlassen nie deinen Browser."
+      }
+    },
+    "blog": {
+      "list": {
+        "title": "Blog — Dateiformate & Konvertierungs-Guides",
+        "description": "Entdecke Artikel zu Bildformaten, Dateikonvertierung und Datenschutz. Kostenlose technische Guides und Deep Dives von File Convert Factory."
+      }
+    },
+    "home": {
+      "title": "HEIC zu JPG, PNG, WebP stapelweise konvertieren — Kostenloser Online-Bildkonverter",
+      "description": "Kostenloser Online-Bildkonverter für stapelweise HEIC-zu-JPG-, PNG- und WebP-Konvertierung. Konvertiere mehrere Dateien direkt in deinem Browser — kein Upload, keine Anmeldung, deine Dateien verlassen dein Gerät nicht."
+    }
+  }
+}

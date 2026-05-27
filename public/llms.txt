@@ -1,0 +1,21 @@
+# File Convert Factory
+
+> Free Online HEIC Image Converter -- 100% client-side, no uploads, no sign-up.
+
+## Core Pages
+
+- [Homepage](https://file-convert-factory.org/en/): Convert HEIC to JPG, PNG, WebP.
+- [HEIC to JPG](https://file-convert-factory.org/en/tools/heic-to-jpg): HEIC to JPG converter.
+- [HEIC to PNG](https://file-convert-factory.org/en/tools/heic-to-png): HEIC to PNG converter.
+- [HEIC to WebP](https://file-convert-factory.org/en/tools/heic-to-webp): HEIC to WebP converter.
+- [Blog](https://file-convert-factory.org/en/blog): Blog: file format insights and conversion guides.
+- [Privacy Policy](https://file-convert-factory.org/en/privacy): Privacy policy.
+- [Terms of Service](https://file-convert-factory.org/en/terms): Terms of service.
+
+## Product Summary
+
+File Convert Factory is a free browser-based image conversion tool. All processing happens locally via WebAssembly -- files never leave the device. Supported conversions: HEIC -> JPG, HEIC -> PNG, HEIC -> WebP. No account, no watermark, no file size limit.
+
+## Technical Stack
+
+Next.js 15, React 19, WebAssembly (libheif), Cloudflare Workers, next-intl (12 locales).

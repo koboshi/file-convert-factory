@@ -1,0 +1,357 @@
+@import "tailwindcss";
+@import "@heroui/styles";
+
+/* ============================================================
+   Design Token System
+   ============================================================
+   All colors, typography, animation, and radius values are
+   tokenized below. Components should reference these tokens
+   instead of hard-coding values.
+   ============================================================ */
+
+:root {
+  /* --- Background Scale --- */
+  --bg-base: #0a0a0a;
+  --bg-elevated: #141414;
+  --bg-hover: #1a1a1a;
+  --bg-overlay: #111111;
+
+  /* --- Border Scale --- */
+  --border-default: #262626;
+  --border-hover: #333333;
+  --border-subtle: rgba(255, 255, 255, 0.06);
+  --border-muted: rgba(255, 255, 255, 0.08);
+
+  /* --- Text Scale --- */
+  --text-primary: #f4f4f5;
+  --text-secondary: #e4e4e7;
+  --text-body: #d4d4d8;
+  --text-muted: #a1a1aa;
+  --text-faint: #71717a;
+
+  /* --- Accent Colors (semantic) --- */
+  --accent-primary: #fbbf24;
+  --accent-success: #34d399;
+  --accent-info: #22d3ee;
+  --accent-danger: #fb7185;
+
+  /* --- Animation --- */
+  --duration-fast: 150ms;
+  --duration-base: 200ms;
+  --duration-slow: 300ms;
+  --ease-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+
+  /* --- Legacy tokens (keep for compatibility) --- */
+  --background: #0a0a0a;
+  --foreground: #ededed;
+}
+
+@theme inline {
+  --color-background: var(--background);
+  --color-foreground: var(--foreground);
+  --font-sans: var(--font-grotesk);
+  --font-mono: var(--font-jetbrains);
+
+  /* surface colors -> bg-surface, text-surface, border-surface */
+  --color-surface: var(--bg-base);
+  --color-elevated: var(--bg-elevated);
+  --color-hover: var(--bg-hover);
+  --color-overlay: var(--bg-overlay);
+
+  /* border colors -> border-divider, border-divider-hover */
+  --color-divider: var(--border-default);
+  --color-divider-hover: var(--border-hover);
+
+  /* text colors -> text-heading, text-body, text-dim, text-faint */
+  --color-heading: var(--text-primary);
+  --color-body: var(--text-body);
+  --color-dim: var(--text-muted);
+  --color-faint: var(--text-faint);
+
+  /* typography scale */
+  --text-2xs: 0.625rem;
+  --text-xs: 0.75rem;
+  --text-sm: 0.8125rem;
+  --text-base: 0.875rem;
+  --text-lg: 1rem;
+  --text-xl: 1.25rem;
+  --text-2xl: 1.5rem;
+  --text-3xl: 1.875rem;
+  --text-4xl: 2.25rem;
+
+  /* animation */
+  --transition-duration-fast: 150ms;
+  --transition-duration-base: 200ms;
+  --transition-duration-slow: 300ms;
+  --ease-default: cubic-bezier(0.25, 0.46, 0.45, 0.94);
+}
+
+body {
+  background: var(--background);
+  color: var(--foreground);
+  font-family:
+    var(--font-grotesk),
+    system-ui,
+    -apple-system,
+    sans-serif;
+}
+
+/* ============================================================
+   Utility Classes
+   ============================================================ */
+
+/* glassmorphism navigation bar */
+.glass-nav {
+  background: rgba(10, 10, 10, 0.7);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-bottom: 1px solid var(--border-subtle);
+}
+
+/* subtle gradient line */
+.gradient-line--subtle {
+  height: 1px;
+  background: linear-gradient(
+    90deg,
+    transparent,
+    var(--border-muted) 20%,
+    var(--border-muted) 80%,
+    transparent
+  );
+}
+
+/* glassmorphism sidebar */
+.glass-sidebar {
+  background: rgba(10, 10, 10, 0.85);
+  backdrop-filter: blur(12px);
+  -webkit-backdrop-filter: blur(12px);
+  border-right: 1px solid var(--border-subtle);
+}
+
+/* global custom scrollbar */
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: rgba(255, 255, 255, 0.02);
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.12);
+  border-radius: 9999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.2);
+}
+
+/* sidebar custom scrollbar */
+.sidebar-scroll {
+  -webkit-overflow-scrolling: touch;
+  overscroll-behavior: contain;
+  scroll-behavior: smooth;
+  scrollbar-gutter: stable;
+}
+
+.sidebar-scroll::-webkit-scrollbar {
+  width: 4px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb {
+  background: rgba(255, 255, 255, 0.08);
+  border-radius: 9999px;
+}
+
+.sidebar-scroll::-webkit-scrollbar-thumb:hover {
+  background: rgba(255, 255, 255, 0.15);
+}
+
+/* hero title gradient animation */
+.hero-gradient-text {
+  background: linear-gradient(
+    90deg,
+    var(--text-muted),
+    #3b82f6 30%,
+    #a78bfa 60%,
+    #3b82f6 80%,
+    var(--text-muted)
+  );
+  background-size: 200% auto;
+  -webkit-background-clip: text;
+  background-clip: text;
+  -webkit-text-fill-color: transparent;
+  animation: heroGradient 6s linear infinite;
+}
+
+@keyframes heroGradient {
+  0% {
+    background-position: 0% center;
+  }
+  100% {
+    background-position: 200% center;
+  }
+}
+
+/* status indicator pulse animation */
+@keyframes status-pulse {
+  0%,
+  100% {
+    opacity: 1;
+  }
+  50% {
+    opacity: 0.4;
+  }
+}
+
+.animate-status-pulse {
+  animation: status-pulse 2.5s ease-in-out infinite;
+}
+
+/* quality slider custom styles */
+.quality-slider {
+  -webkit-appearance: none;
+  appearance: none;
+  height: 4px;
+  border-radius: 9999px;
+  background: transparent;
+  cursor: pointer;
+}
+
+.quality-slider::-webkit-slider-runnable-track {
+  height: 4px;
+  border-radius: 9999px;
+}
+
+.quality-slider::-webkit-slider-thumb {
+  -webkit-appearance: none;
+  appearance: none;
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--slider-thumb-color, var(--accent-primary));
+  border: 2px solid rgb(24 24 27);
+  margin-top: -5px;
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform var(--duration-fast) ease-out;
+}
+
+.quality-slider::-webkit-slider-thumb:hover {
+  transform: scale(1.15);
+}
+
+.quality-slider::-moz-range-thumb {
+  width: 14px;
+  height: 14px;
+  border-radius: 9999px;
+  background: var(--slider-thumb-color, var(--accent-primary));
+  border: 2px solid rgb(24 24 27);
+  box-shadow: 0 1px 3px rgba(0, 0, 0, 0.3);
+  transition: transform var(--duration-fast) ease-out;
+}
+
+.quality-slider::-moz-range-thumb:hover {
+  transform: scale(1.15);
+}
+
+.quality-slider:focus {
+  outline: none;
+}
+
+/* ============================================================
+   highlight.js dark theme - adapted to zinc palette
+   ============================================================ */
+
+.hljs {
+  display: block;
+  overflow-x: auto;
+  padding: 0;
+  color: #d4d4d4;
+  background: transparent;
+}
+
+.hljs-comment,
+.hljs-quote {
+  color: #6a737d;
+  font-style: italic;
+}
+
+.hljs-keyword,
+.hljs-selector-tag,
+.hljs-subst {
+  color: #c586c0;
+}
+
+.hljs-number,
+.hljs-literal,
+.hljs-variable,
+.hljs-template-variable,
+.hljs-tag .hljs-attr {
+  color: #b5cea8;
+}
+
+.hljs-string,
+.hljs-doctag {
+  color: #ce9178;
+}
+
+.hljs-title,
+.hljs-section,
+.hljs-selector-id {
+  color: #dcdcaa;
+}
+
+.hljs-subst {
+  font-weight: normal;
+}
+
+.hljs-type,
+.hljs-class .hljs-title {
+  color: #4ec9b0;
+}
+
+.hljs-tag,
+.hljs-name,
+.hljs-attribute {
+  color: #569cd6;
+}
+
+.hljs-regexp,
+.hljs-link {
+  color: #d16969;
+}
+
+.hljs-symbol,
+.hljs-bullet {
+  color: #b5cea8;
+}
+
+.hljs-built_in,
+.hljs-builtin-name {
+  color: #dcdcaa;
+}
+
+.hljs-meta {
+  color: #9cdcfe;
+}
+
+.hljs-deletion {
+  background: #4b1b1b;
+}
+
+.hljs-addition {
+  background: #1b4b1b;
+}
+
+.hljs-emphasis {
+  font-style: italic;
+}
+
+.hljs-strong {
+  font-weight: bold;
+}

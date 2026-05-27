@@ -1,0 +1,74 @@
+{
+  "name": "site-heic2jpg",
+  "version": "1.0.5",
+  "private": true,
+  "scripts": {
+    "predev": "node scripts/compile-mdx.mjs",
+    "dev": "next dev",
+    "prebuild": "node scripts/compile-mdx.mjs",
+    "build": "next build",
+    "postbuild": "node -e \"const fs=require('fs'); fs.cpSync('src/generated', '.next/standalone/src/generated', {recursive:true, force:true})\"",
+    "start": "next start",
+    "lint": "next lint",
+    "deploy": "opennextjs-cloudflare build && opennextjs-cloudflare deploy",
+    "upload": "opennextjs-cloudflare build && opennextjs-cloudflare upload",
+    "preview": "opennextjs-cloudflare build && opennextjs-cloudflare preview",
+    "cf-typegen": "wrangler types --env-interface CloudflareEnv ./cloudflare-env.d.ts",
+    "prepare": "husky",
+    "format": "prettier --write .",
+    "typecheck": "tsc --noEmit",
+    "ci": "npm run format && npm run lint && npm run typecheck"
+  },
+  "lint-staged": {
+    "*.{js,mjs,cjs,ts,mts,cts,tsx,jsx,vue}": [
+      "prettier --write"
+    ],
+    "*.{json,md,yaml,yml,css,scss,less,html}": [
+      "prettier --write"
+    ]
+  },
+  "dependencies": {
+    "@heroui/react": "^3.0.5",
+    "@heroui/styles": "^3.0.5",
+    "@opennextjs/cloudflare": "^1.19.9",
+    "@playwright/test": "^1.60.0",
+    "axios": "^1.16.1",
+    "cmdk": "^1.1.1",
+    "framer-motion": "^12.38.0",
+    "gray-matter": "^4.0.3",
+    "heic-to": "^1.4.2",
+    "jszip": "^3.10.1",
+    "lucide-react": "^1.16.0",
+    "next": "^15",
+    "next-intl": "^4.12.0",
+    "p-limit": "^7.3.0",
+    "react": "^19.1.7",
+    "react-dom": "^19.1.7",
+    "react-dropzone": "^15.0.0",
+    "rss": "^1.2.2",
+    "zod": "^4.4.3"
+  },
+  "devDependencies": {
+    "@eslint/eslintrc": "^3",
+    "@tailwindcss/postcss": "^4",
+    "@types/node": "^20.19.41",
+    "@types/react": "^19.1.7",
+    "@types/react-dom": "^19.1.7",
+    "@mdx-js/mdx": "^3.1.1",
+    "@types/rss": "^0.0.32",
+    "eslint": "^9",
+    "rehype-autolink-headings": "^7.1.0",
+    "rehype-highlight": "^7.0.2",
+    "rehype-slug": "^6.0.0",
+    "remark-gfm": "^4.0.1",
+    "eslint-config-next": "16.2.6",
+    "eslint-config-prettier": "^10.1.8",
+    "eslint-plugin-prettier": "^5.5.5",
+    "husky": "^9.1.7",
+    "prettier": "^3.8.3",
+    "schema-dts": "^2.0.0",
+    "tailwindcss": "^4",
+    "typescript": "^5.7.4",
+    "wrangler": "^4.92.0"
+  }
+}

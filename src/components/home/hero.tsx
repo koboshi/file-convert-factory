@@ -1,0 +1,139 @@
+"use client"
+
+import { useState, useCallback } from "react"
+import { useTranslations } from "next-intl"
+import { useRouter } from "@/i18n/routing"
+import { Image, ArrowRight } from "lucide-react"
+import { COLOR_MAP } from "@/config/tools"
+
+type TargetFormat = "jpg" | "png" | "webp"
+
+const FORMAT_CONFIG: Record<
+  TargetFormat,
+  {
+    label: string
+    href: string
+    colorKey: keyof typeof COLOR_MAP
+  }
+> = {
+  jpg: { label: "JPG", href: "/tools/heic-to-jpg", colorKey: "amber" },
+  png: { label: "PNG", href: "/tools/heic-to-png", colorKey: "emerald" },
+  webp: { label: "WebP", href: "/tools/heic-to-webp", colorKey: "cyan" },
+}
+
+const CTA_BG_CLASS: Record<string, string> = {
+  amber: "bg-amber-500 hover:bg-amber-400",
+  emerald: "bg-emerald-500 hover:bg-emerald-400",
+  cyan: "bg-cyan-500 hover:bg-cyan-400",
+}
+
+export default function Hero() {
+  const t = useTranslations("home.hero")
+  const router = useRouter()
+  const [targetFormat, setTargetFormat] = useState<TargetFormat>("jpg")
+
+  const handleConvert = useCallback(() => {
+    router.push(FORMAT_CONFIG[targetFormat].href)
+  }, [router, targetFormat])
+
+  const currentColorKey = FORMAT_CONFIG[targetFormat].colorKey
+  const ctaBgClass = CTA_BG_CLASS[currentColorKey]
+
+  return (
+    <section className="pb-8 sm:pb-10 pt-0">
+      <div className="max-w-2xl">
+        {/* badge */}
+        <div>
+          <span className="inline-flex items-center gap-2 px-3 sm:px-3.5 py-1.5 rounded-full text-2xs font-bold uppercase tracking-wider text-dim bg-white/[0.03] border border-divider">
+            <span className="w-1.5 h-1.5 rounded-full bg-emerald-400 opacity-60" />
+            {t("badge")}
+          </span>
+        </div>
+
+        {/* title */}
+        <div className="mt-4 sm:mt-5 mb-3 sm:mb-4">
+          <h1 className="block text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight text-zinc-100">
+            File Convert Factory
+          </h1>
+          <p className="block text-2xl sm:text-3xl md:text-4xl font-bold tracking-tight leading-tight hero-gradient-text m-0">
+            {t("titleLine2")}
+          </p>
+        </div>
+
+        {/* description */}
+        <p className="text-sm sm:text-sm md:text-base text-zinc-300/80 leading-[1.7] sm:leading-[1.8] tracking-wide max-w-xl mb-5 sm:mb-6">
+          {t("description")}
+        </p>
+
+        {/* converter path selector */}
+        <div>
+          {/* 源格式 + 目标格式选择器 */}
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-4">
+            {/* 源格式区域 */}
+            <div className="flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-lg bg-white/[0.03] border border-white/[0.06]">
+              <Image className="h-4 w-4 text-zinc-400" />
+              <span className="text-sm font-medium text-zinc-300">
+                {t("sourceFormat")}
+              </span>
+            </div>
+
+            {/* 箭头 */}
+            <div className="flex items-center justify-center">
+              <ArrowRight className="hidden sm:block h-4 w-4 text-zinc-500" />
+              <ArrowRight className="sm:hidden h-4 w-4 text-zinc-500 rotate-90" />
+            </div>
+
+            {/* 目标格式按钮组 */}
+            <div className="flex items-center justify-center sm:justify-start gap-2">
+              {(Object.keys(FORMAT_CONFIG) as TargetFormat[]).map((format) => {
+                const config = FORMAT_CONFIG[format]
+                const colors = COLOR_MAP[config.colorKey]
+                const isActive = targetFormat === format
+
+                return (
+                  <button
+                    key={format}
+                    onClick={() => setTargetFormat(format)}
+                    className={`flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-base cursor-pointer ${
+                      isActive
+                        ? `${colors.bg} ${colors.border} border ${colors.text}`
+                        : "bg-white/[0.03] border border-white/[0.06] text-zinc-400 hover:bg-white/[0.06] hover:border-white/[0.1] hover:text-zinc-300"
+                    }`}
+                    aria-pressed={isActive}
+                  >
+                    <span
+                      className={`w-1.5 h-1.5 rounded-full ${colors.dot} ${isActive ? "opacity-100" : "opacity-40"}`}
+                    />
+                    {config.label}
+                  </button>
+                )
+              })}
+            </div>
+          </div>
+
+          {/* CTA 按钮 */}
+          <button
+            onClick={handleConvert}
+            className={`group flex items-center justify-center gap-2.5 w-full sm:w-auto sm:min-w-[280px] px-5 py-3.5 rounded-xl ${ctaBgClass} transition-all duration-base cursor-pointer`}
+          >
+            <span className="text-sm font-semibold text-zinc-900">
+              {t("convertNow")}
+            </span>
+            <ArrowRight className="h-4 w-4 text-zinc-900 group-hover:translate-x-0.5 transition-transform duration-base" />
+          </button>
+
+          {/* shortcut hint */}
+          <div className="hidden sm:flex items-center gap-3 mt-3">
+            <span className="text-xs text-zinc-500">
+              {t("searchShortcutBefore")}
+              <kbd className="inline-flex items-center px-1.5 py-0.5 text-2xs font-medium text-zinc-500 bg-white/[0.04] border border-white/[0.06] rounded mx-0.5">
+                ⌘K
+              </kbd>
+              {t("searchShortcutAfter")}
+            </span>
+          </div>
+        </div>
+      </div>
+    </section>
+  )
+}

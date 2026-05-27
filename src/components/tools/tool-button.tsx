@@ -1,0 +1,80 @@
+"use client"
+
+import { Button } from "@heroui/react"
+import type { ButtonProps } from "@heroui/react"
+
+interface ToolButtonProps extends Omit<ButtonProps, "variant" | "className"> {
+  variant:
+    | "action"
+    | "primary"
+    | "danger"
+    | "subtle"
+    | "cancel"
+    | "confirmDanger"
+  accentColor?: "amber" | "emerald" | "cyan"
+}
+
+const baseVariantStyles: Record<ToolButtonProps["variant"], string> = {
+  action:
+    "gap-1.5 bg-white/[0.05] text-zinc-200 border border-white/[0.1] hover:bg-white/[0.08] hover:border-white/20 hover:text-white transition-all duration-base shadow-[0_0_16px_rgba(255,255,255,0.02)] leading-none",
+
+  primary:
+    "gap-1.5 text-zinc-950 font-semibold border-0 hover:-translate-y-px transition-all duration-base leading-none",
+
+  danger:
+    "gap-1.5 bg-transparent text-zinc-300 border border-rose-500/25 hover:bg-rose-500/10 hover:text-white hover:border-rose-500/35 transition-all duration-base leading-none",
+
+  subtle:
+    "gap-1.5 bg-transparent text-zinc-400 hover:text-zinc-300 hover:bg-white/[0.03] transition-all duration-base leading-none",
+
+  cancel:
+    "flex-1 bg-transparent text-zinc-400 border border-white/[0.08] hover:text-zinc-200 hover:border-white/15 hover:bg-white/[0.04] transition-all duration-base leading-none",
+
+  confirmDanger:
+    "flex-1 bg-rose-500 text-white font-medium border-0 hover:bg-rose-400 transition-all duration-base leading-none",
+}
+
+const accentPrimaryMap = {
+  amber: "bg-amber-400 hover:bg-amber-300",
+  emerald: "bg-emerald-400 hover:bg-emerald-300",
+  cyan: "bg-cyan-400 hover:bg-cyan-300",
+}
+
+function getVariantStyle(
+  variant: ToolButtonProps["variant"],
+  accentColor?: ToolButtonProps["accentColor"]
+) {
+  const base = baseVariantStyles[variant]
+  if (variant === "primary" && accentColor) {
+    return `${base} ${accentPrimaryMap[accentColor]}`
+  }
+  if (variant === "primary") {
+    return `${base} bg-amber-400 hover:bg-amber-300`
+  }
+  return base
+}
+
+/**
+ * Tool page dedicated button - encapsulates 6 preset visual variants
+ *
+ * @example
+ * <ToolButton variant="primary" onPress={handleConvert}>
+ *   <RotateCcw className="w-4 h-4" /> Convert
+ * </ToolButton>
+ */
+export default function ToolButton({
+  variant,
+  accentColor,
+  children,
+  ...props
+}: ToolButtonProps) {
+  return (
+    <Button
+      variant="ghost"
+      className={getVariantStyle(variant, accentColor)}
+      {...props}
+    >
+      {children}
+    </Button>
+  )
+}

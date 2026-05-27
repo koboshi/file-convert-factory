@@ -1,0 +1,28 @@
+<svg width="512" height="512" viewBox="0 0 512 512" fill="none" xmlns="http://www.w3.org/2000/svg">
+  <defs>
+    <!-- 主渐变色：蓝 -> 紫，与网站 hero-gradient-text 一致 -->
+    <linearGradient id="mainGrad" x1="96" y1="96" x2="416" y2="416" gradientUnits="userSpaceOnUse">
+      <stop offset="0%" stop-color="#3b82f6"/>
+      <stop offset="100%" stop-color="#a78bfa"/>
+    </linearGradient>
+    <!-- 微妙的发光滤镜 -->
+    <filter id="glow" x="-30%" y="-30%" width="160%" height="160%">
+      <feGaussianBlur stdDeviation="12" result="blur"/>
+      <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+    </filter>
+  </defs>
+
+  <!-- 外框背景：与网站深色卡片风格一致 -->
+  <rect x="24" y="24" width="464" height="464" rx="104" fill="#141414" stroke="#262626" stroke-width="8"/>
+
+  <!-- 上箭头：从底部指向顶部，暗示"输出/完成" -->
+  <path d="M184 244 L256 156 L328 244" stroke="url(#mainGrad)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- 下箭头：从顶部指向底部，暗示"输入/开始" -->
+  <path d="M328 268 L256 356 L184 268" stroke="url(#mainGrad)" stroke-width="52" stroke-linecap="round" stroke-linejoin="round" fill="none"/>
+
+  <!-- 中心琥珀色节点：呼应 HEIC 工具品牌色，象征转换的核心连接点 -->
+  <circle cx="256" cy="256" r="40" fill="#f59e0b"/>
+  <!-- 发光层 -->
+  <circle cx="256" cy="256" r="40" fill="#f59e0b" opacity="0.25" filter="url(#glow)"/>
+</svg>

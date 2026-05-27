@@ -1,0 +1,730 @@
+{
+  "home": {
+    "hero": {
+      "badge": "免費 · 極速 · 100% 本地處理",
+      "titleLine2": "免費 HEIC 圖片轉換器",
+      "description": "在瀏覽器中直接轉換 HEIC 圖片——無需上傳、無需伺服器、無需等待。您的檔案始終保留在裝置上。",
+      "sourceFormat": "HEIC",
+      "convertNow": "立即開始轉換",
+      "searchShortcutBefore": "或按 ",
+      "searchShortcutAfter": " 搜尋"
+    },
+    "features": {
+      "title": "核心特性",
+      "privacy": {
+        "title": "100% 私密",
+        "description": "檔案永不離開您的裝置。所有轉換均在瀏覽器本地完成——不上傳、不經過伺服器、不留任何記錄。"
+      },
+      "frictionless": {
+        "title": "零門檻",
+        "description": "無需註冊、無水印、無限制。拖入檔案、完成轉換、直接下載。就這麼簡單。"
+      },
+      "speed": {
+        "title": "極速處理",
+        "description": "基於 WebAssembly 的接近原生速度處理。無需伺服器往返、無需排隊、無需等待。"
+      }
+    },
+    "recentTools": {
+      "title": "最近使用"
+    },
+    "popularTools": {
+      "title": "熱門工具"
+    },
+    "allTools": {
+      "viewAll": "查看全部工具",
+      "title": "全部工具"
+    },
+    "whyChoose": {
+      "title": "為什麼選擇我們",
+      "quality": {
+        "title": "保留原始畫質",
+        "description": "每次轉換都保持原始解析度和色彩精度。沒有隱藏壓縮，沒有畫質損失。"
+      },
+      "install": {
+        "title": "無需安裝軟體",
+        "description": "瀏覽器就是您需要的全部。無需下載、無需安裝、無需外掛——開啟頁面即可轉換。"
+      },
+      "free": {
+        "title": "真正永久免費",
+        "description": "沒有付費牆，沒有訂閱等級，沒有\"升級解鎖高清\"的陷阱。所有功能永遠免費。"
+      },
+      "focused": {
+        "title": "簡潔專注",
+        "description": "沒有廣告，沒有彈窗，沒有功能膨脹。一個頁面，一個目的：轉換您的檔案，不打擾您的工作。"
+      }
+    },
+    "whatIsHeic": {
+      "title": "什麼是 HEIC？",
+      "paragraph1": "HEIC 是自 iOS 11 以來所有 iPhone 和 iPad 的預設照片格式。它是一種容器——不是壓縮演算法——基於與 MP4 相同的 ISO 標準構建，影像使用 HEVC（H.265）編碼。結果是：在相同視覺品質下，檔案大小約為同等 JPEG 的一半。",
+      "paragraph2": "代價是相容性。Windows 需要 Microsoft Store 擴充功能才能開啟 HEIC 檔案。Chrome、Firefox 以及大多數低於版本 9 的 Android 裝置根本無法顯示它們。社交平台、郵件用戶端和列印服務通常都會拒絕該格式。",
+      "paragraph3": "將 HEIC 轉換為 JPG、PNG 或 WebP 可立即解決此問題。JPG 可在每台裝置上開啟。PNG 保留設計工作的透明度。WebP 在同等品質下提供比 JPG 更小的檔案。我們的轉換器直接在您的瀏覽器中處理這三種格式。"
+    },
+    "howItWorks": {
+      "title": "運作方式",
+      "steps": [
+        {
+          "title": "拖放您的檔案",
+          "description": "從您的 iPhone、照片應用程式或檔案管理員中拖動照片。您可以選擇多個檔案或整個資料夾。我們在做任何其他事情之前，會讀取每張影像的檔案簽章以確認它確實是 HEIC。"
+        },
+        {
+          "title": "選擇您的格式",
+          "description": "選擇 JPG 以獲得通用相容性，選擇 PNG 以獲得帶透明度的無損品質，或選擇 WebP 以獲得最小的檔案大小。您可以批次處理多個檔案。"
+        },
+        {
+          "title": "本地轉換",
+          "description": "libheif 的 WebAssembly 建置完全在您的瀏覽器內執行。無需上傳，無需伺服器佇列，無需資料中心。您的檔案永遠不會離開您的裝置。"
+        },
+        {
+          "title": "下載",
+          "description": "儲存單張圖片或將所有內容打包為 ZIP 下載。輸出保持原始解析度和色彩精確度。預設品質為 90%——與來源檔案的差異不可見。"
+        }
+      ]
+    },
+    "formatComparison": {
+      "title": "您應該選擇哪種格式？",
+      "summary": "JPG 是安全的預設選項。當您需要像素級完美品質或透明度時，PNG 是您的選擇。WebP 是任何注重檔案大小的數位使用場景的現代選擇。這三種格式都是從同一個 HEIC 來源生成的，無需伺服器往返。",
+      "table": {
+        "headers": ["格式", "壓縮", "透明度", "最適合"],
+        "rows": [
+          ["JPG", "有損", "否", "分享、列印、社群媒體——隨處可開啟"],
+          ["PNG", "無損", "是", "設計、編輯、歸檔——無品質損失"],
+          ["WebP", "有損", "是", "網站、應用程式、儲存——比 JPG 小 25-35%"]
+        ]
+      }
+    },
+    "homeFaq": {
+      "title": "常見問題",
+      "items": [
+        {
+          "question": "這真的是免費的嗎？",
+          "answer": "是的。無需註冊帳號，無需綁定信用卡，沒有任何使用限制。轉換器基於開源軟體在您的瀏覽器中執行，所有功能均免費開放。"
+        },
+        {
+          "question": "我的檔案會被上傳到伺服器嗎？",
+          "answer": "不會。整個轉換過程都在您的瀏覽器內透過 WebAssembly 完成。您的照片永遠不會離開您的裝置。從設計上我們就無法查看、儲存或分享您的照片。"
+        },
+        {
+          "question": "輸出品質如何？",
+          "answer": "JPG 預設在原始解析度下為 90% 品質。PNG 是像素級完美無損。WebP 以更小的檔案大小匹配 JPG 品質。如果您需要更小的檔案，可以調整 JPG 品質滑桿。"
+        },
+        {
+          "question": "我可以一次轉換多個檔案嗎？",
+          "answer": "可以。您可以拖入整個資料夾，也可以多選檔案。工具會自動將它們加入佇列並依序轉換。您可以逐個下載轉換結果，也可以將所有檔案打包成一個 ZIP 壓縮檔下載。"
+        }
+      ]
+    }
+  },
+  "demo": {
+    "title": "HEIC 轉 JPG 演示",
+    "selectFile": "選擇 HEIC 檔案",
+    "converting": "轉換中...",
+    "downloadJpg": "下載 JPG",
+    "error": {
+      "jpeg": "偵測到您上傳的檔案實際是 JPEG 格式，無需轉換",
+      "png": "偵測到您上傳的檔案實際是 PNG 格式",
+      "webp": "偵測到您上傳的檔案實際是 WebP 格式",
+      "unknown": "無法識別檔案格式，請確認是否為有效的 HEIC 圖片",
+      "conversionFailed": "轉換失敗，檔案可能損壞或格式不受支援"
+    }
+  },
+  "header": {
+    "search": "搜尋",
+    "searchPlaceholder": "搜尋工具...",
+    "noResults": "未找到結果",
+    "status": "線上",
+    "menu": "切換選單",
+    "searchAria": "搜尋工具",
+    "chooseLanguage": "選擇語言",
+    "blog": "部落格",
+    "navigate": "導航",
+    "open": "開啟",
+    "jump": "跳轉",
+    "menuTitle": "選單",
+    "closeMenu": "關閉選單"
+  },
+  "sidebar": {
+    "home": "首頁",
+    "blog": "部落格",
+    "proTipTitle": "使用技巧",
+    "proTipTextBefore": "按 ",
+    "proTipTextAfter": " 快速搜尋並跳轉到任意工具。",
+    "categories": {
+      "imageConversion": "圖片轉換"
+    },
+    "tools": {
+      "heicToJpg": "批量 HEIC 轉 JPG",
+      "heicToJpgDesc": "將 HEIC 格式轉換為 JPG 格式",
+      "heicToPng": "批量 HEIC 轉 PNG",
+      "heicToPngDesc": "將 HEIC 格式轉換為 PNG 格式",
+      "heicToWebp": "批量 HEIC 轉 WebP",
+      "heicToWebpDesc": "將 HEIC 格式轉換為 WebP 格式"
+    }
+  },
+  "howTo": {
+    "title": "使用方法",
+    "tools": {
+      "heicToJpg": {
+        "heading": "如何將 HEIC 轉換為 JPG",
+        "steps": [
+          {
+            "title": "拖入 HEIC 檔案",
+            "description": "從 iPhone 或電腦拖入照片，或點擊瀏覽選擇檔案。支援同時處理多個檔案。"
+          },
+          {
+            "title": "即時轉換",
+            "description": "工具完全在您的瀏覽器中運行。無需上傳，無需等待，沒有伺服器排隊。"
+          },
+          {
+            "title": "下載 JPG",
+            "description": "下載 JPG — 任何裝置都能開啟。透過品質滑塊在大小與畫質間自由調節。"
+          }
+        ]
+      },
+      "heicToPng": {
+        "heading": "如何將 HEIC 轉換為 PNG",
+        "steps": [
+          {
+            "title": "拖入 HEIC 檔案",
+            "description": "從 iPhone 或電腦拖入照片，或點擊瀏覽選擇檔案。支援同時處理多個檔案。"
+          },
+          {
+            "title": "即時轉換",
+            "description": "工具完全在您的瀏覽器中運行。無需上傳，無需等待，沒有伺服器排隊。"
+          },
+          {
+            "title": "下載 PNG",
+            "description": "下載 PNG — 無損壓縮，透明通道完整保留。適合編輯、設計和存檔。"
+          }
+        ]
+      },
+      "heicToWebp": {
+        "heading": "如何將 HEIC 轉換為 WebP",
+        "steps": [
+          {
+            "title": "拖入 HEIC 檔案",
+            "description": "從 iPhone 或電腦拖入照片，或點擊瀏覽選擇檔案。支援同時處理多個檔案。"
+          },
+          {
+            "title": "即時轉換",
+            "description": "工具完全在您的瀏覽器中運行。無需上傳，無需等待，沒有伺服器排隊。"
+          },
+          {
+            "title": "下載 WebP",
+            "description": "下載 WebP — 同等畫質下比 JPG 更小。非常適合網站和應用程式。"
+          }
+        ]
+      }
+    }
+  },
+  "about": {
+    "title": "關於",
+    "tools": {
+      "heicToJpg": {
+        "heading": "關於 HEIC 轉 JPG",
+        "paragraphs": [
+          "HEIC 是自 iOS 11 起 Apple 的預設照片格式。它在保持同等視覺品質的前提下，將圖片壓縮至 JPG 一半的大小。代價是：大多數 Windows 電腦、Android 裝置、網頁平台和老舊應用程式都無法開啟它。",
+          "此工具直接在您的瀏覽器中將 HEIC 檔案轉換為 JPG。照片不會離開您的裝置——轉換透過 WebAssembly 在本地完成。沒有上傳佇列，沒有伺服器處理，沒有隱私風險。",
+          "輸出保留完整解析度和色彩精度。預設 90% 品質下與原始圖片的差異肉眼不可見。JPG 無需任何額外軟體即可在所有裝置上開啟——沒有隱藏壓縮，沒有浮水印，沒有限制。"
+        ]
+      },
+      "heicToPng": {
+        "heading": "關於 HEIC 轉 PNG",
+        "paragraphs": [
+          "HEIC 是自 iOS 11 起 Apple 的預設照片格式。它在保持同等視覺品質的前提下，將圖片壓縮至 JPG 一半的大小。代價是：大多數 Windows 電腦、Android 裝置、網頁平台和老舊應用程式都無法開啟它。",
+          "此工具直接在您的瀏覽器中將 HEIC 檔案轉換為 PNG。PNG 是一種支援透明通道的無損格式，非常適合設計工作、編輯和存檔。照片不會離開您的裝置——轉換透過 WebAssembly 在本地完成。",
+          "輸出在像素級別精確：完整解析度、精準色彩和透明通道全部保留。PNG 採用無損壓縮，不會丟棄任何資料。非常適合設計工作流程和存檔——沒有浮水印，沒有限制。"
+        ]
+      },
+      "heicToWebp": {
+        "heading": "關於 HEIC 轉 WebP",
+        "paragraphs": [
+          "HEIC 是自 iOS 11 起 Apple 的預設照片格式。它在保持同等視覺品質的前提下，將圖片壓縮至 JPG 一半的大小。代價是：大多數 Windows 電腦、Android 裝置、網頁平台和老舊應用程式都無法開啟它。",
+          "此工具直接在您的瀏覽器中將 HEIC 檔案轉換為 WebP。WebP 是 Google 開發的現代圖片格式，相比 JPG 和 PNG 提供更好的壓縮效果。照片不會離開您的裝置——轉換透過 WebAssembly 在本地完成。",
+          "輸出在解析度和色彩上與原始圖片一致，但檔案體積比同等 JPG 小 25% 到 35%。所有現代瀏覽器均已原生支援——無需外掛程式，沒有浮水印，沒有限制。"
+        ]
+      }
+    }
+  },
+  "tryOther": {
+    "title": "試試其他工具"
+  },
+  "faq": {
+    "title": "常見問題",
+    "tools": {
+      "heicToJpg": [
+        {
+          "question": "什麼是 HEIC 格式，為什麼需要轉換？",
+          "answer": "HEIC 是 iPhone 和 iPad 的預設照片格式。它能節省儲存空間，但很多應用程式、網站和老舊裝置並不支援。轉換為 JPG 後，您的照片可以在任何地方正常開啟。"
+        },
+        {
+          "question": "JPG 是什麼格式？",
+          "answer": "JPG（也稱 JPEG）是網際網路上使用最廣泛的圖片格式。它採用有損壓縮，在保持照片可接受畫質的同時大幅減小檔案體積。所有裝置、瀏覽器和圖片編輯器都無需外掛程式即可直接開啟。"
+        },
+        {
+          "question": "轉換後的圖片品質會下降嗎？",
+          "answer": "解析度和色彩精度完整保留。JPG 是有損格式，壓縮時會丟棄部分資料——這正是它能減小檔案體積的原因。在預設 90% 品質設定下，這種差異肉眼無法察覺。如果需要更小的檔案，可以調低滑塊，但低於 70% 可能會出現可見的失真。"
+        },
+        {
+          "question": "有檔案大小限制嗎？",
+          "answer": "沒有硬性限制。由於處理完全在您的瀏覽器本地進行，實際限制取決於裝置的記憶體大小。大多數 iPhone 拍攝的 HEIC 照片都能瞬間完成轉換。"
+        },
+        {
+          "question": "需要註冊或付費嗎？",
+          "answer": "不需要。沒有帳號、沒有浮水印、沒有訂閱，也沒有\"付費解鎖高清\"的套路。所有功能完全免費，且沒有任何限制。"
+        },
+        {
+          "question": "我的照片資料安全嗎？",
+          "answer": "安全。所有轉換完全在您的瀏覽器中透過 WebAssembly 完成。照片不會離開您的裝置——不上傳、不經過伺服器、不留任何記錄。"
+        }
+      ],
+      "heicToPng": [
+        {
+          "question": "什麼是 HEIC 格式，為什麼需要轉換？",
+          "answer": "HEIC 是 iPhone 和 iPad 的預設照片格式。它能節省儲存空間，但很多應用程式、網站和老舊裝置並不支援。轉換為 PNG 後，您將獲得支援透明通道的無損格式。"
+        },
+        {
+          "question": "PNG 是什麼格式？",
+          "answer": "PNG 是一種支援透明通道的無損圖片格式。與 JPG 不同，它在壓縮時不會丟棄影像資料，因此非常適合邊緣清晰的圖形、文字、Logo 以及需要透明背景的圖片。"
+        },
+        {
+          "question": "轉換後的圖片品質會下降嗎？",
+          "answer": "不會。PNG 採用無損壓縮，不會丟棄任何影像資料。解析度、色彩精度和透明度都精確保留。代價是檔案體積比 JPG 和 WebP 更大。"
+        },
+        {
+          "question": "有檔案大小限制嗎？",
+          "answer": "沒有硬性限制。由於處理完全在您的瀏覽器本地進行，實際限制取決於裝置的記憶體大小。大多數 iPhone 拍攝的 HEIC 照片都能瞬間完成轉換。"
+        },
+        {
+          "question": "需要註冊或付費嗎？",
+          "answer": "不需要。沒有帳號、沒有浮水印、沒有訂閱，也沒有\"付費解鎖高清\"的套路。所有功能完全免費，且沒有任何限制。"
+        },
+        {
+          "question": "我的照片資料安全嗎？",
+          "answer": "安全。所有轉換完全在您的瀏覽器中透過 WebAssembly 完成。照片不會離開您的裝置——不上傳、不經過伺服器、不留任何記錄。"
+        }
+      ],
+      "heicToWebp": [
+        {
+          "question": "什麼是 HEIC 格式，為什麼需要轉換？",
+          "answer": "HEIC 是 iPhone 和 iPad 的預設照片格式。它能節省儲存空間，但很多應用程式、網站和老舊裝置並不支援。轉換為 WebP 後，您將獲得具有出色壓縮效果的現代格式。"
+        },
+        {
+          "question": "WebP 是什麼格式？",
+          "answer": "WebP 是 Google 開發的現代圖片格式。它在相同畫質下比 JPG 和 PNG 壓縮率更高、檔案更小，同時支援有損/無損壓縮和透明通道。目前主流瀏覽器和平台均已支援。"
+        },
+        {
+          "question": "轉換後的圖片品質會下降嗎？",
+          "answer": "解析度和色彩精度完整保留。WebP 的有損壓縮效率高於 JPG，在相同畫質下檔案更小。在預設 90% 設定下，與原始圖片的差異肉眼無法察覺。你可以透過品質滑塊在檔案大小和畫質之間找到最適合自己的平衡點。"
+        },
+        {
+          "question": "有檔案大小限制嗎？",
+          "answer": "沒有硬性限制。由於處理完全在您的瀏覽器本地進行，實際限制取決於裝置的記憶體大小。大多數 iPhone 拍攝的 HEIC 照片都能瞬間完成轉換。"
+        },
+        {
+          "question": "需要註冊或付費嗎？",
+          "answer": "不需要。沒有帳號、沒有浮水印、沒有訂閱，也沒有\"付費解鎖高清\"的套路。所有功能完全免費，且沒有任何限制。"
+        },
+        {
+          "question": "我的照片資料安全嗎？",
+          "answer": "安全。所有轉換完全在您的瀏覽器中透過 WebAssembly 完成。照片不會離開您的裝置——不上傳、不經過伺服器、不留任何記錄。"
+        }
+      ]
+    }
+  },
+  "blog": {
+    "title": "部落格",
+    "subtitle": "關於檔案格式和轉換的洞察、更新和深度分析。",
+    "allArticles": "全部文章",
+    "featured": "置頂",
+    "latest": "最新",
+    "readTime": "{minutes} 分鐘閱讀",
+    "byAuthor": "作者 {author}",
+    "tldrLabel": "概述",
+    "tocTitle": "本頁目錄",
+    "morePosts": "更多推薦閱讀",
+    "previousPost": "上一篇",
+    "nextPost": "下一篇",
+    "noResults": "該分類下暫無文章。",
+    "categories": {
+      "image-formats": "圖片格式",
+      "privacy": "隱私",
+      "tutorials": "教學",
+      "updates": "更新",
+      "deep-dives": "深度解析"
+    },
+    "pageTitle": "檔案格式洞察與轉換指南"
+  },
+  "footer": {
+    "appShortName": "檔案轉換工廠",
+    "appDescription": "免費 HEIC 圖片轉換器",
+    "privacy": "隱私政策",
+    "terms": "服務條款",
+    "blog": "部落格"
+  },
+  "NotFoundPage": {
+    "code": "404",
+    "description": "頁面未找到",
+    "goHome": "返回首頁"
+  },
+  "Error": {
+    "code": "500",
+    "description": "內部錯誤",
+    "goHome": "返回首頁"
+  },
+  "legal": {
+    "privacy": {
+      "title": "隱私政策",
+      "lastUpdated": "最後更新：2026年5月18日",
+      "sections": [
+        {
+          "title": "概述",
+          "content": [
+            "File Convert Factory（\"我們\"）營運本網站。我們致力於保護您的隱私。本政策說明了我們收集哪些資訊、如何使用這些資訊以及您的權利。"
+          ]
+        },
+        {
+          "title": "資料處理",
+          "content": [
+            "File Convert Factory 上的所有圖片轉換完全在您的瀏覽器中使用 WebAssembly 技術運行。您的圖片永遠不會傳送到我們的伺服器。我們不會儲存、記錄或存取您使用我們的工具處理的任何內容。"
+          ]
+        },
+        {
+          "title": "我們收集的資訊",
+          "content": [
+            "我們透過第三方服務收集最少的非個人資訊：",
+            "- Google Analytics — 我們使用 Google Analytics 了解訪客如何使用我們的網站（頁面瀏覽量、裝置類型、國家）。這些資料是彙總的且匿名的。Google 可能會在您的瀏覽器上設定 Cookie。請參閱 Google 的隱私政策。",
+            "- Google AdSense — 我們使用 Google AdSense 展示廣告。Google 可能會使用 Cookie 和追蹤技術根據您的瀏覽歷史投放個人化廣告。請參閱 Google 如何使用其服務網站的資訊。"
+          ]
+        },
+        {
+          "title": "Cookie",
+          "content": [
+            "我們不設定任何第一方 Cookie。第三方服務（Google Analytics 和 Google AdSense）可能會在您的瀏覽器上設定 Cookie。您可以透過瀏覽器設定控制 Cookie 行為。"
+          ]
+        },
+        {
+          "title": "本地儲存",
+          "content": [
+            "我們使用瀏覽器的本地儲存來儲存偏好設定，例如最近使用的工具。這些資料永遠不會離開您的裝置，可以透過瀏覽器設定清除。"
+          ]
+        },
+        {
+          "title": "第三方連結",
+          "content": [
+            "我們的網站可能包含指向第三方網站的連結。我們不對這些網站的隱私做法負責。"
+          ]
+        },
+        {
+          "title": "兒童隱私",
+          "content": [
+            "我們的服務不面向13歲以下兒童。我們不會故意收集兒童的個人資訊。"
+          ]
+        },
+        {
+          "title": "政策變更",
+          "content": [
+            "我們可能會不時更新本隱私政策。變更將發布在本頁面並更新日期。"
+          ]
+        },
+        {
+          "title": "聯繫我們",
+          "content": ["如果您對本隱私政策有任何疑問，請與我們聯繫。"]
+        }
+      ],
+      "description": "了解 File Convert Factory 如何保護您的隱私。所有檔案均在瀏覽器中本地處理 — 不上傳、無伺服器、不收集資料。"
+    },
+    "terms": {
+      "title": "服務條款",
+      "lastUpdated": "最後更新：2026年5月18日",
+      "sections": [
+        {
+          "title": "條款接受",
+          "content": [
+            "存取和使用 File Convert Factory 即表示您同意受這些服務條款的約束。如果您不同意這些條款，請不要使用我們的服務。"
+          ]
+        },
+        {
+          "title": "服務描述",
+          "content": [
+            "File Convert Factory 提供免費、基於瀏覽器的圖片轉換工具，包括但不限於 HEIC 轉 JPG 轉換。所有轉換完全在您的瀏覽器客戶端運行。"
+          ]
+        },
+        {
+          "title": "服務使用",
+          "content": [
+            "您同意僅將 File Convert Factory 用於合法目的。您不得：",
+            "- 將服務用於任何非法或未經授權的目的",
+            "- 試圖干擾或破壞服務",
+            "- 試圖未經授權存取服務或其系統",
+            "- 使用自動化工具抓取或超載服務"
+          ]
+        },
+        {
+          "title": "您的資料",
+          "content": [
+            "所有資料處理都在您的瀏覽器本地進行。我們不會儲存、傳輸或存取您輸入到我們工具中的任何資料。您對您處理的資料和產生的任何輸出負全部責任。"
+          ]
+        },
+        {
+          "title": "免責聲明",
+          "content": [
+            "File Convert Factory 按\"現狀\"和\"可用\"提供，不提供任何形式的明示或暗示擔保。我們不保證服務不會中斷、無錯誤，或工具的結果準確可靠。您使用服務的風險由您自行承擔。"
+          ]
+        },
+        {
+          "title": "責任限制",
+          "content": [
+            "在法律允許的最大範圍內，File Convert Factory 及其建立者不對因您使用或無法使用服務而導致的任何間接、附帶、特殊、後果性或懲罰性損害承擔責任。"
+          ]
+        },
+        {
+          "title": "智慧財產權",
+          "content": [
+            "File Convert Factory 的名稱、標誌、設計和程式碼歸其各自所有者所有。未經許可，您不得複製、修改或分發服務的任何部分。"
+          ]
+        },
+        {
+          "title": "條款變更",
+          "content": [
+            "我們保留隨時修改這些條款的權利。條款變更後繼續使用服務即表示您接受更新後的條款。"
+          ]
+        },
+        {
+          "title": "聯繫我們",
+          "content": ["如果您對這些條款有任何疑問，請與我們聯繫。"]
+        }
+      ],
+      "description": "閱讀 File Convert Factory 的服務條款。無需帳戶即可在瀏覽器中免費轉換檔案。"
+    }
+  },
+  "tools": {
+    "heicToJpg": {
+      "hero": {
+        "chooseImages": "選擇圖片",
+        "chooseFolder": "選擇資料夾",
+        "convert": "開始轉換",
+        "quality": "品質",
+        "qualityHint": "建議至少 50% 以避免嚴重失真",
+        "uploadTitle": "上傳",
+        "dropzoneTitle": "拖放 HEIC 檔案或資料夾到此處",
+        "dropzoneActive": "鬆開以放置檔案或資料夾",
+        "dropzoneHint": "點擊瀏覽 — 支援 .heic, .heif, .hif",
+        "dropzoneTitleWithFiles": "{count} 個檔案已就緒 — 繼續拖放或轉換",
+        "dropzoneHintWithFiles": "點擊添加更多檔案",
+        "filesAdded": "已添加 {count} 個 HEIC 檔案",
+        "fileAdded": "已添加 1 個 HEIC 檔案",
+        "fileListTitle": "檔案 ({count})",
+        "pendingCount": "{count} 個待轉換",
+        "doneCount": "{count} 個已完成",
+        "failedCount": "{count} 個失敗",
+        "noHeicFound": "未找到 HEIC 檔案，請選擇 .heic、.heif 或 .hif 格式的圖片。",
+        "downloadAll": "全部下載",
+        "clearFailed": "清除失敗項目",
+        "clearAll": "清除全部",
+        "tipsTitle": "小提示",
+        "clearAllModalTitle": "清除所有檔案？",
+        "clearAllModalDescription": "這將移除所有檔案，包括已轉換的檔案。請確認您已下載所需內容。",
+        "cancel": "取消",
+        "confirmClear": "清除全部",
+        "removeModalTitle": "移除此檔案？",
+        "removeModalDescription": "這將從列表中移除 \"{name}\"。如果該檔案已轉換，轉換結果也將被刪除。",
+        "confirmRemove": "移除",
+        "error": {
+          "unsupported": "不支援的格式",
+          "actuallyFormat": "檔案實際為 {format} 格式",
+          "conversionFailed": "轉換失敗"
+        },
+        "statusPending": "就緒",
+        "statusQueued": "等待中",
+        "statusConverting": "轉換中",
+        "statusDone": "完成",
+        "statusError": "失敗",
+        "queuedCount": "{count} 個等待中",
+        "convertingCount": "{count} 個轉換中"
+      }
+    },
+    "heicToPng": {
+      "hero": {
+        "chooseImages": "選擇圖片",
+        "chooseFolder": "選擇資料夾",
+        "convert": "開始轉換",
+        "quality": "品質",
+        "qualityHint": "PNG 為無損格式 — 品質設定不適用",
+        "uploadTitle": "上傳",
+        "dropzoneTitle": "拖放 HEIC 檔案或資料夾到此處",
+        "dropzoneActive": "鬆開以放置檔案或資料夾",
+        "dropzoneHint": "點擊瀏覽 — 支援 .heic, .heif, .hif",
+        "dropzoneTitleWithFiles": "{count} 個檔案已就緒 — 繼續拖放或轉換",
+        "dropzoneHintWithFiles": "點擊添加更多檔案",
+        "filesAdded": "已添加 {count} 個 HEIC 檔案",
+        "fileAdded": "已添加 1 個 HEIC 檔案",
+        "fileListTitle": "檔案 ({count})",
+        "pendingCount": "{count} 個待轉換",
+        "doneCount": "{count} 個已完成",
+        "failedCount": "{count} 個失敗",
+        "noHeicFound": "未找到 HEIC 檔案，請選擇 .heic、.heif 或 .hif 格式的圖片。",
+        "downloadAll": "全部下載",
+        "clearFailed": "清除失敗項目",
+        "clearAll": "清除全部",
+        "tipsTitle": "小提示",
+        "clearAllModalTitle": "清除所有檔案？",
+        "clearAllModalDescription": "這將移除所有檔案，包括已轉換的檔案。請確認您已下載所需內容。",
+        "cancel": "取消",
+        "confirmClear": "清除全部",
+        "removeModalTitle": "移除此檔案？",
+        "removeModalDescription": "這將從列表中移除 \"{name}\"。如果該檔案已轉換，轉換結果也將被刪除。",
+        "confirmRemove": "移除",
+        "error": {
+          "unsupported": "不支援的格式",
+          "actuallyFormat": "檔案實際為 {format} 格式",
+          "conversionFailed": "轉換失敗"
+        },
+        "statusPending": "就緒",
+        "statusQueued": "等待中",
+        "statusConverting": "轉換中",
+        "statusDone": "完成",
+        "statusError": "失敗",
+        "queuedCount": "{count} 個等待中",
+        "convertingCount": "{count} 個轉換中"
+      }
+    },
+    "heicToWebp": {
+      "hero": {
+        "chooseImages": "選擇圖片",
+        "chooseFolder": "選擇資料夾",
+        "convert": "開始轉換",
+        "quality": "品質",
+        "qualityHint": "建議至少 50% 以避免嚴重失真",
+        "uploadTitle": "上傳",
+        "dropzoneTitle": "拖放 HEIC 檔案或資料夾到此處",
+        "dropzoneActive": "鬆開以放置檔案或資料夾",
+        "dropzoneHint": "點擊瀏覽 — 支援 .heic, .heif, .hif",
+        "dropzoneTitleWithFiles": "{count} 個檔案已就緒 — 繼續拖放或轉換",
+        "dropzoneHintWithFiles": "點擊添加更多檔案",
+        "filesAdded": "已添加 {count} 個 HEIC 檔案",
+        "fileAdded": "已添加 1 個 HEIC 檔案",
+        "fileListTitle": "檔案 ({count})",
+        "pendingCount": "{count} 個待轉換",
+        "doneCount": "{count} 個已完成",
+        "failedCount": "{count} 個失敗",
+        "noHeicFound": "未找到 HEIC 檔案，請選擇 .heic、.heif 或 .hif 格式的圖片。",
+        "downloadAll": "全部下載",
+        "clearFailed": "清除失敗項目",
+        "clearAll": "清除全部",
+        "tipsTitle": "小提示",
+        "clearAllModalTitle": "清除所有檔案？",
+        "clearAllModalDescription": "這將移除所有檔案，包括已轉換的檔案。請確認您已下載所需內容。",
+        "cancel": "取消",
+        "confirmClear": "清除全部",
+        "removeModalTitle": "移除此檔案？",
+        "removeModalDescription": "這將從列表中移除 \"{name}\"。如果該檔案已轉換，轉換結果也將被刪除。",
+        "confirmRemove": "移除",
+        "error": {
+          "unsupported": "不支援的格式",
+          "actuallyFormat": "檔案實際為 {format} 格式",
+          "conversionFailed": "轉換失敗"
+        },
+        "statusPending": "就緒",
+        "statusQueued": "等待中",
+        "statusConverting": "轉換中",
+        "statusDone": "完成",
+        "statusError": "失敗",
+        "queuedCount": "{count} 個等待中",
+        "convertingCount": "{count} 個轉換中"
+      }
+    }
+  },
+  "tips": {
+    "tools": {
+      "heicToJpg": {
+        "title": "小提示",
+        "items": [
+          {
+            "title": "HEIC",
+            "desc": "iPhone 格式。體積僅為 JPG 的一半，但相容性有限。"
+          },
+          {
+            "title": "JPG",
+            "desc": "通用格式。任何裝置無需額外軟體即可開啟。"
+          },
+          {
+            "title": "隱私保護",
+            "desc": "純瀏覽器處理。零上傳，零伺服器存取。"
+          },
+          {
+            "title": "批次處理",
+            "desc": "支援資料夾拖入。失敗項目不會阻塞佇列。"
+          }
+        ]
+      },
+      "heicToPng": {
+        "title": "小提示",
+        "items": [
+          {
+            "title": "HEIC",
+            "desc": "iPhone 格式。體積僅為 JPG 的一半，但相容性有限。"
+          },
+          {
+            "title": "PNG",
+            "desc": "無損格式，支援透明。非常適合編輯和設計。"
+          },
+          {
+            "title": "隱私保護",
+            "desc": "純瀏覽器處理。零上傳，零伺服器存取。"
+          },
+          {
+            "title": "批次處理",
+            "desc": "支援資料夾拖入。失敗項目不會阻塞佇列。"
+          }
+        ]
+      },
+      "heicToWebp": {
+        "title": "小提示",
+        "items": [
+          {
+            "title": "HEIC",
+            "desc": "iPhone 格式。體積僅為 JPG 的一半，但相容性有限。"
+          },
+          {
+            "title": "WebP",
+            "desc": "現代格式。比 JPG 更小，畫質相同或更好。"
+          },
+          {
+            "title": "隱私保護",
+            "desc": "純瀏覽器處理。零上傳，零伺服器存取。"
+          },
+          {
+            "title": "批次處理",
+            "desc": "支援資料夾拖入。失敗項目不會阻塞佇列。"
+          }
+        ]
+      }
+    }
+  },
+  "metadata": {
+    "tools": {
+      "heicToJpg": {
+        "title": "批次將HEIC轉換為JPG — 免費、私密、快速",
+        "description": "一次性將多個HEIC檔案轉換為JPG格式。免費批次轉換工具，無需上傳，無需註冊。照片在瀏覽器內處理，隱私絕對安全。"
+      },
+      "heicToPng": {
+        "title": "批次將HEIC轉換為PNG — 免費、私密、快速",
+        "description": "一次性將多個HEIC檔案轉換為PNG格式。免費批次轉換工具，無需上傳，無需註冊。照片在瀏覽器內處理，隱私絕對安全。"
+      },
+      "heicToWebp": {
+        "title": "批次將HEIC轉換為WebP — 免費、私密、快速",
+        "description": "一次性將多個HEIC檔案轉換為WebP格式。免費批次轉換工具，無需上傳，無需註冊。照片在瀏覽器內處理，隱私絕對安全。"
+      }
+    },
+    "blog": {
+      "list": {
+        "title": "部落格 — 檔案格式解析與轉換指南",
+        "description": "探索圖像格式、檔案轉換和隱私相關的文章。來自 File Convert Factory 的免費技術指南和深度解析。"
+      }
+    },
+    "home": {
+      "title": "將 HEIC 轉換為 JPG、PNG、WebP — 免費線上圖片轉換器",
+      "description": "免費線上批次 HEIC 轉 JPG、PNG、WebP 圖片轉換器。在瀏覽器中即時轉換多個檔案 — 無需上傳、無需註冊，檔案永遠不會離開您的裝置。"
+    }
+  }
+}
