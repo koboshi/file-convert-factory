@@ -129,19 +129,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "HEIC → JPG デモ",
-    "selectFile": "HEIC ファイルを選択",
-    "converting": "変換中...",
-    "downloadJpg": "JPG をダウンロード",
-    "error": {
-      "jpeg": "アップロードされたファイルは実際には JPEG 形式です。変換の必要はありません",
-      "png": "アップロードされたファイルは実際には PNG 形式です",
-      "webp": "アップロードされたファイルは実際には WebP 形式です",
-      "unknown": "ファイル形式を認識できません。有効な HEIC 画像であることを確認してください",
-      "conversionFailed": "変換に失敗しました。ファイルが破損しているか、対応していない形式の可能性があります"
-    }
-  },
   "header": {
     "search": "検索",
     "searchPlaceholder": "ツールを検索...",

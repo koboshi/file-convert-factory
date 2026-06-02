@@ -44,7 +44,7 @@ const nextConfig: NextConfig = {
           {
             key: "Content-Security-Policy",
             value:
-              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.file-convert-factory.org; font-src 'self'; connect-src 'self' https://www.google-analytics.com blob:; worker-src blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self';",
+              "default-src 'self'; script-src 'self' 'unsafe-inline' 'unsafe-eval' https://www.googletagmanager.com https://static.cloudflareinsights.com; style-src 'self' 'unsafe-inline'; img-src 'self' data: blob: https://img.file-convert-factory.org; font-src 'self'; connect-src 'self' https://www.google-analytics.com https://*.google-analytics.com blob:; worker-src blob:; frame-ancestors 'self'; base-uri 'self'; form-action 'self';",
           },
         ],
       },

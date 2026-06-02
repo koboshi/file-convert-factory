@@ -89,6 +89,10 @@ export default async function Home({
       url: siteUrl,
       logo: `${baseUrl}/logo.png`,
       description,
+      sameAs: [
+        "https://github.com/koboshi/file-convert-factory",
+        "https://gitee.com/koboshi/file-convert-factory",
+      ],
     }
   )
 

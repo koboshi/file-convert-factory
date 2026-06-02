@@ -213,6 +213,17 @@ body {
   animation: status-pulse 2.5s ease-in-out infinite;
 }
 
+/* reduced motion support for demo animation */
+@media (prefers-reduced-motion: reduce) {
+  .hero-demo *,
+  .hero-demo *::before,
+  .hero-demo *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
+
 /* quality slider custom styles */
 .quality-slider {
   -webkit-appearance: none;

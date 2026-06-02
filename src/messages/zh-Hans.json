@@ -114,19 +114,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "HEIC 转 JPG 演示",
-    "selectFile": "选择 HEIC 文件",
-    "converting": "转换中...",
-    "downloadJpg": "下载 JPG",
-    "error": {
-      "jpeg": "检测到您上传的文件实际是 JPEG 格式，无需转换",
-      "png": "检测到您上传的文件实际是 PNG 格式",
-      "webp": "检测到您上传的文件实际是 WebP 格式",
-      "unknown": "无法识别文件格式，请确认是否为有效的 HEIC 图片",
-      "conversionFailed": "转换失败，文件可能损坏或格式不受支持"
-    }
-  },
   "header": {
     "search": "搜索",
     "searchPlaceholder": "搜索工具...",

@@ -129,19 +129,6 @@
       ]
     }
   },
-  "demo": {
-    "title": "HEIC to JPG Demo",
-    "selectFile": "Select HEIC File",
-    "converting": "Converting...",
-    "downloadJpg": "Download JPG",
-    "error": {
-      "jpeg": "The file you uploaded is actually in JPEG format, no conversion needed",
-      "png": "The file you uploaded is actually in PNG format",
-      "webp": "The file you uploaded is actually in WebP format",
-      "unknown": "Unable to recognize the file format, please make sure it is a valid HEIC image",
-      "conversionFailed": "Conversion failed, the file may be corrupted or the format is not supported"
-    }
-  },
   "header": {
     "search": "Search",
     "searchPlaceholder": "Search tools...",
