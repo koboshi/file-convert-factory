@@ -38,6 +38,8 @@ export interface ToolItem {
   tipsKey?: string
   /** 相关工具ID列表(用于Try Other组件推荐) */
   relatedToolIds?: string[]
+  /** 相关博客文章slug列表(用于Related Posts组件推荐) */
+  relatedBlogSlugs?: string[]
 }
 
 export interface ToolCategory {
@@ -79,6 +81,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
         howToKey: "heicToJpg",
         tipsKey: "heicToJpg",
         relatedToolIds: ["heic-to-png", "heic-to-webp"],
+        relatedBlogSlugs: ["what-is-heic", "history-of-jpg"],
       },
       {
         id: "heic-to-png",
@@ -93,6 +96,7 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
         howToKey: "heicToPng",
         tipsKey: "heicToPng",
         relatedToolIds: ["heic-to-jpg", "heic-to-webp"],
+        relatedBlogSlugs: ["what-is-heic", "birth-of-png"],
       },
       {
         id: "heic-to-webp",
@@ -107,6 +111,74 @@ export const TOOL_CATEGORIES: ToolCategory[] = [
         howToKey: "heicToWebp",
         tipsKey: "heicToWebp",
         relatedToolIds: ["heic-to-jpg", "heic-to-png"],
+        relatedBlogSlugs: ["what-is-heic", "birth-of-webp"],
+      },
+      {
+        id: "jpg-to-png",
+        nameKey: "tools.jpgToPng",
+        descKey: "tools.jpgToPngDesc",
+        href: "/tools/jpg-to-png",
+        keywords: "convert jpg jpeg png image photo transparent lossless batch",
+        color: "blue",
+        icon: "Image",
+        faqKey: "jpgToPng",
+        aboutKey: "jpgToPng",
+        howToKey: "jpgToPng",
+        tipsKey: "jpgToPng",
+        relatedToolIds: ["jpg-to-webp", "jpg-to-ico"],
+        relatedBlogSlugs: ["history-of-jpg", "birth-of-png"],
+      },
+      {
+        id: "jpg-to-webp",
+        nameKey: "tools.jpgToWebp",
+        descKey: "tools.jpgToWebpDesc",
+        href: "/tools/jpg-to-webp",
+        keywords: "convert jpg jpeg webp image photo modern web batch optimize",
+        color: "rose",
+        icon: "Image",
+        faqKey: "jpgToWebp",
+        aboutKey: "jpgToWebp",
+        howToKey: "jpgToWebp",
+        tipsKey: "jpgToWebp",
+        relatedToolIds: ["jpg-to-png", "jpg-to-ico"],
+        relatedBlogSlugs: ["history-of-jpg", "birth-of-webp"],
+      },
+      {
+        id: "jpg-to-ico",
+        nameKey: "tools.jpgToIco",
+        descKey: "tools.jpgToIcoDesc",
+        href: "/tools/jpg-to-ico",
+        keywords: "convert jpg jpeg ico icon favicon image photo windows batch",
+        color: "violet",
+        icon: "Image",
+        faqKey: "jpgToIco",
+        aboutKey: "jpgToIco",
+        howToKey: "jpgToIco",
+        tipsKey: "jpgToIco",
+        relatedToolIds: ["jpg-to-png", "jpg-to-webp"],
+        relatedBlogSlugs: ["ico-format-deep-dive", "history-of-jpg"],
+      },
+    ],
+  },
+  {
+    id: "text-conversion",
+    nameKey: "categories.textConversion",
+    items: [
+      {
+        id: "text-repeater",
+        nameKey: "tools.textRepeater",
+        descKey: "tools.textRepeaterDesc",
+        href: "/tools/text-repeater",
+        keywords:
+          "text repeat repeater duplicate copy multiply string generator emoji whatsapp",
+        color: "orange",
+        popular: false,
+        icon: "Type",
+        faqKey: "textRepeater",
+        aboutKey: "textRepeater",
+        howToKey: "textRepeater",
+        tipsKey: "textRepeater",
+        relatedToolIds: [],
       },
     ],
   },
@@ -140,6 +212,22 @@ export const TOOL_PAGE_CONFIGS: Record<string, ToolPageConfig> = {
   "heic-to-webp": {
     id: "heic-to-webp",
     metadataNamespace: "metadata.tools.heicToWebp",
+  },
+  "jpg-to-png": {
+    id: "jpg-to-png",
+    metadataNamespace: "metadata.tools.jpgToPng",
+  },
+  "jpg-to-webp": {
+    id: "jpg-to-webp",
+    metadataNamespace: "metadata.tools.jpgToWebp",
+  },
+  "jpg-to-ico": {
+    id: "jpg-to-ico",
+    metadataNamespace: "metadata.tools.jpgToIco",
+  },
+  "text-repeater": {
+    id: "text-repeater",
+    metadataNamespace: "metadata.tools.textRepeater",
   },
 }
 

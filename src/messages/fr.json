@@ -64,7 +64,7 @@
       "steps": [
         {
           "title": "Déposez vos fichiers",
-          "description": "Faites glisser des photos depuis votre iPhone, l'app Photos ou le gestionnaire de fichiers. Vous pouvez sélectionner plusieurs fichiers ou un dossier entier. Nonus lisons la signature de fichier de chaque image pour confirmer qu'il s'agit bien de HEIC avant de faire quoi que ce soit d'autre."
+          "description": "Faites glisser des photos depuis votre iPhone, l'app Photos ou le gestionnaire de fichiers. Vous pouvez sélectionner plusieurs fichiers ou un dossier entier. Nous lisons la signature de fichier de chaque image pour confirmer qu'il s'agit bien de HEIC avant de faire quoi que ce soit d'autre."
         },
         {
           "title": "Choisissez votre format",
@@ -151,7 +151,8 @@
     "proTipTextBefore": "Appuie sur ",
     "proTipTextAfter": " pour rechercher rapidement et accéder à n'importe quel outil.",
     "categories": {
-      "imageConversion": "Convertir une image"
+      "imageConversion": "Convertir une image",
+      "textConversion": "Conversion de texte"
     },
     "tools": {
       "heicToJpg": "Batch HEIC to JPG",
@@ -159,7 +160,15 @@
       "heicToPng": "Batch HEIC to PNG",
       "heicToPngDesc": "Convertir le format HEIC en format PNG",
       "heicToWebp": "Batch HEIC to WebP",
-      "heicToWebpDesc": "Convertir le format HEIC en format WebP"
+      "heicToWebpDesc": "Convertir le format HEIC en format WebP",
+      "jpgToPng": "Convertir JPG en PNG par lots",
+      "jpgToPngDesc": "Convertis JPG en PNG transparent dans le navigateur",
+      "jpgToWebp": "Convertir JPG en WebP par lots",
+      "jpgToWebpDesc": "Convertis JPG en WebP plus petit dans le navigateur",
+      "jpgToIco": "Convertir JPG en ICO par lots",
+      "jpgToIcoDesc": "Convertis JPG en icônes ICO Windows dans le navigateur",
+      "textRepeater": "Text Repeater",
+      "textRepeaterDesc": "Répétez du texte, des emojis et des symboles avec des séparateurs personnalisés. Jusqu'à 10 000 fois, sans inscription."
     }
   },
   "howTo": {
@@ -215,6 +224,74 @@
             "description": "Télécharge le WebP — plus léger que le JPG à qualité égale. Parfait pour les sites web et les apps."
           }
         ]
+      },
+      "jpgToPng": {
+        "heading": "Comment convertir JPG en PNG",
+        "steps": [
+          {
+            "title": "Dépose tes fichiers JPG",
+            "description": "Fais glisser des photos depuis ton ordinateur ou clique pour parcourir. On accepte les fichiers JPG et JPEG."
+          },
+          {
+            "title": "Convertis instantanément",
+            "description": "L'outil fonctionne entièrement dans ton navigateur. Pas d'upload, pas d'attente, pas de file d'attente serveur."
+          },
+          {
+            "title": "Télécharge PNG",
+            "description": "Télécharge PNG — sans perte avec transparence préservée. Idéal pour l'édition, le design et l'archivage."
+          }
+        ]
+      },
+      "jpgToWebp": {
+        "heading": "Comment convertir JPG en WebP",
+        "steps": [
+          {
+            "title": "Dépose tes fichiers JPG",
+            "description": "Fais glisser des photos depuis ton ordinateur ou clique pour parcourir. On accepte les fichiers JPG et JPEG."
+          },
+          {
+            "title": "Convertis instantanément",
+            "description": "L'outil fonctionne entièrement dans ton navigateur. Pas d'upload, pas d'attente, pas de file d'attente serveur."
+          },
+          {
+            "title": "Télécharge WebP",
+            "description": "Télécharge WebP — plus petit que JPG à la même qualité. Parfait pour les sites web et les applications."
+          }
+        ]
+      },
+      "jpgToIco": {
+        "heading": "Comment convertir JPG en ICO",
+        "steps": [
+          {
+            "title": "Dépose tes fichiers JPG",
+            "description": "Fais glisser des photos depuis ton ordinateur ou clique pour parcourir. On accepte les fichiers JPG et JPEG."
+          },
+          {
+            "title": "Convertis instantanément",
+            "description": "L'outil fonctionne entièrement dans ton navigateur. Pas d'upload, pas d'attente, pas de file d'attente serveur."
+          },
+          {
+            "title": "Télécharge ICO",
+            "description": "Télécharge ICO — fichiers icônes de plusieurs tailles prêts pour Windows et les favicons."
+          }
+        ]
+      },
+      "textRepeater": {
+        "heading": "Comment utiliser le répéteur de texte",
+        "steps": [
+          {
+            "title": "Entrez votre texte",
+            "description": "Tapez ou collez n'importe quel texte, emoji ou symbole. Tapez un emoji de la barre rapide pour l'insérer instantanément."
+          },
+          {
+            "title": "Choisissez vos paramètres",
+            "description": "Choisissez un séparateur, définissez le nombre de répétitions et sélectionnez un mode — Basique, Numéroté ou WhatsApp."
+          },
+          {
+            "title": "Copiez votre résultat",
+            "description": "La sortie se met à jour en direct au fur et à mesure que vous tapez. Consultez les statistiques, puis cliquez sur Copier pour l'enregistrer dans le presse-papiers."
+          }
+        ]
       }
     }
   },
@@ -243,6 +320,38 @@
           "HEIC est le format photo par défaut d'Apple depuis iOS 11. Il compresse les images à moitié la taille du JPG tout en conservant la même qualité visuelle. Le revers de la médaille : la plupart des PC Windows, appareils Android, plateformes web et apps anciennes ne peuvent pas l'ouvrir.",
           "Cet outil convertit les fichiers HEIC en WebP directement dans ton navigateur. WebP est un format d'image moderne développé par Google qui offre une compression supérieure au JPG et au PNG. Tes photos ne quittent jamais ton appareil — la conversion se fait localement avec WebAssembly.",
           "La sortie correspond à l'original en résolution et couleurs, mais avec des fichiers 25 à 35% plus petits qu'un JPG équivalent. Tous les navigateurs modernes le supportent nativement — pas de plugin nécessaire, pas de filigrane, pas de limite."
+        ]
+      },
+      "jpgToPng": {
+        "heading": "À propos de JPG vers PNG",
+        "paragraphs": [
+          "Le JPG convient bien aux photos, mais il a deux limites strictes : pas de transparence, et chaque sauvegarde dégrade davantage la qualité. Si vous devez placer un logo sur un arrière-plan coloré, supprimer un arrière-plan, ou éditer une image de manière répétée sans perte de qualité, le JPG n'est pas le bon point de départ. Le PNG résout ces trois problèmes.",
+          "Cet outil convertit les fichiers JPG en PNG directement dans ton navigateur. PNG est un format sans perte qui prend en charge la transparence, ce qui le rend idéal pour le travail de design, l'édition et l'archivage. Tes photos ne quittent jamais ton appareil — la conversion s'exécute localement avec l'API Canvas. Pas de file d'attente d'upload, pas de traitement serveur, pas de risque pour ta vie privée.",
+          "La sortie est parfaite au pixel près : pleine résolution, couleurs exactes et transparence préservée. PNG utilise une compression sans perte, donc rien n'est jeté. Idéal pour les pipelines de design et l'archivage — pas de filigrane, pas de limite."
+        ]
+      },
+      "jpgToWebp": {
+        "heading": "À propos de JPG vers WebP",
+        "paragraphs": [
+          "La vitesse de page est un facteur de classement. Une bannière JPG de 500 Ko devient un fichier WebP de 320 Ko sans différence visible — soit 180 Ko de moins par visiteur. Pour une page produit avec douze images, les économies s'accumulent en plusieurs secondes de temps de chargement. WebP est le format que Google utilise lui-même sur Search, YouTube et Maps. Si vos images vivent sur le web, elles devraient probablement être en WebP.",
+          "Cet outil convertit les fichiers JPG en WebP directement dans ton navigateur. WebP est un format d'image moderne développé par Google qui offre une meilleure compression que JPG et PNG. Tes photos ne quittent jamais ton appareil — la conversion s'exécute localement avec l'API Canvas. Pas de file d'attente d'upload, pas de traitement serveur, pas de risque pour ta vie privée.",
+          "La sortie correspond à l'original en résolution et en couleur, mais avec un fichier 25 à 35% plus petit qu'un JPG équivalent. Tous les navigateurs modernes le prennent en charge nativement — pas de plugin requis, pas de filigrane, pas de limite."
+        ]
+      },
+      "jpgToIco": {
+        "heading": "À propos de JPG vers ICO",
+        "paragraphs": [
+          "Une favicon doit être nette à 16×16 pixels dans un onglet de navigateur et claire à 256×256 pixels sur un bureau haute résolution. Le JPG n'a jamais été conçu pour cela — c'est un format photo sans support multi-résolution natif et sans canal alpha pour les arrière-plans transparents. L'ICO est le format conteneur que Windows et les navigateurs attendent pour les icônes, stockant plusieurs tailles de bitmap dans un seul fichier pour que le système choisisse automatiquement la bonne.",
+          "Cet outil convertit les fichiers JPG en ICO directement dans ton navigateur. ICO est le format d'icône standard pour Windows et les favicons. Tes photos ne quittent jamais ton appareil — la conversion s'exécute localement avec l'API Canvas. Pas de file d'attente d'upload, pas de traitement serveur, pas de risque pour ta vie privée.",
+          "Génère automatiquement les tailles d'icônes couramment utilisées (16×16 à 256×256) basées sur ton image source dans un seul fichier ICO. Les tailles supérieures à l'image source sont ignorées pour éviter les artefacts de mise à l'échelle. Parfait pour les favicons de sites web et les icônes d'applications Windows — pas de plugin requis, pas de filigrane, pas de limite."
+        ]
+      },
+      "textRepeater": {
+        "heading": "À propos du répéteur de texte",
+        "paragraphs": [
+          "Un outil gratuit qui répète n'importe quel texte, emoji ou symbole jusqu'à 10 000 fois — instantanément, dans votre navigateur. Pas d'inscription, pas de serveurs, pas de suivi. Votre texte ne quitte jamais votre appareil.",
+          "Trois modes couvrent la plupart des cas d'usage. Basique répète votre texte avec le séparateur de votre choix. Numéroté ajoute un numéro séquentiel avant chaque ligne — pratique pour les listes de contrôle et les modèles. WhatsApp force les sauts de ligne comme séparateurs et suit le nombre de caractères par rapport à la limite de 4 096 caractères, pour que vous sachiez exactement quand votre message est prêt à être envoyé.",
+          "Ajoutez des séparateurs personnalisés, insérez des emojis en un tap et regardez la sortie se mettre à jour en direct. Utilisez-le pour les légendes de réseaux sociaux, les données de test, les lignes décoratives, l'entraînement de vocabulaire, ou toute tâche nécessitant du texte répété."
         ]
       }
     }
@@ -330,6 +439,106 @@
           "question": "Mes photos sont-elles en sécurité ?",
           "answer": "Oui. Toutes les conversions se font entièrement dans ton navigateur avec WebAssembly. Tes photos ne quittent jamais ton appareil — pas d'upload, pas de serveurs, pas de logs."
         }
+      ],
+      "jpgToPng": [
+        {
+          "question": "Pourquoi convertir JPG en PNG ?",
+          "answer": "PNG est un format sans perte qui supporte la transparence. Contrairement à JPG, il ne jette pas les données d'image lors de la compression. Cela le rend idéal pour les graphiques aux bords nets, le texte, les logos et toute image nécessitant un arrière-plan transparent."
+        },
+        {
+          "question": "Qu'est-ce que le format PNG ?",
+          "answer": "PNG est un format d'image sans perte qui supporte la transparence. Contrairement à JPG, il ne jette pas les données d'image lors de la compression, ce qui le rend idéal pour les graphiques aux bords nets, le texte, les logos et toute image nécessitant un arrière-plan transparent."
+        },
+        {
+          "question": "La qualité de l'image sera-t-elle préservée ?",
+          "answer": "Oui. PNG utilise une compression sans perte, ce qui signifie qu'aucune donnée d'image n'est jetée. La résolution, la précision des couleurs et toute transparence sont préservées exactement. Le compromis est des fichiers plus volumineux que du JPG ou WebP."
+        },
+        {
+          "question": "Y a-t-il une limite de taille de fichier ?",
+          "answer": "Il n'y a pas de limite stricte. Étant donné que le traitement s'exécute localement dans ton navigateur, la limite pratique dépend de la mémoire de ton appareil. La plupart des photos se convertissent instantanément."
+        },
+        {
+          "question": "Dois-je créer un compte ou payer ?",
+          "answer": "Non. Il n'y a pas de compte, pas de filigrane, pas d'abonnement et pas de piège \"passe à la HD\". Chaque fonctionnalité est entièrement gratuite et illimitée."
+        },
+        {
+          "question": "Mes photos sont-elles en sécurité ?",
+          "answer": "Oui. Toutes les conversions se déroulent entièrement dans ton navigateur à l'aide de l'API Canvas. Tes photos ne quittent jamais ton appareil — pas d'upload, pas de serveurs, pas de logs."
+        }
+      ],
+      "jpgToWebp": [
+        {
+          "question": "Pourquoi convertir JPG en WebP ?",
+          "answer": "WebP est un format d'image moderne développé par Google. Il compresse mieux que JPG et PNG — des fichiers plus petits à la même qualité visuelle — et supporte à la fois la compression avec et sans perte ainsi que la transparence. La plupart des navigateurs et plateformes modernes le supportent maintenant."
+        },
+        {
+          "question": "Qu'est-ce que le format WebP ?",
+          "answer": "WebP est un format d'image moderne développé par Google. Il compresse mieux que JPG et PNG — des fichiers plus petits à la même qualité visuelle — et supporte à la fois la compression avec et sans perte ainsi que la transparence. La plupart des navigateurs et plateformes modernes le supportent maintenant."
+        },
+        {
+          "question": "La qualité de l'image sera-t-elle préservée ?",
+          "answer": "La résolution et la précision des couleurs sont entièrement préservées. WebP utilise une compression avec perte plus efficace que JPG, tu obtiens donc des fichiers plus petits à la même qualité visuelle. Avec le réglage par défaut de 90%, la différence avec l'original est invisible à l'œil nu. Tu peux ajuster le curseur pour trouver ton équilibre préféré entre taille et fidélité."
+        },
+        {
+          "question": "Y a-t-il une limite de taille de fichier ?",
+          "answer": "Il n'y a pas de limite stricte. Étant donné que le traitement s'exécute localement dans ton navigateur, la limite pratique dépend de la mémoire de ton appareil. La plupart des photos se convertissent instantanément."
+        },
+        {
+          "question": "Dois-je créer un compte ou payer ?",
+          "answer": "Non. Il n'y a pas de compte, pas de filigrane, pas d'abonnement et pas de piège \"passe à la HD\". Chaque fonctionnalité est entièrement gratuite et illimitée."
+        },
+        {
+          "question": "Mes photos sont-elles en sécurité ?",
+          "answer": "Oui. Toutes les conversions se déroulent entièrement dans ton navigateur à l'aide de l'API Canvas. Tes photos ne quittent jamais ton appareil — pas d'upload, pas de serveurs, pas de logs."
+        }
+      ],
+      "jpgToIco": [
+        {
+          "question": "Pourquoi convertir JPG en ICO ?",
+          "answer": "ICO est le format d'icône standard Windows. Il est utilisé pour les icônes d'applications, les icônes de dossiers et les favicons de sites Web. La conversion de tes images JPG en ICO crée des fichiers d'icônes multi-tailles qui fonctionnent sur toutes les versions de Windows et les navigateurs."
+        },
+        {
+          "question": "Qu'est-ce que le format ICO ?",
+          "answer": "ICO est le format d'icône standard Windows. C'est un conteneur qui contient plusieurs tailles d'image dans un seul fichier. Windows l'utilise pour les icônes d'applications et de dossiers, tandis que les sites Web l'utilisent comme favicon affiché dans les onglets du navigateur."
+        },
+        {
+          "question": "Quelles tailles d'icônes sont générées ?",
+          "answer": "L'outil génère les tailles standard courantes (16×16, 24×24, 32×32, 48×48, 64×64, 128×128 et 256×256) en fonction de ton image source. Les tailles supérieures à l'image source sont automatiquement ignorées pour éviter les artefacts de mise à l'échelle. Tu peux également sélectionner manuellement les tailles à inclure avant la conversion."
+        },
+        {
+          "question": "Y a-t-il une limite de taille de fichier ?",
+          "answer": "Il n'y a pas de limite stricte. Étant donné que le traitement s'exécute localement dans ton navigateur, la limite pratique dépend de la mémoire de ton appareil. La plupart des photos se convertissent instantanément."
+        },
+        {
+          "question": "Dois-je créer un compte ou payer ?",
+          "answer": "Non. Il n'y a pas de compte, pas de filigrane, pas d'abonnement et pas de piège \"passe à la HD\". Chaque fonctionnalité est entièrement gratuite et illimitée."
+        },
+        {
+          "question": "Mes photos sont-elles en sécurité ?",
+          "answer": "Oui. Toutes les conversions se déroulent entièrement dans ton navigateur à l'aide de l'API Canvas. Tes photos ne quittent jamais ton appareil — pas d'upload, pas de serveurs, pas de logs."
+        }
+      ],
+      "textRepeater": [
+        {
+          "question": "Ce répéteur de texte est-il gratuit ?",
+          "answer": "Oui, complètement gratuit. Pas d'inscription, pas de limites d'utilisation, pas de filigranes et pas de frais cachés."
+        },
+        {
+          "question": "Mon texte est-il téléchargé sur un serveur ?",
+          "answer": "Non. Tout s'exécute dans votre navigateur. Votre texte n'est jamais envoyé à un serveur, stocké ou enregistré."
+        },
+        {
+          "question": "Quel est le nombre maximal de répétitions ?",
+          "answer": "Vous pouvez répéter du texte jusqu'à 10 000 fois. La limite empêche le navigateur de geler sur des sorties extrêmement volumineuses."
+        },
+        {
+          "question": "À quoi servent les trois modes ?",
+          "answer": "Le mode basique répète votre texte avec le séparateur de votre choix. Le mode numéroté ajoute des numéros séquentiels avant chaque répétition. Le mode WhatsApp utilise des séparateurs de saut de ligne et affiche une vérification de limite de caractères pour WhatsApp, sans mise en forme supplémentaire."
+        },
+        {
+          "question": "Puis-je utiliser des séparateurs personnalisés ?",
+          "answer": "Oui. Choisissez Personnalisé parmi les options de séparateurs et tapez n'importe quel texte, symbole ou emoji que vous souhaitez entre les répétitions."
+        }
       ]
     }
   },
@@ -381,51 +590,51 @@
         {
           "title": "Aperçu",
           "content": [
-            "File Convert Factory (\"nous\", \"notre\") exploite ce site web. Nonus nous engageons à protéger ta vie privée. Cette politique explique quelles informations nous collectons, comment nous les utilisons et tes droits."
+            "File Convert Factory (\"nous\", \"notre\") exploite ce site web. Nous nous engageons à protéger ta vie privée. Cette politique explique quelles informations nous collectons, comment nous les utilisons et tes droits."
           ]
         },
         {
           "title": "Traitement des données",
           "content": [
-            "Toutes les conversions d'images sur File Convert Factory se font entièrement dans ton navigateur grâce à la technologie WebAssembly. Tes images ne sont jamais envoyées à nos serveurs. Nonus ne stockons, ne journalisons et n'avons accès à aucun contenu que tu traites avec nos outils."
+            "Toutes les conversions d'images sur File Convert Factory se font entièrement dans ton navigateur grâce à la technologie WebAssembly. Tes images ne sont jamais envoyées à nos serveurs. Nous ne stockons, ne journalisons et n'avons accès à aucun contenu que tu traites avec nos outils."
           ]
         },
         {
           "title": "Informations que nous collectons",
           "content": [
-            "Nonus collectons des informations minimales et non personnelles via des services tiers :",
-            "- Google Analytics — Nonus utilisons Google Analytics pour comprendre comment les visiteurs utilisent notre site (pages vues, type d'appareil, pays). Ces données sont agrégées et anonymes. Google peut définir des cookies dans ton navigateur. Voir la Politique de confidentialité de Google.",
-            "- Google AdSense — Nonus utilisons Google AdSense pour afficher des publicités. Google peut utiliser des cookies et des technologies de suivi pour diffuser des publicités personnalisées basées sur ton historique de navigation. Voir Comment Google utilise les informations des sites qui utilisent ses services."
+            "Nous collectons des informations minimales et non personnelles via des services tiers :",
+            "- Google Analytics — Nous utilisons Google Analytics pour comprendre comment les visiteurs utilisent notre site (pages vues, type d'appareil, pays). Ces données sont agrégées et anonymes. Google peut définir des cookies dans ton navigateur. Voir la Politique de confidentialité de Google.",
+            "- Google AdSense — Nous utilisons Google AdSense pour afficher des publicités. Google peut utiliser des cookies et des technologies de suivi pour diffuser des publicités personnalisées basées sur ton historique de navigation. Voir Comment Google utilise les informations des sites qui utilisent ses services."
           ]
         },
         {
           "title": "Cookies",
           "content": [
-            "Nonus ne définissons aucun cookie propriétaire. Les services tiers (Google Analytics et Google AdSense) peuvent définir des cookies dans ton navigateur. Tu peux contrôler le comportement des cookies via les paramètres de ton navigateur."
+            "Nous ne définissons aucun cookie propriétaire. Les services tiers (Google Analytics et Google AdSense) peuvent définir des cookies dans ton navigateur. Tu peux contrôler le comportement des cookies via les paramètres de ton navigateur."
           ]
         },
         {
           "title": "Stockage local",
           "content": [
-            "Nonus utilisons le stockage local de ton navigateur pour sauvegarder les préférences comme les outils récemment utilisés. Ces données ne quittent jamais ton appareil et peuvent être effacées via les paramètres de ton navigateur."
+            "Nous utilisons le stockage local de ton navigateur pour sauvegarder les préférences comme les outils récemment utilisés. Ces données ne quittent jamais ton appareil et peuvent être effacées via les paramètres de ton navigateur."
           ]
         },
         {
           "title": "Liens vers des tiers",
           "content": [
-            "Nontre site peut contenir des liens vers des sites web tiers. Nonus ne sommes pas responsables des pratiques de confidentialité de ces sites."
+            "Notre site peut contenir des liens vers des sites web tiers. Nous ne sommes pas responsables des pratiques de confidentialité de ces sites."
           ]
         },
         {
           "title": "Confidentialité des enfants",
           "content": [
-            "Nontre service ne s'adresse pas aux enfants de moins de 13 ans. Nonus ne collectons pas sciemment d'informations personnelles auprès d'enfants."
+            "Notre service ne s'adresse pas aux enfants de moins de 13 ans. Nous ne collectons pas sciemment d'informations personnelles auprès d'enfants."
           ]
         },
         {
           "title": "Modifications de cette politique",
           "content": [
-            "Nonus pouvons mettre à jour cette politique de confidentialité de temps à autre. Les modifications seront publiées sur cette page avec une date mise à jour."
+            "Nous pouvons mettre à jour cette politique de confidentialité de temps à autre. Les modifications seront publiées sur cette page avec une date mise à jour."
           ]
         },
         {
@@ -466,13 +675,13 @@
         {
           "title": "Tes données",
           "content": [
-            "Tout le traitement des données se fait localement dans ton navigateur. Nonus ne stockons, ne transmettons et n'avons accès à aucune donnée que tu saisis dans nos outils. Tu es seul responsable des données que tu traites et de toute sortie générée."
+            "Tout le traitement des données se fait localement dans ton navigateur. Nous ne stockons, ne transmettons et n'avons accès à aucune donnée que tu saisis dans nos outils. Tu es seul responsable des données que tu traites et de toute sortie générée."
           ]
         },
         {
           "title": "Exclusion de garanties",
           "content": [
-            "File Convert Factory est fourni \"tel quel\" et \"selon disponibilité\" sans garanties d'aucune sorte, expresses ou implicites. Nonus ne garantissons pas que le service sera ininterrompu, exempt d'erreurs, ou que les résultats des outils seront exacts ou fiables. Tu utilises le service à tes propres risques."
+            "File Convert Factory est fourni \"tel quel\" et \"selon disponibilité\" sans garanties d'aucune sorte, expresses ou implicites. Nous ne garantissons pas que le service sera ininterrompu, exempt d'erreurs, ou que les résultats des outils seront exacts ou fiables. Tu utilises le service à tes propres risques."
           ]
         },
         {
@@ -490,7 +699,7 @@
         {
           "title": "Modifications des conditions",
           "content": [
-            "Nonus nous réservons le droit de modifier ces conditions à tout moment. L'utilisation continue du service après des modifications constitue l'acceptation des conditions mises à jour."
+            "Nous nous réservons le droit de modifier ces conditions à tout moment. L'utilisation continue du service après des modifications constitue l'acceptation des conditions mises à jour."
           ]
         },
         {
@@ -638,6 +847,180 @@
         "queuedCount": "{count} en attente",
         "convertingCount": "{count} conversion"
       }
+    },
+    "jpgToPng": {
+      "chooseImages": "Choisir des images",
+      "chooseFolder": "Choisir un dossier",
+      "convert": "Convertir",
+      "quality": "Qualité",
+      "qualityHint": "PNG est sans perte — réglage de qualité non applicable",
+      "uploadTitle": "Importer",
+      "dropzoneTitle": "Dépose des fichiers JPG ou un dossier ici",
+      "dropzoneActive": "Relâche pour déposer des fichiers ou un dossier",
+      "dropzoneHint": "Clique pour parcourir — supporte .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} fichiers prêts — dépose-en plus ou convertis",
+      "dropzoneHintWithFiles": "Clique pour ajouter des fichiers",
+      "filesAdded": "{count} fichiers JPG ajoutés",
+      "fileAdded": "1 fichier JPG ajouté",
+      "fileListTitle": "Fichiers ({count})",
+      "pendingCount": "{count} prêts",
+      "doneCount": "{count} terminés",
+      "failedCount": "{count} échoués",
+      "noHeicFound": "Aucun fichier JPG trouvé. Sélectionne des fichiers avec l'extension .jpg ou .jpeg.",
+      "downloadAll": "Tout télécharger",
+      "clearFailed": "Effacer les échecs",
+      "clearAll": "Tout effacer",
+      "tipsTitle": "Conseils",
+      "clearAllModalTitle": "Effacer tous les fichiers ?",
+      "clearAllModalDescription": "Ça supprimera tous les fichiers, y compris ceux convertis. Assure-toi d'avoir téléchargé ce dont tu as besoin.",
+      "cancel": "Annuler",
+      "confirmClear": "Tout effacer",
+      "removeModalTitle": "Supprimer ce fichier ?",
+      "removeModalDescription": "Ça supprimera \"{name}\" de la liste. S'il a été converti, le résultat sera aussi supprimé.",
+      "confirmRemove": "Supprimer",
+      "statusPending": "Prêt",
+      "statusQueued": "En attente",
+      "statusConverting": "Conversion",
+      "statusDone": "Terminé",
+      "statusError": "Échoué",
+      "queuedCount": "{count} en attente",
+      "convertingCount": "{count} en cours de conversion",
+      "error": {
+        "unsupported": "Format non pris en charge",
+        "actuallyFormat": "Le fichier est en réalité au format {format}",
+        "conversionFailed": "Échec de la conversion"
+      }
+    },
+    "jpgToWebp": {
+      "chooseImages": "Choisir des images",
+      "chooseFolder": "Choisir un dossier",
+      "convert": "Convertir",
+      "quality": "Qualité",
+      "qualityHint": "50% minimum recommandé — pour éviter les artefacts sévères",
+      "uploadTitle": "Importer",
+      "dropzoneTitle": "Dépose des fichiers JPG ou un dossier ici",
+      "dropzoneActive": "Relâche pour déposer des fichiers ou un dossier",
+      "dropzoneHint": "Clique pour parcourir — supporte .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} fichiers prêts — dépose-en plus ou convertis",
+      "dropzoneHintWithFiles": "Clique pour ajouter des fichiers",
+      "filesAdded": "{count} fichiers JPG ajoutés",
+      "fileAdded": "1 fichier JPG ajouté",
+      "fileListTitle": "Fichiers ({count})",
+      "pendingCount": "{count} prêts",
+      "doneCount": "{count} terminés",
+      "failedCount": "{count} échoués",
+      "noHeicFound": "Aucun fichier JPG trouvé. Sélectionne des fichiers avec l'extension .jpg ou .jpeg.",
+      "downloadAll": "Tout télécharger",
+      "clearFailed": "Effacer les échecs",
+      "clearAll": "Tout effacer",
+      "tipsTitle": "Conseils",
+      "clearAllModalTitle": "Effacer tous les fichiers ?",
+      "clearAllModalDescription": "Ça supprimera tous les fichiers, y compris ceux convertis. Assure-toi d'avoir téléchargé ce dont tu as besoin.",
+      "cancel": "Annuler",
+      "confirmClear": "Tout effacer",
+      "removeModalTitle": "Supprimer ce fichier ?",
+      "removeModalDescription": "Ça supprimera \"{name}\" de la liste. S'il a été converti, le résultat sera aussi supprimé.",
+      "confirmRemove": "Supprimer",
+      "statusPending": "Prêt",
+      "statusQueued": "En attente",
+      "statusConverting": "Conversion",
+      "statusDone": "Terminé",
+      "statusError": "Échoué",
+      "queuedCount": "{count} en attente",
+      "convertingCount": "{count} en cours de conversion",
+      "error": {
+        "unsupported": "Format non pris en charge",
+        "actuallyFormat": "Le fichier est en réalité au format {format}",
+        "conversionFailed": "Échec de la conversion"
+      }
+    },
+    "jpgToIco": {
+      "chooseImages": "Choisir des images",
+      "chooseFolder": "Choisir un dossier",
+      "convert": "Convertir",
+      "quality": "Qualité",
+      "qualityHint": "ICO est sans perte — réglage de qualité non applicable",
+      "uploadTitle": "Importer",
+      "dropzoneTitle": "Dépose des fichiers JPG ou un dossier ici",
+      "dropzoneActive": "Relâche pour déposer des fichiers ou un dossier",
+      "dropzoneHint": "Clique pour parcourir — supporte .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} fichiers prêts — dépose-en plus ou convertis",
+      "dropzoneHintWithFiles": "Clique pour ajouter des fichiers",
+      "filesAdded": "{count} fichiers JPG ajoutés",
+      "fileAdded": "1 fichier JPG ajouté",
+      "fileListTitle": "Fichiers ({count})",
+      "pendingCount": "{count} prêts",
+      "doneCount": "{count} terminés",
+      "failedCount": "{count} échoués",
+      "noHeicFound": "Aucun fichier JPG trouvé. Sélectionne des fichiers avec l'extension .jpg ou .jpeg.",
+      "downloadAll": "Tout télécharger",
+      "clearFailed": "Effacer les échecs",
+      "clearAll": "Tout effacer",
+      "tipsTitle": "Conseils",
+      "clearAllModalTitle": "Effacer tous les fichiers ?",
+      "clearAllModalDescription": "Ça supprimera tous les fichiers, y compris ceux convertis. Assure-toi d'avoir téléchargé ce dont tu as besoin.",
+      "cancel": "Annuler",
+      "confirmClear": "Tout effacer",
+      "removeModalTitle": "Supprimer ce fichier ?",
+      "removeModalDescription": "Ça supprimera \"{name}\" de la liste. S'il a été converti, le résultat sera aussi supprimé.",
+      "confirmRemove": "Supprimer",
+      "statusPending": "Prêt",
+      "statusQueued": "En attente",
+      "statusConverting": "Conversion",
+      "statusDone": "Terminé",
+      "statusError": "Échoué",
+      "queuedCount": "{count} en attente",
+      "convertingCount": "{count} en cours de conversion",
+      "iconSizesTitle": "Tailles d'icône",
+      "iconSizesHint": "Sélectionne les tailles à inclure dans le fichier ICO. Les tailles supérieures à ton image source sont automatiquement ignorées.",
+      "error": {
+        "unsupported": "Format non pris en charge",
+        "actuallyFormat": "Le fichier est en réalité au format {format}",
+        "conversionFailed": "Échec de la conversion"
+      }
+    },
+    "textRepeater": {
+      "hero": {
+        "inputLabel": "Texte à répéter",
+        "inputPlaceholder": "Tapez ou collez du texte, des symboles ou des emojis à répéter...",
+        "inputCharCount": "{count} caractères",
+        "modeBasic": "Basique",
+        "modeNumbered": "Numéroté",
+        "modeWhatsapp": "WhatsApp",
+        "separatorLabel": "Séparateur",
+        "separatorNewline": "Nouvelle ligne",
+        "separatorSpace": "Espace",
+        "separatorComma": "Virgule",
+        "separatorDash": "Tiret",
+        "separatorPipe": "Pipe",
+        "separatorBullet": "Puce",
+        "separatorNone": "Aucun",
+        "separatorCustom": "Personnalisé",
+        "customSeparatorPlaceholder": "Entrez un séparateur personnalisé...",
+        "repeatCountLabel": "Nombre de répétitions",
+        "repeatCountMax": "Max 10 000",
+        "repeatCountLimitWarning": "Le maximum est 10 000",
+        "quickSelectLabel": "Sélection rapide",
+        "repeatButton": "Répéter le texte",
+        "modeNumberedHint": "Le mode Numéroté ajoute 1. 2. 3. avant chaque ligne — prêt à coller comme une liste numérotée.",
+        "modeWhatsappHint": "Le mode WhatsApp divise la sortie en lignes et suit le nombre de caractères par rapport à la limite de 4 096 caractères de WhatsApp.",
+        "whatsappReady": "WhatsApp prêt ✓",
+        "whatsappOverLimit": "{count} / 4096 — limite dépassée",
+        "clearButton": "Effacer",
+        "copyButton": "Copier",
+        "copiedButton": "Copié",
+        "resultPlaceholder": "Commencez à taper pour voir le résultat...",
+        "statsRepeated": "répétitions",
+        "statsChars": "caractères",
+        "statsWords": "mots",
+        "statsLines": "lignes",
+        "largeOutputWarning": "Une sortie trop volumineuse peut ralentir votre navigateur. Essayez un nombre de répétitions plus petit.",
+        "emojiLabel": "Emojis rapides",
+        "modeLabel": "Mode",
+        "outputLabel": "Résultat",
+        "currentSeparatorLabel": "Séparateur actuel",
+        "copyResultButton": "Copier"
+      }
     }
   },
   "tips": {
@@ -704,6 +1087,90 @@
             "desc": "Dépôt de dossiers accepté. Les échecs ne bloquent pas la file."
           }
         ]
+      },
+      "jpgToPng": {
+        "title": "Conseils",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "Format universel. Fonctionne sur tous les appareils et plateformes."
+          },
+          {
+            "title": "PNG",
+            "desc": "Sans perte avec transparence. Idéal pour l'édition et le design."
+          },
+          {
+            "title": "Confidentialité",
+            "desc": "Uniquement dans le navigateur. Zéro téléchargements, zéro accès serveur."
+          },
+          {
+            "title": "Traitement par lots",
+            "desc": "Dépôts de dossiers acceptés. Les échecs ne bloquent pas la file."
+          }
+        ]
+      },
+      "jpgToWebp": {
+        "title": "Conseils",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "Format universel. Fonctionne sur tous les appareils et plateformes."
+          },
+          {
+            "title": "WebP",
+            "desc": "Format moderne. 25-35% plus petit que JPG à la même qualité."
+          },
+          {
+            "title": "Confidentialité",
+            "desc": "Uniquement dans le navigateur. Zéro téléchargements, zéro accès serveur."
+          },
+          {
+            "title": "Traitement par lots",
+            "desc": "Dépôts de dossiers acceptés. Les échecs ne bloquent pas la file."
+          }
+        ]
+      },
+      "jpgToIco": {
+        "title": "Conseils",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "Format universel. Fonctionne sur tous les appareils et plateformes."
+          },
+          {
+            "title": "ICO",
+            "desc": "Format d'icône Windows. Favicons de plusieurs tailles dans un seul fichier."
+          },
+          {
+            "title": "Confidentialité",
+            "desc": "Uniquement dans le navigateur. Zéro téléchargements, zéro accès serveur."
+          },
+          {
+            "title": "Traitement par lots",
+            "desc": "Dépôts de dossiers acceptés. Les échecs ne bloquent pas la file."
+          }
+        ]
+      },
+      "textRepeater": {
+        "title": "Astuces",
+        "items": [
+          {
+            "title": "Jusqu'à 10 000×",
+            "desc": "Répétez texte, emoji ou symbole jusqu'à 10 000 fois."
+          },
+          {
+            "title": "3 modes",
+            "desc": "Basique, liste numérotée et format WhatsApp."
+          },
+          {
+            "title": "Séparateur perso",
+            "desc": "Sauts de ligne, espaces, virgules ou texte personnalisé."
+          },
+          {
+            "title": "Limite WhatsApp",
+            "desc": "Compteur en temps réel suit la limite de 4 096 caractères."
+          }
+        ]
       }
     }
   },
@@ -720,6 +1187,22 @@
       "heicToWebp": {
         "title": "Convertir HEIC en WebP par lot — Gratuit, privé",
         "description": "Convertis plusieurs fichiers HEIC en WebP en une seule fois. Convertisseur par lot gratuit, sans téléchargement, sans inscription. Tes photos ne quittent jamais ton navigateur."
+      },
+      "jpgToPng": {
+        "title": "Convertir JPG en PNG par lots — Gratuit, privé, directement dans le navigateur",
+        "description": "Convertis les images JPG en PNG par lots dans le navigateur. Qualité sans perte, avec prise en charge de la transparence. Pas d'upload, pas d'inscription — tes fichiers restent sur ton appareil."
+      },
+      "jpgToWebp": {
+        "title": "Convertir JPG en WebP par lots — Gratuit, privé, basé sur le navigateur",
+        "description": "Convertis les images JPG en WebP par lots dans le navigateur. Fichiers plus petits, même qualité. Pas d'upload, pas d'inscription — tes fichiers restent sur ton appareil."
+      },
+      "jpgToIco": {
+        "title": "Convertir JPG en ICO par lots — Générateur de favicon gratuit",
+        "description": "Convertis les images JPG en icônes ICO Windows par lots dans le navigateur. Parfait pour les favicons et les icônes d'applications. Pas d'upload, pas d'inscription — tes fichiers restent sur ton appareil."
+      },
+      "textRepeater": {
+        "title": "Répéteur de texte — Outil en ligne gratuit | Texte, emojis & symboles",
+        "description": "Outil répéteur de texte en ligne gratuit. Répète n'importe quel texte, emoji ou symbole jusqu'à 10 000 fois avec des séparateurs personnalisés. Pas d'inscription, 100% privé — dans le navigateur."
       }
     },
     "blog": {

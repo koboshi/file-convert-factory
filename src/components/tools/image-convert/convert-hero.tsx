@@ -27,15 +27,28 @@ import {
   type FileStatus,
   type OutputFormat,
 } from "@/hooks/use-heic-converter"
+import {
+  useJpgConverter,
+  type JpgOutputFormat,
+} from "@/hooks/use-jpg-converter"
 import { getFilesFromDataTransferItems } from "@/lib/heic-utils"
 
-export type AccentColor = "amber" | "emerald" | "cyan"
+export type AccentColor =
+  | "amber"
+  | "emerald"
+  | "cyan"
+  | "blue"
+  | "rose"
+  | "violet"
 
 export interface ConvertHeroConfig {
   tNamespace: string
-  outputFormat: OutputFormat
+  outputFormat: OutputFormat | JpgOutputFormat
   accentColor: AccentColor
   showQualitySlider: boolean
+  accept?: Record<string, string[]>
+  converterType?: "heic" | "jpg"
+  icoSizes?: number[]
 }
 
 const ACCENT_MAP: Record<
@@ -80,6 +93,36 @@ const ACCENT_MAP: Record<
     text300: "text-cyan-300",
     rgb: "34 211 238",
     shadow: "rgba(6_182_212_0.06)",
+  },
+  blue: {
+    dot: "bg-blue-400",
+    bg500_10: "bg-blue-500/10",
+    bg500_5: "bg-blue-500/5",
+    border500_40: "border-blue-500/40",
+    text400: "text-blue-400",
+    text300: "text-blue-300",
+    rgb: "96 165 250",
+    shadow: "rgba(59_130_246_0.06)",
+  },
+  rose: {
+    dot: "bg-rose-400",
+    bg500_10: "bg-rose-500/10",
+    bg500_5: "bg-rose-500/5",
+    border500_40: "border-rose-500/40",
+    text400: "text-rose-400",
+    text300: "text-rose-300",
+    rgb: "251 113 133",
+    shadow: "rgba(244_63_94_0.06)",
+  },
+  violet: {
+    dot: "bg-violet-400",
+    bg500_10: "bg-violet-500/10",
+    bg500_5: "bg-violet-500/5",
+    border500_40: "border-violet-500/40",
+    text400: "text-violet-400",
+    text300: "text-violet-300",
+    rgb: "167 139 250",
+    shadow: "rgba(139_92_246_0.06)",
   },
 }
 
@@ -269,8 +312,26 @@ function FileCard({
 }
 
 export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
-  const { tNamespace, outputFormat, accentColor, showQualitySlider } = config
+  const {
+    tNamespace,
+    outputFormat,
+    accentColor,
+    showQualitySlider,
+    accept,
+    converterType,
+    icoSizes: configIcoSizes,
+  } = config
   const t = useTranslations(tNamespace)
+
+  const heicConverter = useHeicConverter(outputFormat as OutputFormat, {
+    defaultErrorMessage: t("error.conversionFailed"),
+  })
+  const jpgConverter = useJpgConverter(outputFormat as JpgOutputFormat, {
+    defaultErrorMessage: t("error.conversionFailed"),
+  })
+  const converter =
+    (converterType ?? "heic") === "heic" ? heicConverter : jpgConverter
+
   const {
     files,
     quality,
@@ -288,9 +349,10 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
     pendingCount,
     isConverting,
     formatBytes,
-  } = useHeicConverter(outputFormat, {
-    defaultErrorMessage: t("error.conversionFailed"),
-  })
+    icoSizes,
+    setIcoSizes,
+  } = converter as ReturnType<typeof useHeicConverter> &
+    ReturnType<typeof useJpgConverter>
 
   const [showClearAllModal, setShowClearAllModal] = useState(false)
   const [noHeicNotice, setNoHeicNotice] = useState(false)
@@ -301,6 +363,7 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
   const folderInputRef = useRef<HTMLInputElement>(null)
   const fileListRef = useRef<HTMLDivElement>(null)
   const addedNoticeTimerRef = useRef<NodeJS.Timeout | null>(null)
+  const icoInitRef = useRef(false)
 
   const color = ACCENT_MAP[accentColor]
 
@@ -341,9 +404,24 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
     }
   }, [])
 
+  // ICO 默认尺寸初始化（仅首次挂载时执行一次）
+  useEffect(() => {
+    if (icoInitRef.current) return
+    if (
+      outputFormat === "ico" &&
+      converterType === "jpg" &&
+      configIcoSizes &&
+      configIcoSizes.length > 0 &&
+      (!icoSizes || icoSizes.length === 0)
+    ) {
+      icoInitRef.current = true
+      setIcoSizes(configIcoSizes)
+    }
+  }, [outputFormat, converterType, configIcoSizes, icoSizes, setIcoSizes])
+
   const { getRootProps, getInputProps, isDragActive, open } = useDropzone({
     onDrop: handleDrop,
-    accept: {
+    accept: accept ?? {
       "image/heic": [".heic", ".heif"],
     },
     noClick: true,
@@ -511,6 +589,82 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
         </div>
       )}
 
+      {/* ICO size selection */}
+      {outputFormat === "ico" &&
+        configIcoSizes &&
+        configIcoSizes.length > 0 && (
+          <div className="space-y-2">
+            <div className="flex items-center gap-2">
+              <span
+                className={`text-xs font-medium uppercase tracking-wider ${color.text400}`}
+              >
+                {t("iconSizesTitle")}
+              </span>
+            </div>
+            <div className="flex flex-wrap gap-2">
+              {configIcoSizes.map((size) => {
+                const checked = icoSizes?.includes(size) ?? false
+                const isLastChecked = checked && (icoSizes ?? []).length === 1
+                return (
+                  <label
+                    key={size}
+                    className={`flex items-center gap-1.5 px-3 py-1.5 rounded-lg border transition-colors select-none ${
+                      checked
+                        ? `${color.border500_40} ${color.bg500_10}`
+                        : "border-white/[0.06] bg-white/[0.02] hover:border-white/[0.1]"
+                    } ${isLastChecked || isConverting ? "cursor-not-allowed opacity-60" : "cursor-pointer"}`}
+                  >
+                    <input
+                      type="checkbox"
+                      checked={checked}
+                      onChange={(e) => {
+                        if (!setIcoSizes || isLastChecked) return
+                        if (e.target.checked) {
+                          setIcoSizes(
+                            [...(icoSizes ?? []), size].sort((a, b) => a - b)
+                          )
+                        } else {
+                          setIcoSizes(
+                            (icoSizes ?? []).filter((s) => s !== size)
+                          )
+                        }
+                      }}
+                      disabled={isConverting || isLastChecked}
+                      className="sr-only"
+                    />
+                    <span
+                      className={`w-3.5 h-3.5 rounded-sm border flex items-center justify-center transition-colors ${
+                        checked
+                          ? `${color.border500_40} ${color.bg500_10}`
+                          : "border-white/20"
+                      }`}
+                    >
+                      {checked && (
+                        <svg
+                          className={`w-2.5 h-2.5 ${color.text400}`}
+                          viewBox="0 0 24 24"
+                          fill="none"
+                          stroke="currentColor"
+                          strokeWidth={4}
+                        >
+                          <polyline points="20 6 9 17 4 12" />
+                        </svg>
+                      )}
+                    </span>
+                    <span
+                      className={`text-xs ${checked ? "text-zinc-200" : "text-zinc-400"}`}
+                    >
+                      {size}x{size}
+                    </span>
+                  </label>
+                )
+              })}
+            </div>
+            <span className="text-sm text-zinc-400 leading-relaxed">
+              {t("iconSizesHint")}
+            </span>
+          </div>
+        )}
       {/* Dropzone Panel */}
       <div className="rounded-xl bg-elevated border border-divider overflow-hidden min-h-[300px] lg:min-h-[360px] flex flex-col">
         {/* biao ti lan */}

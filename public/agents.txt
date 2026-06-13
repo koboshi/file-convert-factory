@@ -1,0 +1,7 @@
+# File Convert Factory
+# Standard: https://agents-txt.com
+# JSON: https://file-convert-factory.org/agents.json
+#
+# This is a client-side image conversion tool.
+# No API endpoints, MCP servers, payment systems, or authentication.
+# All processing happens in the user's browser.

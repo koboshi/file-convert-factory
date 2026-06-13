@@ -2,6 +2,7 @@ import type { MetadataRoute } from "next"
 import { getCloudflareContext } from "@opennextjs/cloudflare"
 import { routing } from "@/i18n/routing"
 import { getAlternates } from "@/lib/hreflang"
+import { TOOL_CATEGORIES } from "@/config/tools"
 import blogDataJson from "@/generated/blog-data.json"
 
 /**
@@ -46,15 +47,22 @@ export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
   const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
   const locales = routing.locales
 
+  // 从配置动态提取所有工具路由，确保新增工具自动进入 sitemap
+  const toolRoutes: Array<{ path: string; priority: number }> =
+    TOOL_CATEGORIES.flatMap((category) =>
+      category.items.map((tool) => ({
+        path: tool.href,
+        priority: 0.9,
+      }))
+    )
+
   // 静态路由配置
   const staticRoutes: Array<{ path: string; priority: number }> = [
     { path: "/", priority: 1.0 },
-    { path: "/tools/heic-to-jpg", priority: 0.9 },
-    { path: "/tools/heic-to-png", priority: 0.9 },
-    { path: "/tools/heic-to-webp", priority: 0.9 },
     { path: "/blog", priority: 0.8 },
     { path: "/privacy", priority: 0.3 },
     { path: "/terms", priority: 0.3 },
+    ...toolRoutes,
   ]
 
   // 博客文章路由（从 blog-data.json 读取）

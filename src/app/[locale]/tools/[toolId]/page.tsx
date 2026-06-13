@@ -12,6 +12,7 @@ import HowTo from "@/components/tools/how-to"
 import About from "@/components/tools/about"
 import FAQ from "@/components/tools/faq"
 import TryOther from "@/components/tools/try-other"
+import RelatedPosts from "@/components/tools/related-posts"
 import { TOOL_PAGE_CONFIGS } from "@/config/tools"
 import type { Metadata } from "next"
 
@@ -22,6 +23,13 @@ const heroImports: Record<string, () => Promise<{ default: ComponentType }>> = {
     import("@/components/tools/image-convert/heic-to-png/hero"),
   "heic-to-webp": () =>
     import("@/components/tools/image-convert/heic-to-webp/hero"),
+  "jpg-to-png": () =>
+    import("@/components/tools/image-convert/jpg-to-png/hero"),
+  "jpg-to-webp": () =>
+    import("@/components/tools/image-convert/jpg-to-webp/hero"),
+  "jpg-to-ico": () =>
+    import("@/components/tools/image-convert/jpg-to-ico/hero"),
+  "text-repeater": () => import("@/components/tools/text-repeater/hero"),
 }
 
 export async function generateStaticParams() {
@@ -104,6 +112,7 @@ export default async function ToolPage({
         <HowTo toolId={toolId} />
         <About toolId={toolId} />
         <FAQ toolId={toolId} />
+        <RelatedPosts toolId={toolId} />
       </div>
     </>
   )

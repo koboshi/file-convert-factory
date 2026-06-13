@@ -156,7 +156,8 @@
     "proTipTextBefore": "Drück ",
     "proTipTextAfter": ", um schnell zu suchen und zu einem Tool zu springen.",
     "categories": {
-      "imageConversion": "Bild konvertieren"
+      "imageConversion": "Bild konvertieren",
+      "textConversion": "Textkonvertierung"
     },
     "tools": {
       "heicToJpg": "Batch HEIC to JPG",
@@ -164,7 +165,15 @@
       "heicToPng": "Batch HEIC to PNG",
       "heicToPngDesc": "HEIC-Format in PNG-Format umwandeln",
       "heicToWebp": "Batch HEIC to WebP",
-      "heicToWebpDesc": "HEIC-Format in WebP-Format umwandeln"
+      "heicToWebpDesc": "HEIC-Format in WebP-Format umwandeln",
+      "jpgToPng": "JPG zu PNG stapelweise konvertieren",
+      "jpgToPngDesc": "Konvertiere JPG zu transparentem PNG im Browser",
+      "jpgToWebp": "JPG zu WebP stapelweise konvertieren",
+      "jpgToWebpDesc": "Konvertiere JPG zu kleinerem WebP im Browser",
+      "jpgToIco": "JPG zu ICO stapelweise konvertieren",
+      "jpgToIcoDesc": "Konvertiere JPG zu Windows ICO-Symbolen im Browser",
+      "textRepeater": "Text Repeater",
+      "textRepeaterDesc": "Wiederhole Texte, Emojis und Symbole mit benutzerdefinierten Trennzeichen. Bis zu 10.000 Mal, keine Anmeldung."
     }
   },
   "howTo": {
@@ -220,6 +229,74 @@
             "description": "WebP herunterladen — kleiner als JPG bei gleicher Qualität. Perfekt für Websites und Apps."
           }
         ]
+      },
+      "jpgToPng": {
+        "heading": "JPG in PNG konvertieren",
+        "steps": [
+          {
+            "title": "JPG-Dateien ablegen",
+            "description": "Zieh Fotos von deinem Computer oder klick zum Durchsuchen. Wir akzeptieren JPG- und JPEG-Dateien."
+          },
+          {
+            "title": "Sofort konvertieren",
+            "description": "Das Tool läuft vollständig in deinem Browser. Keine Uploads, kein Warten, keine Server-Warteschlange."
+          },
+          {
+            "title": "PNG herunterladen",
+            "description": "Lade PNG herunter — verlustfrei mit erhaltener Transparenz. Ideal für Bearbeitung, Design und Archivierung."
+          }
+        ]
+      },
+      "jpgToWebp": {
+        "heading": "Wie man JPG in WebP konvertiert",
+        "steps": [
+          {
+            "title": "JPG-Dateien ablegen",
+            "description": "Zieh Fotos von deinem Computer oder klick zum Durchsuchen. Wir akzeptieren JPG- und JPEG-Dateien."
+          },
+          {
+            "title": "Sofort konvertieren",
+            "description": "Das Tool läuft vollständig in deinem Browser. Keine Uploads, kein Warten, keine Server-Warteschlange."
+          },
+          {
+            "title": "WebP herunterladen",
+            "description": "Lade WebP herunter — bei gleicher Qualität kleiner als JPG. Perfekt für Websites und Apps."
+          }
+        ]
+      },
+      "jpgToIco": {
+        "heading": "Wie man JPG in ICO konvertiert",
+        "steps": [
+          {
+            "title": "JPG-Dateien ablegen",
+            "description": "Zieh Fotos von deinem Computer oder klick zum Durchsuchen. Wir akzeptieren JPG- und JPEG-Dateien."
+          },
+          {
+            "title": "Sofort konvertieren",
+            "description": "Das Tool läuft vollständig in deinem Browser. Keine Uploads, kein Warten, keine Server-Warteschlange."
+          },
+          {
+            "title": "ICO herunterladen",
+            "description": "Lade ICO herunter — Mehrgrößen-Symboldateien für Windows und Favicons."
+          }
+        ]
+      },
+      "textRepeater": {
+        "heading": "So verwendest du den Text Repeater",
+        "steps": [
+          {
+            "title": "Gib deinen Text ein",
+            "description": "Gib beliebigen Text, Emojis oder Symbole ein oder füge sie ein. Tippe ein Emoji aus der Schnellleiste an, um es sofort einzufügen."
+          },
+          {
+            "title": "Wähle deine Einstellungen",
+            "description": "Wähle ein Trennzeichen, setze die Wiederholungsanzahl und wähle einen Modus — Basis, Nummeriert oder WhatsApp."
+          },
+          {
+            "title": "Kopiere dein Ergebnis",
+            "description": "Die Ausgabe aktualisiert sich live während der Eingabe. Überprüfe die Statistiken, dann klicke auf Kopieren, um sie in die Zwischenablage zu speichern."
+          }
+        ]
       }
     }
   },
@@ -248,6 +325,38 @@
           "HEIC ist Apples Standard-Fotoformat seit iOS 11. Es komprimiert Bilder auf halbe Dateigröße im Vergleich zu JPG bei gleicher Bildqualität. Der Nachteil: die meisten Windows-PCs, Android-Geräte, Webplattformen und ältere Apps können es nicht öffnen.",
           "Dieses Tool wandelt HEIC-Dateien direkt in deinem Browser in WebP um. WebP ist ein modernes Bildformat von Google mit besserer Kompression als JPG und PNG. Deine Fotos verlassen nie dein Gerät — die Konvertierung läuft lokal mit WebAssembly.",
           "Die Ausgabe entspricht dem Original in Auflösung und Farbe, aber mit 25–35% kleinerer Dateigröße als vergleichbares JPG. Jeder moderne Browser unterstützt es nativ — kein Plugin nötig, kein Wasserzeichen, kein Limit."
+        ]
+      },
+      "jpgToPng": {
+        "heading": "Über JPG zu PNG",
+        "paragraphs": [
+          "JPG eignet sich gut für Fotos, hat aber zwei harte Grenzen: keine Transparenz, und jeder Speichervorgang wirft mehr Daten weg. Wenn Sie ein Logo auf einem farbigen Hintergrund platzieren, einen Hintergrund entfernen oder ein Bild wiederholt bearbeiten möchten, ohne Qualitätsverluste, ist JPG der falsche Ausgangspunkt. PNG löst alle drei Probleme.",
+          "Dieses Tool konvertiert JPG-Dateien direkt in deinem Browser zu PNG. PNG ist ein verlustfreies Format, das Transparenz unterstützt, was es ideal für Designarbeiten, Bearbeitung und Archivierung macht. Deine Fotos verlassen nie dein Gerät — die Konvertierung läuft lokal mit der Canvas API. Keine Upload-Warteschlange, keine Serververarbeitung, kein Datenschutzrisiko.",
+          "Die Ausgabe ist pixelgenau: volle Auflösung, exakte Farben und erhaltene Transparenz. PNG verwendet verlustfreie Komprimierung, daher wird nichts weggeworfen. Ideal für Design-Pipelines und Archivierung — kein Wasserzeichen, keine Begrenzung."
+        ]
+      },
+      "jpgToWebp": {
+        "heading": "Über JPG zu WebP",
+        "paragraphs": [
+          "Seitengeschwindigkeit ist ein Ranking-Faktor. Ein 500 KB JPG-Banner wird zu einer 320 KB WebP-Datei ohne sichtbaren Unterschied — das sind 180 KB weniger pro Besucher. Bei einer Produktseite mit zwölf Bildern summieren sich die Einsparungen auf mehrere Sekunden Ladezeit. WebP ist das Format, das Google selbst bei Search, YouTube und Maps verwendet. Wenn Ihre Bilder im Web leben, sollten sie wahrscheinlich WebP sein.",
+          "Dieses Tool konvertiert JPG-Dateien direkt in deinem Browser zu WebP. WebP ist ein modernes Bildformat, das von Google entwickelt wurde und bessere Komprimierung als JPG und PNG bietet. Deine Fotos verlassen nie dein Gerät — die Konvertierung läuft lokal mit der Canvas API. Keine Upload-Warteschlange, keine Serververarbeitung, kein Datenschutzrisiko.",
+          "Die Ausgabe stimmt in Auflösung und Farbe mit dem Original überein, ist aber 25–35% kleiner als ein gleichwertiges JPG. Alle modernen Browser unterstützen es nativ — kein Plugin erforderlich, kein Wasserzeichen, keine Begrenzung."
+        ]
+      },
+      "jpgToIco": {
+        "heading": "Über JPG zu ICO",
+        "paragraphs": [
+          "Ein Favicon muss bei 16×16 Pixeln im Browser-Tab scharf und bei 256×256 Pixeln auf einem hochauflösenden Desktop klar dargestellt werden. JPG wurde nie für diesen Anwendungsfall entwickelt — es ist ein Fotoformat ohne native Multi-Resolution-Unterstützung und ohne Alpha-Kanal für transparente Hintergründe. ICO ist das Container-Format, das Windows und Browser für Icons erwarten. Es speichert mehrere Bitmap-Größen in einer einzigen Datei, sodass das Betriebssystem automatisch die passende auswählt.",
+          "Dieses Tool konvertiert JPG-Dateien direkt in deinem Browser zu ICO. ICO ist das Standard-Symbolformat für Windows und Favicons. Deine Fotos verlassen nie dein Gerät — die Konvertierung läuft lokal mit der Canvas API. Keine Upload-Warteschlange, keine Serververarbeitung, kein Datenschutzrisiko.",
+          "Generiert automatisch häufig verwendete Symbolgrößen (16×16 bis 256×256) basierend auf deinem Quellbild in einer einzelnen ICO-Datei. Größere Größen als das Quellbild werden übersprungen, um Hochskalierungsartefakte zu vermeiden. Perfekt für Website-Favicons und Windows-Anwendungssymbole — kein Plugin erforderlich, kein Wasserzeichen, keine Begrenzung."
+        ]
+      },
+      "textRepeater": {
+        "heading": "Über den Text Repeater",
+        "paragraphs": [
+          "Ein kostenloses Tool, das beliebigen Text, Emojis oder Symbole bis zu 10.000 Mal sofort in deinem Browser wiederholt. Keine Anmeldung, keine Server, kein Tracking. Dein Text verlässt nie dein Gerät.",
+          "Drei Modi decken die meisten Anwendungsfälle ab. Basis wiederholt deinen Text mit einem beliebigen Trennzeichen. Nummeriert fügt jeder Zeile eine fortlaufende Nummer hinzu — praktisch für Checklisten und Vorlagen. WhatsApp erzwingt Zeilenumbrüche als Trennzeichen und trackt die Zeichenanzahl gegen das 4.096-Zeichen-Limit, sodass du genau weißt, wann deine Nachricht versandbereit ist.",
+          "Füge benutzerdefinierte Trennzeichen hinzu, tippe Emojis mit einem Klick ein und sieh zu, wie die Ausgabe live aktualisiert wird. Nutze es für Social-Media-Captions, Testdaten, dekorative Linien, Vokabeltraining oder jede Aufgabe, die wiederholten Text braucht."
         ]
       }
     }
@@ -334,6 +443,106 @@
         {
           "question": "Sind meine Fotos sicher?",
           "answer": "Ja. Alle Konvertierungen laufen komplett in deinem Browser mit WebAssembly. Deine Fotos verlassen nie dein Gerät — kein Upload, keine Server, kein Logging."
+        }
+      ],
+      "jpgToPng": [
+        {
+          "question": "Warum JPG in PNG konvertieren?",
+          "answer": "PNG ist ein verlustfreies Format, das Transparenz unterstützt. Im Gegensatz zu JPG werden bei der Komprimierung keine Bilddaten verworfen. Dies macht es ideal für Grafiken mit scharfen Kanten, Text, Logos und alle Bilder, bei denen ein transparenter Hintergrund benötigt wird."
+        },
+        {
+          "question": "Was ist das PNG-Format?",
+          "answer": "PNG ist ein verlustfreies Bildformat, das Transparenz unterstützt. Im Gegensatz zu JPG werden bei der Komprimierung keine Bilddaten verworfen, was es ideal für Grafiken mit scharfen Kanten, Text, Logos und alle Bilder macht, bei denen ein transparenter Hintergrund benötigt wird."
+        },
+        {
+          "question": "Wird die Bildqualität erhalten?",
+          "answer": "Ja. PNG verwendet verlustfreie Komprimierung, d. h. es werden keine Bilddaten verworfen. Auflösung, Farbgenauigkeit und Transparenz werden exakt beibehalten. Der Kompromiss sind größere Dateigrößen im Vergleich zu JPG oder WebP."
+        },
+        {
+          "question": "Gibt es eine Dateigrößenbeschränkung?",
+          "answer": "Es gibt keine harte Begrenzung. Da die Verarbeitung vollständig lokal in deinem Browser läuft, hängt die praktische Grenze vom Arbeitsspeicher deines Geräts ab. Die meisten Fotos werden sofort konvertiert."
+        },
+        {
+          "question": "Muss ich mich anmelden oder bezahlen?",
+          "answer": "Nein. Es gibt kein Konto, kein Wasserzeichen, kein Abonnement und keine \"Upgrade für HD\"-Falle. Jede Funktion ist völlig kostenlos und unbegrenzt."
+        },
+        {
+          "question": "Sind meine Fotodaten sicher?",
+          "answer": "Ja. Alle Konvertierungen erfolgen vollständig in deinem Browser mit der Canvas API. Deine Fotos verlassen dein Gerät nie — kein Upload, keine Server, kein Logging."
+        }
+      ],
+      "jpgToWebp": [
+        {
+          "question": "Warum JPG in WebP konvertieren?",
+          "answer": "WebP ist ein modernes Bildformat, das von Google entwickelt wurde. Es komprimiert besser als sowohl JPG als auch PNG — kleinere Dateien bei gleicher visueller Qualität — und unterstützt sowohl verlustbehaftete als auch verlustfreie Komprimierung sowie Transparenz. Die meisten modernen Browser und Plattformen unterstützen es mittlerweile."
+        },
+        {
+          "question": "Was ist das WebP-Format?",
+          "answer": "WebP ist ein modernes Bildformat, das von Google entwickelt wurde. Es komprimiert besser als sowohl JPG als auch PNG — kleinere Dateien bei gleicher visueller Qualität — und unterstützt sowohl verlustbehaftete als auch verlustfreie Komprimierung sowie Transparenz. Die meisten modernen Browser und Plattformen unterstützen es mittlerweile."
+        },
+        {
+          "question": "Wird die Bildqualität erhalten?",
+          "answer": "Auflösung und Farbgenauigkeit werden vollständig beibehalten. WebP verwendet eine effizientere verlustbehaftete Komprimierung als JPG, sodass du bei gleicher visueller Qualität kleinere Dateien erhältst. Bei der Standardeinstellung von 90% ist der Unterschied zum Original mit bloßem Auge nicht sichtbar. Du kannst den Schieberegler anpassen, um deine bevorzugte Balance zwischen Größe und Qualität zu finden."
+        },
+        {
+          "question": "Gibt es eine Dateigrößenbeschränkung?",
+          "answer": "Es gibt keine harte Begrenzung. Da die Verarbeitung vollständig lokal in deinem Browser läuft, hängt die praktische Grenze vom Arbeitsspeicher deines Geräts ab. Die meisten Fotos werden sofort konvertiert."
+        },
+        {
+          "question": "Muss ich mich anmelden oder bezahlen?",
+          "answer": "Nein. Es gibt kein Konto, kein Wasserzeichen, kein Abonnement und keine \"Upgrade für HD\"-Falle. Jede Funktion ist völlig kostenlos und unbegrenzt."
+        },
+        {
+          "question": "Sind meine Fotodaten sicher?",
+          "answer": "Ja. Alle Konvertierungen erfolgen vollständig in deinem Browser mit der Canvas API. Deine Fotos verlassen dein Gerät nie — kein Upload, keine Server, kein Logging."
+        }
+      ],
+      "jpgToIco": [
+        {
+          "question": "Warum JPG in ICO konvertieren?",
+          "answer": "ICO ist das standardmäßige Windows-Symbolformat. Es wird für Anwendungssymbole, Ordnersymbole und Website-Favicons verwendet. Die Konvertierung deiner JPG-Bilder in ICO erstellt Mehrfachgrößen-Symboldateien, die mit allen Windows-Versionen und Browsern funktionieren."
+        },
+        {
+          "question": "Was ist das ICO-Format?",
+          "answer": "ICO ist das standardmäßige Windows-Symbolformat. Es ist ein Container, der mehrere Bildgrößen in einer Datei enthält. Windows verwendet es für Anwendungs- und Ordnersymbole, während Websites es als Favicon verwenden, das in Browser-Tabs angezeigt wird."
+        },
+        {
+          "question": "Welche Symbolgrößen werden generiert?",
+          "answer": "Das Tool generiert häufige Standardgrößen (16×16, 24×24, 32×32, 48×48, 64×64, 128×128 und 256×256) basierend auf deinem Quellbild. Größere Größen als das Quellbild werden automatisch übersprungen, um Hochskalierungsartefakte zu vermeiden. Du kannst auch manuell auswählen, welche Größen vor der Konvertierung enthalten sein sollen."
+        },
+        {
+          "question": "Gibt es eine Dateigrößenbeschränkung?",
+          "answer": "Es gibt keine harte Begrenzung. Da die Verarbeitung vollständig lokal in deinem Browser läuft, hängt die praktische Grenze vom Arbeitsspeicher deines Geräts ab. Die meisten Fotos werden sofort konvertiert."
+        },
+        {
+          "question": "Muss ich mich anmelden oder bezahlen?",
+          "answer": "Nein. Es gibt kein Konto, kein Wasserzeichen, kein Abonnement und keine \"Upgrade für HD\"-Falle. Jede Funktion ist völlig kostenlos und unbegrenzt."
+        },
+        {
+          "question": "Sind meine Fotodaten sicher?",
+          "answer": "Ja. Alle Konvertierungen erfolgen vollständig in deinem Browser mit der Canvas API. Deine Fotos verlassen dein Gerät nie — kein Upload, keine Server, kein Logging."
+        }
+      ],
+      "textRepeater": [
+        {
+          "question": "Ist dieser Text Repeater kostenlos?",
+          "answer": "Ja, völlig kostenlos. Keine Anmeldung, keine Nutzungslimits, keine Wasserzeichen und keine versteckten Gebühren."
+        },
+        {
+          "question": "Wird mein Text auf einen Server hochgeladen?",
+          "answer": "Nein. Alles läuft in deinem Browser. Dein Text wird niemals an einen Server gesendet, gespeichert oder protokolliert."
+        },
+        {
+          "question": "Was ist die maximale Wiederholungsanzahl?",
+          "answer": "10.000. Die Obergrenze hält deinen Browser auch bei riesigen Ausgaben flüssig."
+        },
+        {
+          "question": "Wozu dienen die drei Modi?",
+          "answer": "Basis wiederholt deinen Text mit einem beliebigen Trennzeichen. Nummeriert fügt fortlaufende Nummern hinzu. WhatsApp verwendet Zeilenumbrüche als Trennzeichen und trackt die Zeichenanzahl gegen das 4.096-Zeichen-Limit von WhatsApp."
+        },
+        {
+          "question": "Kann ich benutzerdefinierte Trennzeichen verwenden?",
+          "answer": "Ja. Wähle Benutzerdefiniert aus den Trennzeichen-Optionen und gib beliebigen Text, Symbole oder Emojis ein, die du zwischen den Wiederholungen haben möchtest."
         }
       ]
     }
@@ -643,6 +852,180 @@
         "queuedCount": "{count} wartend",
         "convertingCount": "{count} konvertierung"
       }
+    },
+    "jpgToPng": {
+      "chooseImages": "Bilder auswählen",
+      "chooseFolder": "Ordner auswählen",
+      "convert": "Konvertieren",
+      "quality": "Qualität",
+      "qualityHint": "PNG ist verlustfrei — Qualitätseinstellung nicht anwendbar",
+      "uploadTitle": "Hochladen",
+      "dropzoneTitle": "JPG-Dateien oder Ordner hier ablegen",
+      "dropzoneActive": "Loslassen, um Dateien oder Ordner abzulegen",
+      "dropzoneHint": "Klick zum Durchsuchen — unterstützt .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} Dateien bereit — mehr ablegen oder konvertieren",
+      "dropzoneHintWithFiles": "Klick, um weitere Dateien hinzuzufügen",
+      "filesAdded": "{count} JPG-Dateien hinzugefügt",
+      "fileAdded": "1 JPG-Datei hinzugefügt",
+      "fileListTitle": "Dateien ({count})",
+      "pendingCount": "{count} bereit",
+      "doneCount": "{count} fertig",
+      "failedCount": "{count} fehlgeschlagen",
+      "noHeicFound": "Keine JPG-Dateien gefunden. Bitte wähl Dateien mit der Erweiterung .jpg oder .jpeg aus.",
+      "downloadAll": "Alle herunterladen",
+      "clearFailed": "Fehlgeschlagene entfernen",
+      "clearAll": "Alle entfernen",
+      "tipsTitle": "Tipps",
+      "clearAllModalTitle": "Alle Dateien entfernen?",
+      "clearAllModalDescription": "Dies entfernt alle Dateien, einschließlich konvertierter. Stell sicher, dass du alles heruntergeladen hast.",
+      "cancel": "Abbrechen",
+      "confirmClear": "Alle entfernen",
+      "removeModalTitle": "Diese Datei entfernen?",
+      "removeModalDescription": "Dies entfernt \"{name}\" aus der Liste. Falls konvertiert, wird auch das Ergebnis gelöscht.",
+      "confirmRemove": "Entfernen",
+      "statusPending": "Bereit",
+      "statusQueued": "Wartend",
+      "statusConverting": "Konvertierung",
+      "statusDone": "Fertig",
+      "statusError": "Fehlgeschlagen",
+      "queuedCount": "{count} wartend",
+      "convertingCount": "{count} konvertieren",
+      "error": {
+        "unsupported": "Nicht unterstütztes Format",
+        "actuallyFormat": "Datei ist eigentlich {format}",
+        "conversionFailed": "Konvertierung fehlgeschlagen"
+      }
+    },
+    "jpgToWebp": {
+      "chooseImages": "Bilder auswählen",
+      "chooseFolder": "Ordner auswählen",
+      "convert": "Konvertieren",
+      "quality": "Qualität",
+      "qualityHint": "Mindestens 50% empfohlen — um starke Artefakte zu vermeiden",
+      "uploadTitle": "Hochladen",
+      "dropzoneTitle": "JPG-Dateien oder Ordner hier ablegen",
+      "dropzoneActive": "Loslassen, um Dateien oder Ordner abzulegen",
+      "dropzoneHint": "Klick zum Durchsuchen — unterstützt .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} Dateien bereit — mehr ablegen oder konvertieren",
+      "dropzoneHintWithFiles": "Klick, um weitere Dateien hinzuzufügen",
+      "filesAdded": "{count} JPG-Dateien hinzugefügt",
+      "fileAdded": "1 JPG-Datei hinzugefügt",
+      "fileListTitle": "Dateien ({count})",
+      "pendingCount": "{count} bereit",
+      "doneCount": "{count} fertig",
+      "failedCount": "{count} fehlgeschlagen",
+      "noHeicFound": "Keine JPG-Dateien gefunden. Bitte wähl Dateien mit der Erweiterung .jpg oder .jpeg aus.",
+      "downloadAll": "Alle herunterladen",
+      "clearFailed": "Fehlgeschlagene entfernen",
+      "clearAll": "Alle entfernen",
+      "tipsTitle": "Tipps",
+      "clearAllModalTitle": "Alle Dateien entfernen?",
+      "clearAllModalDescription": "Dies entfernt alle Dateien, einschließlich konvertierter. Stell sicher, dass du alles heruntergeladen hast.",
+      "cancel": "Abbrechen",
+      "confirmClear": "Alle entfernen",
+      "removeModalTitle": "Diese Datei entfernen?",
+      "removeModalDescription": "Dies entfernt \"{name}\" aus der Liste. Falls konvertiert, wird auch das Ergebnis gelöscht.",
+      "confirmRemove": "Entfernen",
+      "statusPending": "Bereit",
+      "statusQueued": "Wartend",
+      "statusConverting": "Konvertierung",
+      "statusDone": "Fertig",
+      "statusError": "Fehlgeschlagen",
+      "queuedCount": "{count} wartend",
+      "convertingCount": "{count} konvertieren",
+      "error": {
+        "unsupported": "Nicht unterstütztes Format",
+        "actuallyFormat": "Datei ist eigentlich {format}",
+        "conversionFailed": "Konvertierung fehlgeschlagen"
+      }
+    },
+    "jpgToIco": {
+      "chooseImages": "Bilder auswählen",
+      "chooseFolder": "Ordner auswählen",
+      "convert": "Konvertieren",
+      "quality": "Qualität",
+      "qualityHint": "ICO ist verlustfrei — Qualitätseinstellung nicht anwendbar",
+      "uploadTitle": "Hochladen",
+      "dropzoneTitle": "JPG-Dateien oder Ordner hier ablegen",
+      "dropzoneActive": "Loslassen, um Dateien oder Ordner abzulegen",
+      "dropzoneHint": "Klick zum Durchsuchen — unterstützt .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} Dateien bereit — mehr ablegen oder konvertieren",
+      "dropzoneHintWithFiles": "Klick, um weitere Dateien hinzuzufügen",
+      "filesAdded": "{count} JPG-Dateien hinzugefügt",
+      "fileAdded": "1 JPG-Datei hinzugefügt",
+      "fileListTitle": "Dateien ({count})",
+      "pendingCount": "{count} bereit",
+      "doneCount": "{count} fertig",
+      "failedCount": "{count} fehlgeschlagen",
+      "noHeicFound": "Keine JPG-Dateien gefunden. Bitte wähl Dateien mit der Erweiterung .jpg oder .jpeg aus.",
+      "downloadAll": "Alle herunterladen",
+      "clearFailed": "Fehlgeschlagene entfernen",
+      "clearAll": "Alle entfernen",
+      "tipsTitle": "Tipps",
+      "clearAllModalTitle": "Alle Dateien entfernen?",
+      "clearAllModalDescription": "Dies entfernt alle Dateien, einschließlich konvertierter. Stell sicher, dass du alles heruntergeladen hast.",
+      "cancel": "Abbrechen",
+      "confirmClear": "Alle entfernen",
+      "removeModalTitle": "Diese Datei entfernen?",
+      "removeModalDescription": "Dies entfernt \"{name}\" aus der Liste. Falls konvertiert, wird auch das Ergebnis gelöscht.",
+      "confirmRemove": "Entfernen",
+      "statusPending": "Bereit",
+      "statusQueued": "Wartend",
+      "statusConverting": "Konvertierung",
+      "statusDone": "Fertig",
+      "statusError": "Fehlgeschlagen",
+      "queuedCount": "{count} wartend",
+      "convertingCount": "{count} konvertieren",
+      "iconSizesTitle": "Symbolgrößen",
+      "iconSizesHint": "Wähl die Größen für die ICO-Datei. Größere Größen als dein Quellbild werden automatisch übersprungen.",
+      "error": {
+        "unsupported": "Nicht unterstütztes Format",
+        "actuallyFormat": "Datei ist eigentlich {format}",
+        "conversionFailed": "Konvertierung fehlgeschlagen"
+      }
+    },
+    "textRepeater": {
+      "hero": {
+        "inputLabel": "Zu wiederholender Text",
+        "inputPlaceholder": "Text, Symbole oder Emojis zum Wiederholen eingeben oder einfügen...",
+        "inputCharCount": "{count} Zeichen",
+        "modeBasic": "Basis",
+        "modeNumbered": "Nummeriert",
+        "modeWhatsapp": "WhatsApp",
+        "separatorLabel": "Trennzeichen",
+        "separatorNewline": "Neue Zeile",
+        "separatorSpace": "Leerzeichen",
+        "separatorComma": "Komma",
+        "separatorDash": "Bindestrich",
+        "separatorPipe": "Pipe",
+        "separatorBullet": "Aufzählung",
+        "separatorNone": "Keins",
+        "separatorCustom": "Benutzerdefiniert",
+        "customSeparatorPlaceholder": "Benutzerdefiniertes Trennzeichen eingeben...",
+        "repeatCountLabel": "Wiederholungen",
+        "repeatCountMax": "Max. 10.000",
+        "repeatCountLimitWarning": "Maximum ist 10.000",
+        "quickSelectLabel": "Schnellauswahl",
+        "repeatButton": "Text wiederholen",
+        "modeNumberedHint": "Nummerierter Modus fügt vor jeder Zeile 1. 2. 3. hinzu — direkt als nummerierte Liste einfügbar.",
+        "modeWhatsappHint": "WhatsApp-Modus teilt die Ausgabe in Zeilen auf und trackt die Zeichenanzahl gegen das 4.096-Zeichen-Limit von WhatsApp.",
+        "whatsappReady": "WhatsApp bereit ✓",
+        "whatsappOverLimit": "{count} / 4096 — Limit überschritten",
+        "clearButton": "Leeren",
+        "copyButton": "Kopieren",
+        "copiedButton": "Kopiert",
+        "resultPlaceholder": "Beginne mit der Eingabe, um das Ergebnis zu sehen...",
+        "statsRepeated": "Wiederholungen",
+        "statsChars": "Zeichen",
+        "statsWords": "Wörter",
+        "statsLines": "Zeilen",
+        "largeOutputWarning": "Große Ausgabe kann den Browser verlangsamen. Versuche eine kleinere Wiederholungsanzahl.",
+        "emojiLabel": "Schnell-Emojis",
+        "modeLabel": "Modus",
+        "outputLabel": "Ausgabe",
+        "currentSeparatorLabel": "Aktuelles Trennzeichen",
+        "copyResultButton": "Kopieren"
+      }
     }
   },
   "tips": {
@@ -709,6 +1092,90 @@
             "desc": "Ordner-Upload möglich. Fehler blockieren nicht die Warteschlange."
           }
         ]
+      },
+      "jpgToPng": {
+        "title": "Tipps",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "Universelles Format. Funktioniert auf jedem Gerät und jeder Plattform."
+          },
+          {
+            "title": "PNG",
+            "desc": "Verlustfrei mit Transparenz. Ideal für Bearbeitung und Design."
+          },
+          {
+            "title": "Datenschutz",
+            "desc": "Nur im Browser. Keine Uploads, kein Serverzugriff."
+          },
+          {
+            "title": "Stapelverarbeitung",
+            "desc": "Ordner-Drops akzeptiert. Fehler blockieren die Warteschlange nicht."
+          }
+        ]
+      },
+      "jpgToWebp": {
+        "title": "Tipps",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "Universelles Format. Funktioniert auf jedem Gerät und jeder Plattform."
+          },
+          {
+            "title": "WebP",
+            "desc": "Modernes Format. 25-35% kleiner als JPG bei gleicher Qualität."
+          },
+          {
+            "title": "Datenschutz",
+            "desc": "Nur im Browser. Keine Uploads, kein Serverzugriff."
+          },
+          {
+            "title": "Stapelverarbeitung",
+            "desc": "Ordner-Drops akzeptiert. Fehler blockieren die Warteschlange nicht."
+          }
+        ]
+      },
+      "jpgToIco": {
+        "title": "Tipps",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "Universelles Format. Funktioniert auf jedem Gerät und jeder Plattform."
+          },
+          {
+            "title": "ICO",
+            "desc": "Windows-Symbolformat. Mehrgrößen-Favicons in einer Datei."
+          },
+          {
+            "title": "Datenschutz",
+            "desc": "Nur im Browser. Keine Uploads, kein Serverzugriff."
+          },
+          {
+            "title": "Stapelverarbeitung",
+            "desc": "Ordner-Drops akzeptiert. Fehler blockieren die Warteschlange nicht."
+          }
+        ]
+      },
+      "textRepeater": {
+        "title": "Tipps",
+        "items": [
+          {
+            "title": "Bis zu 10.000×",
+            "desc": "Wiederhole Text, Emojis oder Symbole bis zu 10.000 Mal."
+          },
+          {
+            "title": "3 Modi",
+            "desc": "Basis, nummerierte Liste und WhatsApp-Format."
+          },
+          {
+            "title": "Benutzerdef. Trennzeichen",
+            "desc": "Zeilenumbrüche, Leerzeichen, Kommas oder eigener Text."
+          },
+          {
+            "title": "WhatsApp-Limit",
+            "desc": "Zeichenzähler trackt das 4.096-Zeichen-Limit."
+          }
+        ]
       }
     }
   },
@@ -725,6 +1192,22 @@
       "heicToWebp": {
         "title": "HEIC in WebP umwandeln — Batch, gratis, privat",
         "description": "Wandle mehrere HEIC-Dateien auf einmal in WebP um. Kostenloser Batch-Konverter ohne Upload, ohne Anmeldung. Deine Fotos verlassen nie deinen Browser."
+      },
+      "jpgToPng": {
+        "title": "JPG zu PNG stapelweise konvertieren — Kostenlos, privat, direkt im Browser",
+        "description": "Konvertiere JPG-Bilder stapelweise im Browser zu PNG. Verlustfreie Qualität, mit Transparenz-Unterstützung. Kein Upload, keine Anmeldung — Deine Dateien bleiben auf deinem Gerät."
+      },
+      "jpgToWebp": {
+        "title": "JPG zu WebP stapelweise konvertieren — Kostenlos, privat, browserbasiert",
+        "description": "Konvertiere JPG-Bilder stapelweise im Browser zu WebP. Kleinere Dateien, gleiche Qualität. Kein Upload, keine Anmeldung — Deine Dateien bleiben auf deinem Gerät."
+      },
+      "jpgToIco": {
+        "title": "JPG zu ICO stapelweise konvertieren — Kostenloser Favicon-Generator",
+        "description": "Konvertiere JPG-Bilder stapelweise im Browser zu ICO-Dateien. Perfekt für Favicons und App-Symbole. Kein Upload, keine Anmeldung — Deine Dateien bleiben auf deinem Gerät."
+      },
+      "textRepeater": {
+        "title": "Text Repeater — Kostenloses Online-Tool | Text, Emojis & Symbole wiederholen",
+        "description": "Kostenloser Online-Text-Repeater. Wiederhole beliebigen Text, Emojis oder Symbole bis zu 10.000 Mal mit benutzerdefinierten Trennzeichen. Keine Anmeldung, 100% privat — läuft im Browser."
       }
     },
     "blog": {

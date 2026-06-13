@@ -151,7 +151,8 @@
     "proTipTextBefore": "눌러 ",
     "proTipTextAfter": " 키를 눌러 빠르게 검색하고 원하는 도구로 이동하세요.",
     "categories": {
-      "imageConversion": "이미지 변환"
+      "imageConversion": "이미지 변환",
+      "textConversion": "텍스트 변환"
     },
     "tools": {
       "heicToJpg": "일괄 HEIC to JPG",
@@ -159,7 +160,15 @@
       "heicToPng": "일괄 HEIC to PNG",
       "heicToPngDesc": "HEIC 형식을 PNG 형식으로 변환",
       "heicToWebp": "일괄 HEIC to WebP",
-      "heicToWebpDesc": "HEIC 형식을 WebP 형식으로 변환"
+      "heicToWebpDesc": "HEIC 형식을 WebP 형식으로 변환",
+      "jpgToPng": "JPG를 PNG로 일괄 변환",
+      "jpgToPngDesc": "브라우저에서 JPG를 투명 PNG로 변환",
+      "jpgToWebp": "JPG를 WebP로 일괄 변환",
+      "jpgToWebpDesc": "브라우저에서 JPG를 더 작은 WebP로 변환",
+      "jpgToIco": "JPG를 ICO로 일괄 변환",
+      "jpgToIcoDesc": "브라우저에서 JPG를 Windows ICO 아이콘으로 변환",
+      "textRepeater": "텍스트 반복기",
+      "textRepeaterDesc": "사용자 지정 구분 기호와 서식으로 텍스트, 이모지 및 기호를 반복합니다"
     }
   },
   "howTo": {
@@ -215,6 +224,74 @@
             "description": "WebP 다운로드 — 동일한 품질로 JPG보다 작은 파일. 웹사이트와 앱에 완벽합니다。"
           }
         ]
+      },
+      "jpgToPng": {
+        "heading": "JPG를 PNG로 변환하는 방법",
+        "steps": [
+          {
+            "title": "JPG 파일을 드롭하세요",
+            "description": "컴퓨터에서 사진을 드래그하거나 클릭하여 찾아보세요. JPG와 JPEG 파일을 지원합니다."
+          },
+          {
+            "title": "즉시 변환",
+            "description": "도구는 완전히 브라우저 내에서 실행됩니다. 업로드도, 대기도, 서버 대기열도 없습니다."
+          },
+          {
+            "title": "PNG 다운로드",
+            "description": "PNG 다운로드 — 투명도가 보존된 무손실 압축. 편집, 디자인 및 보관에 이상적입니다."
+          }
+        ]
+      },
+      "jpgToWebp": {
+        "heading": "JPG를 WebP로 변환하는 방법",
+        "steps": [
+          {
+            "title": "JPG 파일을 드롭하세요",
+            "description": "컴퓨터에서 사진을 드래그하거나 클릭하여 찾아보세요. JPG와 JPEG 파일을 지원합니다."
+          },
+          {
+            "title": "즉시 변환",
+            "description": "도구는 완전히 브라우저 내에서 실행됩니다. 업로드도, 대기도, 서버 대기열도 없습니다."
+          },
+          {
+            "title": "WebP 다운로드",
+            "description": "WebP 다운로드 — 동일한 품질에서 JPG보다 작습니다. 웹사이트와 앱에 완벽합니다."
+          }
+        ]
+      },
+      "jpgToIco": {
+        "heading": "JPG를 ICO로 변환하는 방법",
+        "steps": [
+          {
+            "title": "JPG 파일을 드롭하세요",
+            "description": "컴퓨터에서 사진을 드래그하거나 클릭하여 찾아보세요. JPG와 JPEG 파일을 지원합니다."
+          },
+          {
+            "title": "즉시 변환",
+            "description": "도구는 완전히 브라우저 내에서 실행됩니다. 업로드도, 대기도, 서버 대기열도 없습니다."
+          },
+          {
+            "title": "ICO 다운로드",
+            "description": "ICO 다운로드 — Windows 및 파비콘용 다중 크기 아이콘 파일."
+          }
+        ]
+      },
+      "textRepeater": {
+        "heading": "텍스트 반복기 사용 방법",
+        "steps": [
+          {
+            "title": "텍스트 입력",
+            "description": "입력 상자에 텍스트, 이모지 또는 기호를 입력하거나 붙여넣으세요. 빠른 이모지 표시줄을 사용하여 인기 있는 이모지를 한 번의 클릭으로 삽입하세요."
+          },
+          {
+            "title": "설정 선택",
+            "description": "구분 기호를 선택하고 슬라이더 또는 빠른 버튼을 사용하여 반복 횟수를 설정한 후 모드를 선택하세요: 기본, 번호 매기기 또는 WhatsApp."
+          },
+          {
+            "title": "결과 복사",
+            "description": "입력하는 동안 결과가 자동으로 업데이트됩니다. 통계를 검토하고 복사를 클릭하여 출력을 클립보드에 저장하세요."
+          }
+        ]
       }
     }
   },
@@ -243,6 +320,38 @@
           "HEIC는 iOS 11부터 Apple의 기본 사진 형식입니다. 동일한 시각적 품질을 유지하면서 JPG의 절반 크기로 이미지를 압축합니다. 단점은 대부분의 Windows PC, Android 기기, 웹 플랫폼 및 이전 앱에서 열 수 없다는 점입니다.",
           "이 도구는 HEIC 파일을 브라우저에서 직접 WebP로 변환합니다. WebP는 Google에서 개발한 현대적인 이미지 형식으로, JPG와 PNG보다 우수한 압축률을 제공합니다. 사진이 기기를 벗어나지 않습니다 — 변환은 WebAssembly를 사용하여 로컬에서 실행됩니다.",
           "출력은 원본과 동일한 해상도와 색상을 가지지만, 동등한 JPG보다 25~35% 더 작은 파일 크기입니다. 모든 최신 브라우저가 기본적으로 지원합니다 — 플러그인 필요 없음, 워터마크 없음, 제한 없음."
+        ]
+      },
+      "jpgToPng": {
+        "heading": "JPG에서 PNG로 변환",
+        "paragraphs": [
+          "JPG는 사진에 적합하지만 두 가지 치명적인 한계가 있습니다. 투명 채널을 지원하지 않으며, 저장할 때마다 화질이 저하됩니다. 컬러 배경에 로고를 배치하거나, 배경을 제거하거나, 동일한 이미지를 반복해서 편집하면서 화질 손실 없이 작업하려면 JPG는 올바른 출발점이 아닙니다. PNG는 이 세 가지 문제를 모두 해결합니다.",
+          "이 도구는 브라우저에서 직접 JPG 파일을 PNG로 변환합니다. PNG는 투명도를 지원하는 무손실 형식으로 디자인 작업, 편집 및 보관에 이상적입니다. 사진은 장치를 떠나지 않습니다 — 변환은 Canvas API를 사용하여 로컬에서 실행됩니다. 업로드 대기열, 서버 처리, 개인정보 유출 위험이 없습니다.",
+          "출력은 픽셀 수준으로 완벽합니다: 전체 해상도, 정확한 색상 및 보존된 투명도. PNG는 무손실 압축을 사용하므로 데이터를 버리지 않습니다. 디자인 파이프라인과 보관에 이상적 — 워터마크 없음, 제한 없음."
+        ]
+      },
+      "jpgToWebp": {
+        "heading": "JPG에서 WebP로 변환에 대해",
+        "paragraphs": [
+          "페이지 속도는 검색 순위 요소입니다. 500 KB JPG 배너를 WebP로 변환하면 320 KB가 되며, 눈에 보이는 차이는 없습니다——방문자 한 명당 180 KB를 절약하는 셈입니다. 12장의 이미지가 있는 제품 페이지라면, 누적 로딩 시간이 수 초 단위로 줄어듭니다. Google 검색, YouTube, 지도에서도 WebP를 사용하고 있습니다. 이미지를 웹에 올린다면, 아마도 WebP여야 합니다.",
+          "이 도구는 브라우저에서 직접 JPG 파일을 WebP로 변환합니다. WebP는 Google에서 개발한 최신 이미지 형식으로 JPG 및 PNG보다 우수한 압축을 제공합니다. 사진은 장치를 떠나지 않습니다 — 변환은 Canvas API를 사용하여 로컬에서 실행됩니다. 업로드 대기열, 서버 처리, 개인정보 유출 위험이 없습니다.",
+          "출력은 해상도와 색상이 원본 이미지와 일치하지만 파일 크기는 동일한 JPG보다 25%에서 35% 더 작습니다. 모든 최신 브라우저가 기본적으로 지원합니다 — 플러그인 필요 없음, 워터마크 없음, 제한 없음."
+        ]
+      },
+      "jpgToIco": {
+        "heading": "JPG에서 ICO로 변환에 대해",
+        "paragraphs": [
+          "파비콘은 브라우저 탭의 16×16 픽셀에서 선명해야 하고, 고해상도 데스크톱의 256×256 픽셀에서도 또렷해야 합니다. JPG는 이런 용도를 위해 설계된 것이 아닙니다——사진 전용 포맷으로, 네이티브 다중 해상도 지원도 없고 투명 배경을 위한 알파 채널도 없습니다. ICO는 Windows와 브라우저가 기대하는 아이콘 컨테이너 포맷으로, 단일 파일 내에 여러 비트맵 크기를 저장하여 OS가 자동으로 가장 적합한 것을 선택합니다.",
+          "이 도구는 브라우저에서 직접 JPG 파일을 ICO로 변환합니다. ICO는 Windows 및 파비콘의 표준 아이콘 형식입니다. 사진은 장치를 떠나지 않습니다 — 변환은 Canvas API를 사용하여 로컬에서 실행됩니다. 업로드 대기열, 서버 처리, 개인정보 유출 위험이 없습니다.",
+          "원본 이미지 크기를 기반으로 단일 ICO 파일에 일반적으로 사용되는 아이콘 크기(16×16 ~ 256×256)를 자동 생성합니다. 원본보다 큰 크기는 업스케일링 아티팩트를 방지하기 위해 건�니다. 웹사이트 파비콘 및 Windows 애플리케이션 아이콘에 완벽 — 플러그인 불필요, 워터마크 없음, 제한 없음."
+        ]
+      },
+      "textRepeater": {
+        "heading": "텍스트 반복기 소개",
+        "paragraphs": [
+          "텍스트 반복기는 브라우저에서 텍스트, 이모지 또는 기호를 최대 10,000회까지 즉시 반복할 수 있는 묣은 온라인 도구입니다. 업로드 없음, 서버 없음, 가입 없음. 텍스트가 기기를 떠나지 않습니다.",
+          "필요에 맞게 세 가지 모드 간에 전환하세요. 기본 모드는 선택한 구분 기호로 텍스트를 그대로 반복합니다. 번호 매기기 모드는 각 줄 앞에 번호를 추가하여 체크리스트와 템플릿에 적합합니다. WhatsApp 모드는 줄바꿈 구분 기호를 사용하고 실시간 문자 수 제한 검사를 표시하여 WhatsApp, Telegram 또는 모든 메신저에 쉽게 붙여넣을 수 있습니다.",
+          "사용자 지정 구분 기호 지원, 빠른 이모지 삽입 및 실시간 출력 생성으로 이 도구는 속도와 개인 정보 보호를 위해 만들어졌습니다. 소셜 미디어 캡션, 테스트 데이터 생성, 장식 텍스트, 학습 연습 등에 사용하세요."
         ]
       }
     }
@@ -329,6 +438,106 @@
         {
           "question": "내 사진 데이터가 안전합니까?",
           "answer": "네. 모든 변환은 WebAssembly를 사용하여 브라우저 내에서 완전히 이루어집니다. 사진이 기기를 벗어나지 않습니다 — 업로드, 서버, 로깅이 전혀 없습니다."
+        }
+      ],
+      "jpgToPng": [
+        {
+          "question": "왜 JPG를 PNG로 변환하나요?",
+          "answer": "PNG는 투명도를 지원하는 무손실 형식입니다. JPG와 달리 압축 중에 이미지 데이터를 버리지 않습니다. 이로 인해 선명한 가장자리가 있는 그래픽, 텍스트, 로고, 투명한 배경이 필요한 모든 이미지에 이상적입니다."
+        },
+        {
+          "question": "PNG는 어떤 형식인가요?",
+          "answer": "PNG는 투명도를 지원하는 무손실 이미지 형식입니다. JPG와 달리 압축 중에 이미지 데이터를 버리지 않으므로 선명한 가장자리가 있는 그래픽, 텍스트, 로고, 투명한 배경이 필요한 모든 이미지에 이상적입니다."
+        },
+        {
+          "question": "이미지 품질이 보존되나요?",
+          "answer": "네. PNG는 무손실 압축을 사용하므로 이미지 데이터가 버려지지 않습니다. 해상도, 색상 정확도 및 투명도가 정확하게 보존됩니다. 대신 JPG나 WebP에 비해 파일 크기가 더 큽니다."
+        },
+        {
+          "question": "파일 크기 제한이 있나요?",
+          "answer": "엄격한 제한은 없습니다. 처리가 브라우저에서 완전히 로컬로 실행되므로 실제 제한은 장치의 메모리에 따라 달라집니다. 대부분의 사진은 즉시 변환됩니다."
+        },
+        {
+          "question": "가입하거나 결제해야 하나요?",
+          "answer": "아니요. 계정, 워터마크, 구독, \"HD 업그레이드\" 함정이 없습니다. 모든 기능은 완전히 무료이며 제한이 없습니다."
+        },
+        {
+          "question": "내 사진 데이터가 안전한가요?",
+          "answer": "네. 모든 변환은 Canvas API를 사용하여 브라우저에서 완전히 실행됩니다. 사진이 장치를 떠나지 않습니다 — 업로드 없음, 서버 없음, 로깅 없음."
+        }
+      ],
+      "jpgToWebp": [
+        {
+          "question": "왜 JPG를 WebP로 변환하나요?",
+          "answer": "WebP는 Google에서 개발한 현대적인 이미지 형식입니다. JPG와 PNG보다 모두 더 잘 압축합니다 — 동일한 시각적 품질에서 더 작은 파일을 만들며 유손실 및 무손실 압축과 투명도를 모두 지원합니다. 현재 대부분의 최신 브라우저와 플랫폼에서 지원합니다."
+        },
+        {
+          "question": "WebP는 어떤 형식인가요?",
+          "answer": "WebP는 Google에서 개발한 현대적인 이미지 형식입니다. JPG와 PNG보다 모두 더 잘 압축합니다 — 동일한 시각적 품질에서 더 작은 파일을 만들며 유손실 및 무손실 압축과 투명도를 모두 지원합니다. 현재 대부분의 최신 브라우저와 플랫폼에서 지원합니다."
+        },
+        {
+          "question": "이미지 품질이 보존되나요?",
+          "answer": "해상도와 색상 정확도가 완전히 보존됩니다. WebP는 JPG보다 더 효율적인 유손실 압축을 사용하므로 동일한 시각적 품질에서 더 작은 파일을 얻을 수 있습니다. 기본 90% 설정에서 원본과의 차이는 육안으로 보이지 않습니다. 크기와 충실도 사이의 선호하는 균형을 찾기 위해 슬라이더를 조정할 수 있습니다."
+        },
+        {
+          "question": "파일 크기 제한이 있나요?",
+          "answer": "엄격한 제한은 없습니다. 처리가 브라우저에서 완전히 로컬로 실행되므로 실제 제한은 장치의 메모리에 따라 달라집니다. 대부분의 사진은 즉시 변환됩니다."
+        },
+        {
+          "question": "가입하거나 결제해야 하나요?",
+          "answer": "아니요. 계정, 워터마크, 구독, \"HD 업그레이드\" 함정이 없습니다. 모든 기능은 완전히 무료이며 제한이 없습니다."
+        },
+        {
+          "question": "내 사진 데이터가 안전한가요?",
+          "answer": "네. 모든 변환은 Canvas API를 사용하여 브라우저에서 완전히 실행됩니다. 사진이 장치를 떠나지 않습니다 — 업로드 없음, 서버 없음, 로깅 없음."
+        }
+      ],
+      "jpgToIco": [
+        {
+          "question": "왜 JPG를 ICO로 변환하나요?",
+          "answer": "ICO는 표준 Windows 아이콘 형식입니다. 응용 프로그램 아이콘, 폴더 아이콘 및 웹사이트 파비콘에 사용됩니다. JPG 이미지를 ICO로 변환하면 모든 Windows 버전과 브라우저에서 작동하는 다중 크기 아이콘 파일이 생성됩니다."
+        },
+        {
+          "question": "ICO는 어떤 형식인가요?",
+          "answer": "ICO는 표준 Windows 아이콘 형식입니다. 하나의 파일에 여러 이미지 크기를 포함하는 컨테이너입니다. Windows는 응용 프로그램 및 폴더 아이콘에 사용하고 웹사이트는 브라우저 탭에 표시되는 파비콘으로 사용합니다."
+        },
+        {
+          "question": "어떤 아이콘 크기가 생성되나요?",
+          "answer": "이 도구는 원본 이미지 크기를 기반으로 일반적인 표준 크기(16×16, 24×24, 32×32, 48×48, 64×64, 128×128, 256×256)를 생성합니다. 원본보다 큰 크기는 업스케일링 아티팩트를 방지하기 위해 자동으로 건�니다. 변환 전에 포함할 크기를 수동으로 선택할 수도 있습니다."
+        },
+        {
+          "question": "파일 크기 제한이 있나요?",
+          "answer": "엄격한 제한은 없습니다. 처리가 브라우저에서 완전히 로컬로 실행되므로 실제 제한은 장치의 메모리에 따라 달라집니다. 대부분의 사진은 즉시 변환됩니다."
+        },
+        {
+          "question": "가입하거나 결제해야 하나요?",
+          "answer": "아니요. 계정, 워터마크, 구독, \"HD 업그레이드\" 함정이 없습니다. 모든 기능은 완전히 무료이며 제한이 없습니다."
+        },
+        {
+          "question": "내 사진 데이터가 안전한가요?",
+          "answer": "네. 모든 변환은 Canvas API를 사용하여 브라우저에서 완전히 실행됩니다. 사진이 장치를 떠나지 않습니다 — 업로드 없음, 서버 없음, 로깅 없음."
+        }
+      ],
+      "textRepeater": [
+        {
+          "question": "이 텍스트 반복기는 묣은가요?",
+          "answer": "네, 완전히 묣은입니다. 가입 없음, 사용 제한 없음, 워터마크 없음, 숨겨진 요금 없음."
+        },
+        {
+          "question": "내 텍스트가 서버에 업로드되나요?",
+          "answer": "아니요. 모든 처리는 브라우저 내에서 JavaScript를 사용하여 수행됩니다. 텍스트는 어떤 서버에도 전송, 저장 또는 기록되지 않습니다."
+        },
+        {
+          "question": "최대 반복 횟수는 얼마인가요?",
+          "answer": "텍스트를 최대 10,000회까지 반복할 수 있습니다. 이 제한은 매우 큰 출력에서 브라우저가 멈추는 것을 방지합니다."
+        },
+        {
+          "question": "세 가지 모드는 무엇을 위한 것인가요?",
+          "answer": "기본 모드는 선택한 구분 기호로 텍스트를 반복합니다. 번호 매기기 모드는 각 반복 전에 순차 번호를 추가합니다. WhatsApp 모드는 줄바꿈 구분 기호를 사용하고 WhatsApp에 대한 문자 수 제한 검사를 표시하며 추가 서식을 적용하지 않습니다."
+        },
+        {
+          "question": "사용자 지정 구분 기호를 사용할 수 있나요?",
+          "answer": "네. 구분 기호 드롭다운에서 사용자 지정을 선택하고 반복 사이에 배치할 텍스트, 기호 또는 이모지를 입력하세요."
         }
       ]
     }
@@ -636,6 +845,180 @@
         "queuedCount": "{count} 개 대기 중",
         "convertingCount": "{count} 개 변환 중"
       }
+    },
+    "jpgToPng": {
+      "chooseImages": "이미지 선택",
+      "chooseFolder": "폵더 선택",
+      "convert": "변환 시작",
+      "quality": "품질",
+      "qualityHint": "PNG는 무손실 형식 — 품질 설정이 적용되지 않습니다",
+      "uploadTitle": "업로드",
+      "dropzoneTitle": "JPG 파일 또는 폵더를 여기에 드롭하세요",
+      "dropzoneActive": "놓아서 파일 또는 폵더 드롭",
+      "dropzoneHint": "클릭하여 찾아보기 — .jpg, .jpeg 지원",
+      "dropzoneTitleWithFiles": "{count}개 파일 준비 완료 — 더 추가하거나 변환",
+      "dropzoneHintWithFiles": "클릭하여 파일 추가",
+      "filesAdded": "{count}개의 JPG 파일이 추가되었습니다",
+      "fileAdded": "1개의 JPG 파일이 추가되었습니다",
+      "fileListTitle": "파일 ({count})",
+      "pendingCount": "{count}개 대기 중",
+      "doneCount": "{count}개 완료",
+      "failedCount": "{count}개 실패",
+      "noHeicFound": "JPG 파일을 찾을 수 없습니다. .jpg, .jpeg 형식의 파일을 선택하세요.",
+      "downloadAll": "모두 다운로드",
+      "clearFailed": "실패 항목 지우기",
+      "clearAll": "모두 지우기",
+      "tipsTitle": "팁",
+      "clearAllModalTitle": "모든 파일을 지우시겠습니까?",
+      "clearAllModalDescription": "변환된 파일을 포함한 모든 파일이 삭제됩니다. 필요한 파일을 다운로드했는지 확인하세요.",
+      "cancel": "취소",
+      "confirmClear": "모두 지우기",
+      "removeModalTitle": "이 파일을 삭제하시겠습니까?",
+      "removeModalDescription": "\"{name}\" 을(를) 목록에서 제거합니다. 변환된 경우 결과도 삭제됩니다.",
+      "confirmRemove": "삭제",
+      "statusPending": "준비됨",
+      "statusQueued": "대기 중",
+      "statusConverting": "변환 중",
+      "statusDone": "완료",
+      "statusError": "실패",
+      "queuedCount": "{count}개 대기 중",
+      "convertingCount": "{count}개 변환 중",
+      "error": {
+        "unsupported": "지원되지 않는 형식",
+        "actuallyFormat": "파일의 실제 형식은 {format} 입니다",
+        "conversionFailed": "변환 실패"
+      }
+    },
+    "jpgToWebp": {
+      "chooseImages": "이미지 선택",
+      "chooseFolder": "폵더 선택",
+      "convert": "변환 시작",
+      "quality": "품질",
+      "qualityHint": "50% 이상 권장 — 심각한 손상을 피하기 위해",
+      "uploadTitle": "업로드",
+      "dropzoneTitle": "JPG 파일 또는 폵더를 여기에 드롭하세요",
+      "dropzoneActive": "놓아서 파일 또는 폵더 드롭",
+      "dropzoneHint": "클릭하여 찾아보기 — .jpg, .jpeg 지원",
+      "dropzoneTitleWithFiles": "{count}개 파일 준비 완료 — 더 추가하거나 변환",
+      "dropzoneHintWithFiles": "클릭하여 파일 추가",
+      "filesAdded": "{count}개의 JPG 파일이 추가되었습니다",
+      "fileAdded": "1개의 JPG 파일이 추가되었습니다",
+      "fileListTitle": "파일 ({count})",
+      "pendingCount": "{count}개 변환 대기",
+      "doneCount": "{count}개 완료",
+      "failedCount": "{count}개 실패",
+      "noHeicFound": "JPG 파일을 찾을 수 없습니다. .jpg, .jpeg 형식의 파일을 선택하세요.",
+      "downloadAll": "모두 다운로드",
+      "clearFailed": "실패 항목 지우기",
+      "clearAll": "모두 지우기",
+      "tipsTitle": "팁",
+      "clearAllModalTitle": "모든 파일을 지우시겠습니까?",
+      "clearAllModalDescription": "변환된 파일을 포함한 모든 파일이 제거됩니다. 필요한 파일을 다운로드했는지 확인하세요.",
+      "cancel": "취소",
+      "confirmClear": "모두 지우기",
+      "removeModalTitle": "이 파일을 제거하시겠습니까?",
+      "removeModalDescription": "\"{name}\" 을(를) 목록에서 제거합니다. 변환된 경우 결과도 삭제됩니다.",
+      "confirmRemove": "제거",
+      "statusPending": "준비 완료",
+      "statusQueued": "대기 중",
+      "statusConverting": "변환 중",
+      "statusDone": "완료",
+      "statusError": "실패",
+      "queuedCount": "{count}개 대기 중",
+      "convertingCount": "{count}개 변환 중",
+      "error": {
+        "unsupported": "지원되지 않는 형식",
+        "actuallyFormat": "파일의 실제 형식은 {format} 입니다",
+        "conversionFailed": "변환 실패"
+      }
+    },
+    "jpgToIco": {
+      "chooseImages": "이미지 선택",
+      "chooseFolder": "폵더 선택",
+      "convert": "변환 시작",
+      "quality": "품질",
+      "qualityHint": "ICO는 무손실 형식 — 품질 설정이 적용되지 않습니다",
+      "uploadTitle": "업로드",
+      "dropzoneTitle": "JPG 파일 또는 폵더를 여기에 드롭하세요",
+      "dropzoneActive": "놓아서 파일 또는 폵더 드롭",
+      "dropzoneHint": "클릭하여 찾아보기 — .jpg, .jpeg 지원",
+      "dropzoneTitleWithFiles": "{count}개 파일 준비 완료 — 더 추가하거나 변환",
+      "dropzoneHintWithFiles": "클릭하여 파일 추가",
+      "filesAdded": "{count}개의 JPG 파일이 추가되었습니다",
+      "fileAdded": "1개의 JPG 파일이 추가되었습니다",
+      "fileListTitle": "파일 ({count})",
+      "pendingCount": "{count}개 변환 대기",
+      "doneCount": "{count}개 완료",
+      "failedCount": "{count}개 실패",
+      "noHeicFound": "JPG 파일을 찾을 수 없습니다. .jpg, .jpeg 형식의 파일을 선택하세요.",
+      "downloadAll": "모두 다운로드",
+      "clearFailed": "실패 항목 지우기",
+      "clearAll": "모두 지우기",
+      "tipsTitle": "팁",
+      "clearAllModalTitle": "모든 파일을 지우시겠습니까?",
+      "clearAllModalDescription": "변환된 파일을 포함한 모든 파일이 제거됩니다. 필요한 파일을 다운로드했는지 확인하세요.",
+      "cancel": "취소",
+      "confirmClear": "모두 지우기",
+      "removeModalTitle": "이 파일을 제거하시겠습니까?",
+      "removeModalDescription": "\"{name}\" 을(를) 목록에서 제거합니다. 변환된 경우 결과도 삭제됩니다.",
+      "confirmRemove": "제거",
+      "statusPending": "준비 완료",
+      "statusQueued": "대기 중",
+      "statusConverting": "변환 중",
+      "statusDone": "완료",
+      "statusError": "실패",
+      "queuedCount": "{count}개 대기 중",
+      "convertingCount": "{count}개 변환 중",
+      "iconSizesTitle": "아이콘 크기",
+      "iconSizesHint": "ICO 파일에 포함할 크기를 선택하세요. 원본 이미지보다 큰 크기는 자동으로 건�니다.",
+      "error": {
+        "unsupported": "지원되지 않는 형식",
+        "actuallyFormat": "파일의 실제 형식은 {format} 입니다",
+        "conversionFailed": "변환 실패"
+      }
+    },
+    "textRepeater": {
+      "hero": {
+        "inputLabel": "반복할 텍스트",
+        "inputPlaceholder": "반복할 텍스트, 기호 또는 이모지를 입력하세요...",
+        "inputCharCount": "{count} 문자",
+        "modeBasic": "기본",
+        "modeNumbered": "번호 매기기",
+        "modeWhatsapp": "WhatsApp",
+        "separatorLabel": "구분 기호",
+        "separatorNewline": "새 줄",
+        "separatorSpace": "공백",
+        "separatorComma": "쉼표",
+        "separatorDash": "대시",
+        "separatorPipe": "파이프",
+        "separatorBullet": "글머리 기호",
+        "separatorNone": "없음",
+        "separatorCustom": "사용자 지정",
+        "customSeparatorPlaceholder": "사용자 지정 구분 기호 입력...",
+        "repeatCountLabel": "반복 횟수",
+        "repeatCountMax": "최대 10,000",
+        "repeatCountLimitWarning": "10,000으로 제한",
+        "quickSelectLabel": "빠른 선택",
+        "repeatButton": "텍스트 반복",
+        "modeNumberedHint": "번호 매기기 모드: 각 반복에 자동으로 1. 2. 3. 접두사가 붙습니다 — 정렬된 목록으로 바로 붙여넣기 가능합니다.",
+        "modeWhatsappHint": "WhatsApp 모드: 줄바꿈으로 구분된 출력으로 WhatsApp, Telegram 또는 모든 메신저에 바로 붙여넣기 가능합니다.",
+        "whatsappReady": "WhatsApp 준비 완료 ✓",
+        "whatsappOverLimit": "WA 제한 초과 {count}",
+        "clearButton": "지우기",
+        "copyButton": "복사",
+        "copiedButton": "복사됨",
+        "resultPlaceholder": "결과를 볼려면 입력을 시작하세요...",
+        "statsRepeated": "× 반복됨",
+        "statsChars": "문자",
+        "statsWords": "단어",
+        "statsLines": "줄",
+        "largeOutputWarning": "큰 출력은 브라우저를 느리게 할 수 있습니다. 반복 횟수를 줄이는 것을 고려하세요.",
+        "emojiLabel": "빠른 이모지",
+        "modeLabel": "모드",
+        "outputLabel": "출력",
+        "currentSeparatorLabel": "현재 구분자",
+        "copyResultButton": "결과 복사"
+      }
     }
   },
   "tips": {
@@ -702,6 +1085,90 @@
             "desc": "폴더 드롭이 가능합니다. 실패가 대기열을 차단하지 않습니다."
           }
         ]
+      },
+      "jpgToPng": {
+        "title": "팁",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "모든 장치와 플랫폼에서 작동하는 범용 형식."
+          },
+          {
+            "title": "PNG",
+            "desc": "투명도가 있는 무손실. 편집 및 디자인에 이상적."
+          },
+          {
+            "title": "개인정보",
+            "desc": "브라우저 전용. 업로드 제로, 서버 액세스 제로."
+          },
+          {
+            "title": "일괄 처리",
+            "desc": "폵더 드롭 허용. 실패가 대기열을 차단하지 않습니다."
+          }
+        ]
+      },
+      "jpgToWebp": {
+        "title": "팁",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "모든 장치와 플랫폼에서 작동하는 범용 형식."
+          },
+          {
+            "title": "WebP",
+            "desc": "동일한 품질에서 JPG보다 25-35% 작은 현대 형식."
+          },
+          {
+            "title": "개인정보",
+            "desc": "브라우저 전용. 업로드 제로, 서버 액세스 제로."
+          },
+          {
+            "title": "일괄 처리",
+            "desc": "폵더 드롭 허용. 실패가 대기열을 차단하지 않습니다."
+          }
+        ]
+      },
+      "jpgToIco": {
+        "title": "팁",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "모든 장치와 플랫폼에서 작동하는 범용 형식."
+          },
+          {
+            "title": "ICO",
+            "desc": "Windows 아이콘 형식. 하나의 파일에 여러 크기의 파비콘."
+          },
+          {
+            "title": "개인정보",
+            "desc": "브라우저 전용. 업로드 제로, 서버 액세스 제로."
+          },
+          {
+            "title": "일괄 처리",
+            "desc": "폵더 드롭 허용. 실패가 대기열을 차단하지 않습니다."
+          }
+        ]
+      },
+      "textRepeater": {
+        "title": "팁",
+        "items": [
+          {
+            "title": "최대 10,000회",
+            "desc": "텍스트, 이모지, 기호를 최대 1만 회 반복합니다."
+          },
+          {
+            "title": "3가지 모드",
+            "desc": "기본, 번호 목록 또는 WhatsApp 형식."
+          },
+          {
+            "title": "사용자 지정 구분자",
+            "desc": "줄바꿈, 공백, 쉼표 또는 사용자 지정 텍스트."
+          },
+          {
+            "title": "WhatsApp 제한",
+            "desc": "4096자 제한 초과 전 실시간 경고."
+          }
+        ]
       }
     }
   },
@@ -718,6 +1185,22 @@
       "heicToWebp": {
         "title": "HEIC를 WebP로 일괄 변환 — 무료·프라이빗",
         "description": "여러 HEIC 파일을 한 번에 WebP로 변환하세요. 무료 일괄 변환, 업로드 없음, 가입 없음. 사진은 브라우저에서 안전하게 처리됩니다."
+      },
+      "jpgToPng": {
+        "title": "JPG를 PNG로 일괄 변환 — 무료, 비공개, 브라우저 기반",
+        "description": "브라우저에서 JPG 이미지를 PNG 형식으로 일괄 변환합니다. 무손실 품질, 투명도 지원. 업로드 불필요, 가입 불필요 — 파일은 장치에 남아 있습니다."
+      },
+      "jpgToWebp": {
+        "title": "JPG를 WebP로 일괄 변환 — 무료, 비공개, 브라우저 기반",
+        "description": "브라우저에서 JPG 이미지를 WebP 형식으로 일괄 변환합니다. 더 작은 파일, 동일한 품질. 업로드 불필요, 가입 불필요 — 파일은 장치에 남아 있습니다."
+      },
+      "jpgToIco": {
+        "title": "JPG를 ICO로 일괄 변환 — 무료 파비콘 제작기",
+        "description": "브라우저에서 JPG 이미지를 Windows ICO 아이콘으로 일괄 변환합니다. 파비콘 및 앱 아이콘에 완벽합니다. 업로드 불필요, 가입 불필요 — 파일은 장치에 남아 있습니다."
+      },
+      "textRepeater": {
+        "title": "텍스트 반복기 — 묣은 온라인 도구 | 텍스트, 이모지 및 기호 반복",
+        "description": "묣은 온라인 텍스트 반복기 도구. 사용자 지정 구분 기호로 모든 텍스트, 이모지 또는 기호를 최대 10,000회까지 반복하세요. 가입 없음, 100% 브라우저 기반 — 텍스트가 기기를 떠나지 않습니다."
       }
     },
     "blog": {
@@ -727,8 +1210,8 @@
       }
     },
     "home": {
-      "title": "HEIC를 JPG, PNG, WebP로 변환 — 물리 온라인 이미지 변환기",
-      "description": "HEIC를 JPG, PNG, WebP로 일괄 변환하는 물리 온라인 이미지 변환기입니다. 브라우저에서 여러 파일을 즉시 변환 — 업로드 없음, 가입 없음, 파일이 기기를 벗어나지 않습니다."
+      "title": "HEIC를 JPG, PNG, WebP로 변환 — 묘료 온라인 이미지 변환기",
+      "description": "HEIC를 JPG, PNG, WebP로 일괄 변환하는 묘료 온라인 이미지 변환기입니다. 브라우저에서 여러 파일을 즉시 변환 — 업로드 없음, 가입 없음, 파일이 기기를 벗어나지 않습니다."
     }
   }
 }

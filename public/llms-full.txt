@@ -1,0 +1,852 @@
+# File Convert Factory — Full Content Export
+
+> Free Online Image Converter — 100% client-side, no uploads, no sign-up. Supports HEIC, JPG, PNG, WebP, and ICO formats. All processing happens locally in your browser via WebAssembly (for HEIC) or HTML5 Canvas API (for JPG). Your files never leave your device.
+
+## Homepage
+
+File Convert Factory is a free browser-based image conversion tool built for speed, privacy, and simplicity.
+
+**Core Features:**
+
+- **100% Private**: Your files never leave your device. All conversions run locally in your browser — no uploads, no servers, no logs.
+- **Zero Friction**: No account, no watermark, no limits. Drop a file, convert it, download it.
+- **Blazing Fast**: WebAssembly-powered processing at near-native speed. No server round-trips, no queues, no waiting.
+- **Original Quality Preserved**: Every conversion keeps the original resolution and color accuracy.
+- **No Software to Install**: Your browser is all you need.
+- **Truly Free, Forever**: No paywalls, no subscription tiers, no "upgrade for HD" traps.
+
+**Supported Conversions:**
+
+| Conversion | Input | Output | Technology |
+|---|---|---|---|
+| HEIC to JPG | .heic, .heif, .hif | .jpg | WebAssembly (libheif) |
+| HEIC to PNG | .heic, .heif, .hif | .png | WebAssembly (libheif) |
+| HEIC to WebP | .heic, .heif, .hif | .webp | WebAssembly (libheif) |
+| JPG to PNG | .jpg, .jpeg | .png | HTML5 Canvas API |
+| JPG to WebP | .jpg, .jpeg | .webp | HTML5 Canvas API |
+| JPG to ICO | .jpg, .jpeg | .ico | HTML5 Canvas API |
+
+The site also includes a free [Text Repeater](/tools/text-repeater) for repeating text, emojis, and symbols with custom separators up to 10,000×.
+
+**Format Comparison:**
+
+| Format | Compression | Transparency | Best For |
+|---|---|---|---|
+| JPG | Lossy | No | Sharing, printing, social media — opens everywhere |
+| PNG | Lossless | Yes | Design work, editing, archival — no quality loss |
+| WebP | Lossy | Yes | Websites, apps, storage — 25–35% smaller than JPG |
+| ICO | Lossless | Yes | Windows icons, website favicons — multi-size container |
+
+**How It Works:**
+
+1. Drop your files — drag photos from your device or click to browse. Supports multiple files and entire folders.
+2. Choose your format — pick the output format that fits your use case.
+3. Convert locally — processing runs entirely inside your browser. No upload, no server queue.
+4. Download — save individual images or grab everything as a ZIP archive.
+
+**Homepage FAQ:**
+
+- Is this really free? Yes. No account, no credit card, no usage limit.
+- Do my files get uploaded to a server? No. The entire conversion happens inside your browser.
+- What is the output quality? JPG defaults to 90% quality at original resolution. PNG is pixel-perfect lossless. WebP matches JPG quality at a smaller file size.
+- Can I convert multiple files at once? Yes. Drop a folder or select multiple files. Download individual results or everything as a single ZIP archive.
+
+## Tools
+
+### HEIC to JPG
+
+HEIC is Apple's default photo format since iOS 11. It compresses images at half the file size of JPG while keeping the same visual quality. The trade-off: most Windows PCs, Android devices, web platforms, and older apps cannot open it.
+
+This tool converts HEIC files to JPG directly in your browser. Your photos never leave your device — the conversion runs locally using WebAssembly. No upload queue, no server processing, no privacy risk.
+
+Output keeps full resolution and color accuracy. At the default 90% quality, the difference from the original is invisible to the eye. JPG opens on every device without extra software — no hidden compression, no watermark, no limit.
+
+### HEIC to PNG
+
+HEIC is Apple's default photo format since iOS 11. It compresses images at half the file size of JPG while keeping the same visual quality. The trade-off: most Windows PCs, Android devices, web platforms, and older apps cannot open it.
+
+This tool converts HEIC files to PNG directly in your browser. PNG is a lossless format that supports transparency, making it ideal for design work, editing, and archival. Your photos never leave your device — the conversion runs locally using WebAssembly.
+
+Output is pixel-perfect: full resolution, exact colors, and transparency preserved. PNG uses lossless compression, so nothing is thrown away. Ideal for design pipelines and archival — no watermark, no limit.
+
+### HEIC to WebP
+
+HEIC is Apple's default photo format since iOS 11. It compresses images at half the file size of JPG while keeping the same visual quality. The trade-off: most Windows PCs, Android devices, web platforms, and older apps cannot open it.
+
+This tool converts HEIC files to WebP directly in your browser. WebP is a modern image format developed by Google that provides superior compression compared to JPG and PNG. Your photos never leave your device — the conversion runs locally using WebAssembly.
+
+Output matches the original in resolution and color, but at 25–35% smaller file sizes than equivalent JPG. Every modern browser supports it natively — no plugin needed, no watermark, no limit.
+
+### JPG to PNG
+
+JPG works well for photos, but it has two hard limits: no transparency, and every save throws away more data. If you need to place a logo on a colored background, remove a background, or edit an image repeatedly without quality loss, JPG is the wrong starting point. PNG solves all three problems.
+
+This tool converts JPG files to PNG directly in your browser. PNG is a lossless format that supports transparency, making it ideal for design work, editing, and archival. Your photos never leave your device — the conversion runs locally using the Canvas API. No upload queue, no server processing, no privacy risk.
+
+Output is pixel-perfect: full resolution, exact colors, and transparency preserved. PNG uses lossless compression, so nothing is thrown away. Ideal for design pipelines and archival — no watermark, no limit.
+
+### JPG to WebP
+
+Page speed is a ranking factor. A 500 KB JPG banner becomes a 320 KB WebP file with no visible difference — that is 180 KB less per visitor. For a product page with twelve images, the savings add up to multiple seconds of load time. WebP is the format Google itself serves on Search, YouTube, and Maps. If your images live on the web, they should probably be WebP.
+
+This tool converts JPG files to WebP directly in your browser. WebP is a modern image format developed by Google that provides superior compression compared to JPG and PNG. Your photos never leave your device — the conversion runs locally using the Canvas API. No upload queue, no server processing, no privacy risk.
+
+Output matches the original in resolution and color, but at 25–35% smaller file sizes than equivalent JPG. Every modern browser supports it natively — no plugin needed, no watermark, no limit.
+
+### JPG to ICO
+
+A favicon must render sharp at 16×16 pixels in a browser tab and crisp at 256×256 on a high-DPI desktop. JPG was never designed for this — it is a photo format with no native multi-resolution support and no alpha channel for transparent backgrounds. ICO is the container format Windows and browsers expect for icons, holding multiple bitmap sizes in a single file so the OS picks the right one automatically.
+
+This tool converts JPG files to ICO directly in your browser. ICO is the standard Windows icon format, used for application icons, folder icons, and website favicons. Your photos never leave your device — the conversion runs locally using the Canvas API. No upload queue, no server processing, no privacy risk.
+
+Automatically generates commonly used icon sizes (16×16 to 256×256) based on your source image in a single ICO file. Sizes larger than the source image are skipped to avoid upscaling artifacts. Perfect for website favicons and Windows application icons — no plugin needed, no watermark, no limit.
+
+### Text Repeater
+
+Text Repeater is a free online tool that repeats any text, emoji, or symbol up to 10,000 times — instantly, in your browser. No signup, no servers, no tracking. Your text never leaves your device.
+
+Three modes cover most use cases. Basic repeats your text with any separator you choose. Numbered adds a sequential number before each line — handy for checklists and templates. WhatsApp forces newline separators and tracks the character count against the 4,096-character limit, so you know exactly when your message is ready to send.
+
+Add custom separators, insert emojis in one tap, and watch the output update live. Use this text repeater for social media captions, test data, decorative borders, vocabulary practice, or any task that needs repeated text.
+
+#### How to Use the Text Repeater
+
+1. Enter your text — Type or paste any text, emojis, or symbols into the text repeater. Tap an emoji from the quick bar to insert it instantly.
+2. Choose your settings — Pick a separator, set the repeat count, and select a mode — Basic, Numbered, or WhatsApp.
+3. Copy your result — The output updates live as you type. Review the stats, then click Copy to save it to your clipboard.
+
+#### Tips
+
+- Up to 10,000×: Repeat any text, emoji, or symbol up to ten thousand times.
+- 3 Modes: Basic, numbered list, and WhatsApp formatting.
+- Custom Separator: Newlines, spaces, commas, or your own text.
+- WhatsApp Limit: Live character counter tracks the 4,096-character limit.
+
+#### Frequently Asked Questions
+
+- Is this text repeater free to use? Yes. This online text repeater is completely free — no signup, no usage limits, no watermarks, no hidden fees.
+- Does my text get uploaded to a server? No. Everything runs in your browser. Your text is never sent to any server, stored, or logged.
+- What is the maximum repeat count? 10,000. The cap keeps your browser responsive even with huge outputs.
+- What are the three modes for? Basic repeats your text with any separator you choose. Numbered adds a sequential number before each line. WhatsApp uses newline separators and tracks the character count against WhatsApp's 4,096-character limit.
+- Can I use custom separators? Yes. Pick Custom from the separator options and type any text, symbol, or emoji you want between repetitions.
+
+## Blog
+
+### What Is HEIC? A Technical Deep Dive into File Signatures, Detection, and Conversion
+
+
+Open a HEIC file in a hex editor. The first twelve bytes:
+
+```
+00 00 00 18 66 74 79 70 68 65 69 63
+```
+
+That is ISOBMFF — the same container standard MP4 uses. `0x18` (24 bytes) is the box size, `ftyp` is the file type box, `heic` is the major brand. A HEIC file is not an image encoding. It is a container with a brand marker, holding HEVC-encoded images.
+
+## What HEIC Actually Is
+
+HEIC = **High Efficiency Image Container**. Apple's branded take on HEIF, standardized by MPEG as ISO/IEC 23008-12 in 2015. JPEG is both a compression algorithm and a file format. HEIC is only a container. The compression inside is HEVC (H.265), the same codec used for 4K video.
+
+One HEIC file can hold:
+
+- One primary image
+- Multiple alternate images (burst shots)
+- Image sequences (Live Photos: still + 3-second video)
+- Alpha channels and depth maps
+- 16-bit color depth per channel (JPEG caps at 8-bit)
+
+The container uses boxes — same structure as MP4:
+
+| Box    | Purpose                                 |
+| ------ | --------------------------------------- |
+| `ftyp` | File type and compatibility brands      |
+| `meta` | Item metadata and properties            |
+| `mdat` | Raw encoded image data (HEVC bitstream) |
+| `iloc` | Item locations within `mdat`            |
+
+That extensibility lets HEIC do things JPEG never could. Parsing it means understanding the box hierarchy, not just reading a raw bitstream.
+
+## Why Apple Switched
+
+Apple did not invent HEIC. MPEG published HEIF in 2015. Apple adopted it as the iPhone default in iOS 11 (2017).
+
+The switch was arithmetic, not marketing. A 12MP iPhone photo in JPEG is ~3.5 MB. In HEIC, ~1.8 MB. At 50 GB of free iCloud storage, that gap means roughly 14,000 extra photos. Apple sells storage tiers. The math writes itself.
+
+There was also ecosystem alignment. Apple already used HEVC for video (H.265 in iOS 11). Reusing the same codec for still images meant shared hardware decode blocks on A-series chips, lower power draw, and one licensing path.
+
+## The Trade-offs
+
+HEIC beats JPEG on nearly every metric except compatibility.
+
+| Aspect                   | HEIC                            | JPEG                 |
+| ------------------------ | ------------------------------- | -------------------- |
+| Compression efficiency   | ~40–50% smaller at same quality | Baseline             |
+| Color depth              | Up to 16-bit                    | 8-bit                |
+| Transparency             | Yes                             | No                   |
+| Multiple images per file | Yes                             | No                   |
+| Lossless re-edit         | Yes                             | No                   |
+| Native Windows support   | Requires HEIF extension         | Universal            |
+| Web browser support      | Safari only                     | Universal            |
+| Android support          | Native on 9+                    | Universal            |
+| Patent licensing         | HEVC patent pool                | JPEG is royalty-free |
+
+HEVC sits under multiple patent pools (MPEG LA, Access Advance). Apple covers the fees for iOS users. Third-party vendors do not have that luxury. That uncertainty is a large part of why adoption outside the Apple ecosystem stalled.
+
+## Detecting HEIC by Reading the File Signature
+
+Do not trust the `.heic` extension. Read the first 32 bytes and parse the `ftyp` box.
+
+Exact byte layout of a valid HEIC header:
+
+```
+Bytes 0–3:   Box size (big-endian uint32)
+Bytes 4–7:   Box type: "ftyp" (0x66 0x74 0x79 0x70)
+Bytes 8–11:  Major brand: "heic" or "heif" or "mif1"
+Bytes 12–15: Minor version (usually 0x00000000)
+Bytes 16+:   Compatible brands list (e.g., "mif1", "heic", "MiHE")
+```
+
+TypeScript in the browser:
+
+```typescript
+async function isHeic(file: File): Promise<boolean> {
+  const buffer = await file.slice(0, 32).arrayBuffer()
+  const bytes = new Uint8Array(buffer)
+
+  if (String.fromCharCode(...bytes.slice(4, 8)) !== "ftyp") return false
+
+  const brand = String.fromCharCode(...bytes.slice(8, 12))
+  return ["heic", "heif", "mif1", "msf1"].includes(brand)
+}
+```
+
+Our converter runs this check before attempting decode. Wrong brand = instant rejection, no wasted CPU.
+
+### Python
+
+```python
+def is_heic(path: str) -> bool:
+    with open(path, "rb") as f:
+        header = f.read(32)
+
+    if len(header) < 12:
+        return False
+
+    if header[4:8].decode("ascii", errors="ignore") != "ftyp":
+        return False
+
+    return header[8:12].decode("ascii", errors="ignore") in {"heic", "heif", "mif1", "msf1"}
+```
+
+Higher-level option with `filetype`:
+
+```python
+import filetype
+
+kind = filetype.guess("photo.heic")
+if kind and kind.extension in ("heic", "heif"):
+    print(kind.mime)  # image/heic
+```
+
+Or `pillow-heif`:
+
+```python
+from pillow_heif import is_heif
+
+if is_heif("photo.heic"):
+    # valid container
+    pass
+```
+
+### Go
+
+```go
+func isHeic(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+
+	buf := make([]byte, 32)
+	if _, err := f.Read(buf); err != nil {
+		return false
+	}
+
+	if string(buf[4:8]) != "ftyp" {
+		return false
+	}
+
+	brand := string(buf[8:12])
+	return brand == "heic" || brand == "heif" || brand == "mif1" || brand == "msf1"
+}
+```
+
+### PHP
+
+```php
+function isHeic(string $path): bool {
+    $header = file_get_contents($path, false, null, 0, 32);
+    if (strlen($header) < 12) return false;
+    if (substr($header, 4, 4) !== 'ftyp') return false;
+
+    return in_array(substr($header, 8, 4), ['heic', 'heif', 'mif1', 'msf1'], true);
+}
+```
+
+With `fileinfo`:
+
+```php
+$finfo = new finfo(FILEINFO_MIME_TYPE);
+$mime = $finfo->file('photo.heic');
+// image/heic or image/heif
+```
+
+### ImageMagick CLI
+
+ImageMagick 7+ with libheif:
+
+```bash
+magick identify -verbose photo.heic | grep "Format:"
+# Format: HEIC (High Efficiency Image Container)
+```
+
+Without libheif, you get `no decode delegate for this image format`. On most Linux distros, `libheif-examples` provides `heif-convert` as a fallback.
+
+## The Conversion Path
+
+Knowing a file is HEIC does not open it. Windows needs the [HEIF Image Extensions](https://www.microsoft.com/store/productId/9PMMSR1CGPWG). Most browsers refuse to render HEIC in `<img>` tags. Android 9+ handles it natively; older devices do not.
+
+The fix: convert. Our [HEIC to JPG converter](/tools/heic-to-jpg) runs the entire pipeline in your browser:
+
+1. **Drop files** — single photos or entire folders, batch processing automatic.
+2. **Signature validation** — the exact byte check above runs on every file. Non-HEIC files are rejected immediately with a clear mismatch message.
+3. **Client-side decoding** — a WebAssembly build of libheif runs locally. No uploads. No server.
+4. **Quality-preserving output** — JPG at 90% quality keeps original resolution and color accuracy.
+5. **Batch download** — individual files or a single ZIP archive.
+
+For lossless output with transparency: [HEIC to PNG](/tools/heic-to-png). For web-optimized sizes: [HEIC to WebP](/tools/heic-to-webp).
+
+Your files never leave your device. That is the point.
+
+### The Secret Life of JPEG: How a 1992 Format Took Over the Internet
+
+
+Open any `.jpg` file in a hex editor. The first two bytes:
+
+```
+FF D8
+```
+
+That is the **Start of Image** marker. Every JPEG file begins with it. Every JPEG decoder on Earth looks for it. The next bytes tell the decoder which flavor of JPEG this is, what color space to expect, and where the pixel data starts. The format is older than the web browser, yet it still carries roughly **57% of all images served on the modern web** according to the 2025 Web Almanac.
+
+## The Storage Crisis That Created JPEG
+
+In 1986, a raw 640 × 480 grayscale image ate **307 KB** of disk space. A color image at the same resolution needed **921 KB**. At a time when a 20 MB hard drive cost hundreds of dollars and 1.44 MB floppy disks were the standard exchange medium, a single uncompressed photo could fill two-thirds of a disk.
+
+The need was obvious: a standard compression format for continuous-tone images — photographs, not line art. Multiple groups were working on the problem. The **Joint Photographic Experts Group**, formed in 1986 by ISO/IEC and ITU-T, merged the best ideas into a single draft. After six years of refinement, the standard was published in 1992 as **ISO/IEC 10918-1**.
+
+JPEG was never intended to be the only image format. It was designed for one job: making photographs small enough to store and transmit. It does that job by discarding information in a very specific order.
+
+## Why JPEG Compresses So Well
+
+JPEG compression is a pipeline, not a single algorithm. Each stage removes data that the human visual system is least likely to miss.
+
+### 1. Color Space Conversion (RGB → YCbCr)
+
+Your screen displays RGB. JPEG stores **YCbCr**. The `Y` channel carries luminance (brightness). `Cb` and `Cr` carry chrominance (blue-difference and red-difference). This matters because the human eye has about **2.5 million cone cells** tuned to brightness and only **100,000** tuned to color. We see luminance detail far better than color detail.
+
+### 2. Chroma Subsampling
+
+Most JPEGs use **4:2:0 subsampling**. For every 4 luminance samples, there is 1 Cb sample and 1 Cr sample. That means the chroma channels are stored at **one-quarter the resolution** of the luma channel. For a 4000 × 3000 image, the Y plane is full resolution. The Cb and Cr planes are 2000 × 1500 each. You just cut the raw data by roughly 50% before any real compression even starts, and most viewers never notice.
+
+### 3. The Discrete Cosine Transform (DCT)
+
+The image is split into **8 × 8 pixel blocks**. Each block is run through a DCT, which converts spatial data (pixel values) into frequency data (how fast the values change across the block). The result is an 8 × 8 matrix of coefficients. The top-left value is the **DC coefficient** — the average brightness of the block. The other 63 are **AC coefficients** representing increasingly high-frequency detail.
+
+High-frequency coefficients encode fine texture: hair, grass, noise. Low-frequency coefficients encode broad shapes: skies, walls, skin tones.
+
+### 4. Quantization
+
+Here is where the loss happens. JPEG applies a **quantization table** to each DCT block. The table is a second 8 × 8 matrix of divisors. Each DCT coefficient is divided by its matching quantizer and rounded to the nearest integer.
+
+The standard quantization table hammers high-frequency coefficients hardest:
+
+```
+16  11  10  16  24  40  51  61
+12  12  14  19  26  58  60  55
+14  13  16  24  40  57  69  56
+14  17  22  29  51  87  80  62
+18  22  37  56  68 109 103  77
+24  35  55  64  81 104 113  92
+49  64  78  87 103 121 120 101
+72  92  95  98 112 100 103  99
+```
+
+A high-frequency coefficient of, say, 7 gets divided by 121 and rounded to **0**. It is gone. Irreversible. The decoder never sees it. That is lossy compression: data is destroyed, not just re-encoded.
+
+At quality 90, the quantizers are divided by a smaller scaling factor. At quality 50, the scaling factor is higher. More coefficients zero out. The file gets smaller. The image gets softer.
+
+### 5. Entropy Coding
+
+After quantization, the remaining coefficients are zig-zag scanned, run-length encoded, and compressed with **Huffman coding**. This stage is lossless. It only packs the already-destroyed data more efficiently.
+
+The result: a 12 MP uncompressed RGB image is **36 MB**. Save it as JPEG quality 90 with 4:2:0 subsampling and it drops to **~3.5 MB**. That is a **10:1 reduction** with visible quality loss only under magnification.
+
+## How Lossy Is It, Really?
+
+The damage is not evenly distributed.
+
+| Quality | Typical size (12 MP) | Visual impact                                     |
+| ------- | -------------------- | ------------------------------------------------- |
+| 95+     | ~8 MB                | Nearly invisible; preferred for archiving         |
+| 90      | ~3.5 MB              | Minor softening; standard for cameras             |
+| 75      | ~1.8 MB              | Visible blur in fine detail; web default          |
+| 50      | ~1.0 MB              | Blocking artifacts obvious at 100% zoom           |
+| 30      | ~600 KB              | Color banding, mosquito noise, unusable for print |
+
+Three distinct artifacts appear as quality drops:
+
+- **Blocking**: Visible 8 × 8 grid edges, especially in smooth gradients like skies.
+- **Ringing**: Oscillating halos around high-contrast edges (text next to background).
+- **Color bleeding**: Chroma subsampling smears color across sharp boundaries.
+
+The real killer is **generation loss**. Open a JPEG, edit it, save as JPEG again. Each save re-runs the entire pipeline: RGB → YCbCr → subsample → DCT → quantize. The rounding errors compound. After 10 generations, an image can look like it was painted in watercolor. After 50, it is unrecognizable.
+
+## The Green Shift and Other Re-compression Quirks
+
+Re-save a JPEG enough times and you may notice the color temperature drifting. Some images take on a subtle green cast. Others shift magenta. The reason is buried in the chroma channels.
+
+JPEG stores Cb and Cr at reduced resolution and quantizes them aggressively. Each save introduces rounding error in both channels. The conversion back to RGB uses this matrix:
+
+```
+R = Y + 1.402 × (Cr - 128)
+G = Y - 0.344136 × (Cb - 128) - 0.714136 × (Cr - 128)
+B = Y + 1.772 × (Cb - 128)
+```
+
+Notice that **green is computed from both Cb and Cr**. When repeated quantization nudges Cb upward and Cr downward by even a single quantization step, the `G` channel drifts. A positive bias in Cb pushes green down. A negative bias in Cr pushes green up. The interaction is not symmetric because the coefficients `-0.344136` and `-0.714136` have different magnitudes. The result: a slow accumulation of green in some image regions, especially where the original chroma values were already near quantization boundaries.
+
+This is not a guaranteed effect. It depends on the encoder's quantization tables, the subsampling mode, and the image content. But it is real, reproducible, and one reason professional workflows avoid re-saving JPEGs.
+
+## If JPEG Is So Flawed, Why Does Everything Use It?
+
+JPEG is not popular because it is perfect. It is popular because it is **sufficient and universal**.
+
+- **No patent lock-in**: The baseline JPEG patent (held by Forgent Networks) expired in 2006. The format is royalty-free.
+- **Hardware decode**: Every camera, phone, printer, and browser has a JPEG decoder in silicon or highly optimized C. It costs almost nothing to render.
+- **Good enough**: For social media, news sites, and email attachments, quality 75 JPEG is indistinguishable from the source on a phone screen.
+- **Ecosystem inertia**: Content Management Systems, CDNs, image libraries, and legacy archives all speak JPEG. Replacing them requires more than a better format. It requires a better format **plus** a reason to migrate petabytes of existing assets.
+
+## The Formats That Should Have Won
+
+Several formats have tried to dethrone JPEG. None have succeeded completely.
+
+| Format  | Lossy | Lossless | Transparency | Animation | Max bit depth | Key advantage                                   |
+| ------- | ----- | -------- | ------------ | --------- | ------------- | ----------------------------------------------- |
+| JPEG    | Yes   | No       | No           | No        | 8-bit         | Universal support                               |
+| PNG     | No    | Yes      | Yes          | No        | 16-bit        | Perfect lossless, alpha                         |
+| WebP    | Yes   | Yes      | Yes          | Yes       | 8-bit         | 25–35% smaller than JPEG, browser-native        |
+| HEIC    | Yes   | Yes      | Yes          | Yes       | 16-bit        | ~50% smaller than JPEG, Apple's default         |
+| AVIF    | Yes   | Yes      | Yes          | Yes       | 12-bit        | Best compression today, royalty-free            |
+| JPEG XL | Yes   | Yes      | Yes          | Yes       | 32-bit        | Lossless JPEG recompression, progressive decode |
+
+**PNG** solved the lossless problem but produces files 5–10× larger than JPEG for photos. It owns screenshots, UI assets, and graphics.
+
+**WebP** (Google, 2010) beats JPEG on size and adds transparency and animation. It now ships in every major browser. The 2025 Web Almanac puts WebP at **11%** of LCP images, up from 7% in 2024. It is the safe upgrade path today.
+
+**HEIC** (Apple, 2017) uses HEVC compression inside an ISOBMFF container. It is ~40–50% smaller than JPEG and holds multiple images per file. It dominates the Apple ecosystem and stalls everywhere else because of HEVC patent pools.
+
+**AVIF** (AOM, 2019) derives from AV1 video. It achieves the best compression ratios of any widely supported format — roughly 30% smaller than WebP at equivalent quality. The downside is **decode speed**. AVIF images can take 2–3× longer to render than JPEG on mobile devices, eating battery and delaying Largest Contentful Paint.
+
+**JPEG XL** (ISO/IEC 18181, 2021) is technically superior to all of them. It compresses 50–60% smaller than JPEG. It decodes fast. It supports progressive decoding: a usable image appears after downloading only ~1% of the file. Most importantly, it can **losslessly recompress existing JPEGs** for ~20% size savings with bit-for-bit recovery of the original. No other format can do this.
+
+## Where We Are Now
+
+JPEG XL had a rough childhood. Google added experimental support to Chrome in 2021, then **removed it on October 31, 2022** — the "Halloween decision." The stated reason: insufficient incremental benefit over existing formats. The backlash was immediate. The Chromium issue became the second most-starred in the project's history. Google was accused of protecting AVIF, a format tied to the Alliance for Open Media that Google co-founded.
+
+In late 2025, Chromium reversed course. A new Rust decoder (`jxl-rs`) landed in Chrome Canary. **Chrome 145**, released February 2026, shipped JPEG XL support behind a flag. Safari has supported it since 2023. Firefox Nightly is integrating the same Rust decoder. JPEG XL is not enabled by default yet, but it is back in the codebase.
+
+AVIF, meanwhile, is the pragmatic choice for 2026. Browser support is broad. Encoders are improving. Cloudinary and Cloudflare both serve AVIF automatically via `Accept` header negotiation. The median page serving AVIF or WebP shows **81% good LCP rates** versus **64%** for JPEG-only pages, per CoreDash data.
+
+## The Bottom Line
+
+JPEG is a 33-year-old compromise. It throws away color resolution, high-frequency texture, and numerical precision in exchange for file sizes that made digital photography viable in the 1990s. The artifacts are well understood. The generation loss is real. The green drift happens.
+
+Yet JPEG persists for the same reason QWERTY persists: the switching cost is higher than the pain of staying.
+
+The practical path forward is layered:
+
+1. **Keep high-quality masters**. Archive originals as PNG, TIFF, or quality 95+ JPEG. Never re-edit from a quality 75 web export.
+2. **Serve modern formats dynamically**. Use a CDN or image service that negotiates AVIF, WebP, or JPEG XL based on the browser's `Accept` header. Store one master; let the edge convert on demand.
+3. **Do not batch-re-encode JPEGs**. Each generation destroys data. If you need smaller files, re-encode from the master, not from another JPEG.
+
+JPEG will not die suddenly. It will fade the same way GIF faded: still supported everywhere, still opening in every viewer, but increasingly outclassed by formats that do the same job with fewer bytes and fewer artifacts. The difference is that this time, the replacement formats are actually winning.
+
+### The Birth of PNG: How a Patent War Created the Web's Favorite Lossless Format
+
+
+Open a PNG file in a hex editor. The first eight bytes:
+
+```
+89 50 4E 47 0D 0A 1A 0A
+```
+
+That is the **PNG signature**. Every PNG decoder checks for it. The first byte `0x89` is deliberately chosen to be high — it prevents naive text editors from treating the file as ASCII. `50 4E 47` spells "PNG" in ASCII. `0D 0A` is a DOS line ending, `1A` is the DOS end-of-file marker, and `0A` is a Unix line feed. The designers embedded these line-ending characters so that FTP transfers in text mode would corrupt the file immediately, forcing users to transfer in binary mode. It was a small act of paranoia from developers who had just watched a patented format turn into a legal weapon.
+
+PNG is everywhere today. It powers screenshots, UI assets, diagrams, logos, and any image where pixels must stay exactly the same after repeated saves. It is older than Google, older than the iPod, and still the default choice when lossless compression matters. But it was never meant to be a format at all. It started as a stopgap, not a standard.
+
+## The Lawsuit That Forced a New Format
+
+In January 1995, **Unisys** announced that it would enforce its LZW compression patent — U.S. Patent 4,558,302 — against developers using the GIF format. The patent covered the Lempel-Ziv-Welch algorithm, the compression method at the heart of every GIF encoder and decoder.
+
+The web ran on GIF in 1995. Animated banners, transparent logos, tiled backgrounds — GIF did all of it. Then Unisys demanded royalties. Commercial software vendors faced licensing fees. Open-source projects faced existential threats. The GNU Image Manipulation Program (GIMP) was directly affected. The web development community was furious.
+
+Something had to replace GIF for static images. The requirements were clear: no patents, better compression than GIF, support for true color, and a proper alpha channel instead of GIF's crude single-color transparency. It also needed to be simple enough that a single developer could implement a decoder in a weekend.
+
+On April 4, 1995, **Thomas Boutell** posted a proposal to the `comp.graphics` Usenet newsgroup. He called it PBF — Portable Bitmap Format. The name did not stick. Over the next few months, a mailing list formed. Contributors included **Tom Lane** (lead of the Independent JPEG Group), **Lee Daniel Crocker**, **Alexander Lehmann**, and dozens of others. By October 1, 1996, the PNG specification was frozen as **RFC 2083**. The entire process took roughly eighteen months from idea to standard. For comparison, JPEG took six years.
+
+## What Existed Before PNG
+
+In 1995, your image format options were limited and each carried baggage:
+
+| Format | Compression         | Color depth       | Transparency   | Patent risk      | Typical use               |
+| ------ | ------------------- | ----------------- | -------------- | ---------------- | ------------------------- |
+| GIF    | LZW                 | 256 colors max    | 1-bit, 1 color | Yes (LZW)        | Web graphics, animations  |
+| JPEG   | DCT + Huffman       | 24-bit true color | None           | Baseline expired | Photographs               |
+| BMP    | None or RLE         | Up to 24-bit      | None           | No               | Windows wallpaper         |
+| TIFF   | LZW, PackBits, etc. | Up to 48-bit      | Yes            | LZW optional     | Print, scanning           |
+| PCX    | RLE                 | Up to 24-bit      | None           | No               | DOS games, early clip art |
+
+**GIF** owned the web but was legally toxic. Its 256-color palette was fine for icons and cartoons, but useless for photographs. Its transparency was binary: a pixel was either fully opaque or fully transparent. No soft edges, no drop shadows.
+
+**JPEG** handled photographs brilliantly but destroyed data irreversibly. Open a JPEG, edit it, save it again, and the image degraded. JPEG also had no transparency at all. For web designers who needed a logo floating over a textured background, JPEG was useless.
+
+**BMP** and **PCX** were uncompressed or barely compressed. A 640 × 480 BMP in 1995 ate 900 KB. On a 28.8 kbps modem, that took over four minutes to download.
+
+**TIFF** was powerful and flexible, but its flexibility was its curse. TIFF files could use a dozen different compression schemes, color spaces, and bit depths. Writing a universal TIFF decoder was a thesis-level project, not a weekend hack.
+
+PNG was designed to hit a narrow target: replace GIF for static images, beat its compression, add true color and real transparency, and stay free forever.
+
+## How PNG Actually Compresses
+
+PNG compression is a two-stage pipeline. Neither step is clever on its own. Together they are surprisingly effective.
+
+### Stage 1: Filtering
+
+Before any compression happens, PNG runs the raw pixel data through a **filter**. The filter does not compress anything. It rearranges the data so that the next stage can compress it better.
+
+An image is a grid of bytes. In a photograph of a clear sky, adjacent pixels are nearly identical. But the raw byte stream still stores `120, 121, 120, 122, 119` for each channel. The differences are tiny: `+1, -1, +2, -3`. If you store the differences instead of the absolute values, the resulting numbers cluster around zero. That clustering is what compression algorithms love.
+
+PNG defines five filter types per scanline:
+
+| Filter | Name    | What it does                                            |
+| ------ | ------- | ------------------------------------------------------- |
+| 0      | None    | Stores raw bytes                                        |
+| 1      | Sub     | Stores difference from previous pixel                   |
+| 2      | Up      | Stores difference from pixel above                      |
+| 3      | Average | Stores difference from average of Sub and Up            |
+| 4      | Paeth   | Stores difference from best predictor (Sub/Up/diagonal) |
+
+The encoder tries all five filters per scanline and picks the one that produces the smallest output after Stage 2. This is why a PNG encoder can be slow: it is doing a brute-force search over filter combinations. But decoding is fast — the filter type is stored in the file, so the decoder just applies the inverse operation.
+
+### Stage 2: DEFLATE
+
+After filtering, the data is compressed with **DEFLATE**, the same algorithm used by gzip and ZIP files. DEFLATE is a combination of **LZ77** (sliding-window duplicate string elimination) and **Huffman coding** (variable-length prefix codes for frequent symbols).
+
+The result: a typical screenshot or UI graphic compresses 3–5× smaller than uncompressed BMP. A photograph compressed as PNG is usually 5–10× larger than JPEG, but every pixel is recoverable. The compression is lossless by construction: no data is discarded, only redundancies are removed.
+
+For context, a 1920 × 1080 screenshot in raw RGB is **6.2 MB**. The same screenshot as PNG typically drops to **800 KB – 1.5 MB**. The same image as JPEG quality 90 is **300–500 KB**, but re-saving it ten times would introduce visible artifacts.
+
+## The Features That Mattered
+
+PNG was not just a patent-free GIF clone. It added capabilities that web designers had been begging for since 1993.
+
+**True color**: PNG supports 24-bit RGB (16.7 million colors) and 48-bit deep color. No palette limits. A PNG photograph can display every color the human eye can distinguish.
+
+**Alpha channel**: PNG supports 8-bit alpha — 256 levels of transparency per pixel. A shadow can fade smoothly from opaque to transparent. A rounded button can anti-alias against any background. GIF offered 1-bit transparency: one color was either fully on or fully off. The visual difference is night and day.
+
+**Adam7 interlacing**: PNG can store pixels in a 7-pass interlaced order. A browser renders a coarse preview after receiving 1/64 of the file, then progressively refines it. Unlike GIF's line-by-line interlacing, Adam7 spreads detail across the entire image from the first pass. By the third pass, the image is recognizable. By the seventh, it is perfect.
+
+**Gamma correction**: PNG stores a gamma value in its metadata. An image created on a Mac (gamma 1.8) displays correctly on a Windows PC (gamma 2.2) without manual color correction. This was a genuine problem in the 1990s when cross-platform consistency was rare.
+
+**CRC checksums**: Every PNG chunk carries a CRC-32 checksum. Corrupted downloads are detected immediately instead of producing a half-rendered image.
+
+## Detecting PNG by Reading the File Signature
+
+Do not trust the `.png` extension. Read the first eight bytes and check the signature.
+
+Exact byte layout:
+
+```
+Bytes 0–7:  Signature 89 50 4E 47 0D 0A 1A 0A
+Bytes 8–11: Chunk length (big-endian uint32)
+Bytes 12–15: Chunk type: "IHDR" (image header)
+Bytes 16–19: Image width (big-endian uint32)
+Bytes 20–23: Image height (big-endian uint32)
+Byte 24:    Bit depth
+Byte 25:    Color type
+Byte 26:    Compression method (always 0)
+Byte 27:    Filter method (always 0)
+Byte 28:    Interlace method (0 or 1)
+```
+
+TypeScript in the browser:
+
+```typescript
+async function isPng(file: File): Promise<boolean> {
+  const buffer = await file.slice(0, 8).arrayBuffer()
+  const bytes = new Uint8Array(buffer)
+
+  const signature = [0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a]
+  return bytes.length === 8 && bytes.every((b, i) => b === signature[i])
+}
+```
+
+### Python
+
+```python
+def is_png(path: str) -> bool:
+    with open(path, "rb") as f:
+        header = f.read(8)
+
+    return header == b"\x89PNG\r\n\x1a\n"
+```
+
+Higher-level option with the standard library:
+
+```python
+import imghdr
+
+if imghdr.what("image.png") == "png":
+    pass
+```
+
+Or with Pillow:
+
+```python
+from PIL import Image
+
+try:
+    with Image.open("image.png") as img:
+        is_png = img.format == "PNG"
+except Exception:
+    is_png = False
+```
+
+### Go
+
+```go
+func isPng(path string) bool {
+	f, err := os.Open(path)
+	if err != nil {
+		return false
+	}
+	defer f.Close()
+
+	buf := make([]byte, 8)
+	if _, err := f.Read(buf); err != nil {
+		return false
+	}
+
+	return bytes.Equal(buf, []byte{0x89, 0x50, 0x4e, 0x47, 0x0d, 0x0a, 0x1a, 0x0a})
+}
+```
+
+### PHP
+
+```php
+function isPng(string $path): bool {
+    $header = file_get_contents($path, false, null, 0, 8);
+    return $header === "\x89PNG\r\n\x1a\n";
+}
+```
+
+With `fileinfo`:
+
+```php
+$finfo = new finfo(FILEINFO_MIME_TYPE);
+$mime = $finfo->file('image.png');
+// image/png
+```
+
+### ImageMagick CLI
+
+```bash
+magick identify -verbose image.png | grep "Format:"
+# Format: PNG (Portable Network Graphics)
+```
+
+Or simply:
+
+```bash
+file image.png
+# image.png: PNG image data, 1200 x 675, 8-bit/color RGBA, non-interlaced
+```
+
+## PNG's Limitations
+
+PNG is not perfect. Its design choices were trade-offs, and some of those trade-offs still cost us today.
+
+**No built-in animation**: The PNG Working Group explicitly rejected animation. They wanted to solve the static-image problem completely before adding complexity. The result: animated GIF survived for another two decades. APNG (Animated PNG) was eventually standardized in 2004, but browser support remained patchy until the late 2010s. Even today, animated GIFs outnumber APNGs by orders of magnitude.
+
+**Large file sizes for photographs**: A 12 MP photograph as PNG is typically **15–25 MB**. As JPEG quality 90, it is **3–5 MB**. PNG's lossless compression cannot compete with JPEG's DCT-based psycho-visual discard. For photographs, PNG is the wrong tool.
+
+**No CMYK support**: PNG is RGB-only. Print workflows that require CMYK separation must convert PNG to TIFF or JPEG. This was a deliberate choice — the designers focused on screen display, not print — but it limits PNG's usefulness in professional publishing.
+
+**Slower decode than JPEG**: PNG decoding requires inverse filtering per scanline and DEFLATE decompression. JPEG decoding is highly parallelizable and heavily optimized in hardware. On mobile devices, a large PNG can take 2–3× longer to render than an equivalent-resolution JPEG, delaying Largest Contentful Paint.
+
+**No progressive quality**: Unlike JPEG 2000 or JPEG XL, PNG cannot produce a lower-quality preview from a truncated file. Either you have the whole file, or you have nothing. Adam7 interlacing helps with coarse previews, but it does not reduce total file size.
+
+## Why PNG Never Replaced JPEG
+
+This is the most common misconception about image formats. PNG and JPEG were never competing for the same job.
+
+JPEG is a **lossy psycho-visual compressor**. It throws away data your eyes were unlikely to notice. It was designed for continuous-tone photographs — images with smooth gradients, fine texture, and natural lighting. For that job, JPEG is still unbeatable on the size-quality curve after thirty-three years.
+
+PNG is a **lossless data compressor**. It preserves every bit. It was designed for discrete-tone images — screenshots, UI elements, diagrams, logos, text overlays — where sharp edges and exact colors matter. For that job, PNG is the standard.
+
+The two formats carved out separate territories:
+
+| Use case                       | Right format | Why                                |
+| ------------------------------ | ------------ | ---------------------------------- |
+| Photographs                    | JPEG/AVIF    | Lossy compression is 5–10× smaller |
+| Screenshots                    | PNG/WebP     | Lossless preserves text sharpness  |
+| Logos with transparency        | PNG/WebP     | Alpha channel + lossless edges     |
+| UI icons                       | PNG/SVG      | Small size, exact color match      |
+| Scientific data visualizations | PNG          | No artifacts in gradient legends   |
+| Print-ready images             | TIFF/JPEG XL | CMYK support, high bit depth       |
+
+PNG never set out to replace JPEG. It just found a different job.
+
+## Where PNG Stands Today
+
+The 2025 Web Almanac puts PNG at **roughly 22%** of all images served on the web. That is down from its peak — WebP and AVIF are eating share — but PNG remains the fallback format that every browser, every image editor, and every operating system can open without hesitation.
+
+**WebP** (Google, 2010) supports both lossy and lossless modes, plus animation and transparency. A lossless WebP is typically 20–30% smaller than an equivalent PNG. Browser support is universal since 2020. For new projects, WebP lossless is the pragmatic replacement for PNG in most cases.
+
+**AVIF** (AOM, 2019) achieves even better compression, but its lossless mode is slower to encode and decode than PNG. AVIF also lacks full browser support for some advanced PNG features like 16-bit channels and embedded gamma correction.
+
+**SVG** owns the icon and logo space for simple vector graphics, but rasterized complex graphics still need PNG.
+
+The practical reality: PNG is not going away. It is the safe default, the format you export to when you need to guarantee that the recipient can open the file. It is the QWERTY of image formats — not optimal, but universally understood.
+
+## The Future of PNG
+
+PNG is a finished standard. The specification has not changed meaningfully since 2003. That stability is a feature, not a bug. You can open a PNG created in 1997 in any modern browser and it will render identically.
+
+But the ecosystem around PNG continues to evolve:
+
+**APNG** is gaining ground. Safari has supported it since 2014. Chrome and Firefox followed. Discord, Slack, and Twitter all render APNGs natively. For short UI animations — loading spinners, reaction emojis, status indicators — APNG is replacing animated GIF with smaller files and better color fidelity.
+
+**PNG optimization tools** keep improving. `oxipng`, `pngcrush`, and `zopfli` can shave another 10–30% off PNG file sizes by brute-forcing better filter combinations and DEFLATE parameters. For high-traffic sites, running every PNG through `oxipng` is standard practice.
+
+**PNG as a container**: Some modern workflows embed ICC color profiles, EXIF metadata, and even XMP data inside PNG chunks. PNG has become a lightweight archival format — not as rich as TIFF, but far more portable.
+
+**The long-term outlook**: PNG will coexist with WebP, AVIF, and JPEG XL for years. It fills a niche that no other format owns completely: lossless, patent-free, universally supported, and simple enough that a single developer can write a decoder from the specification in a week. That combination is hard to displace.
+
+## The Bottom Line
+
+PNG was created because developers were fed up. A patent lawsuit threatened the open web, and a group of developers built an alternative in their spare time. They did not set out to create a thirty-year standard. They set out to solve one problem: how to put a transparent logo on a web page without paying a license fee.
+
+The result was far better than anyone expected. PNG gave the web true-color graphics, smooth transparency, and corruption-resistant file integrity. It proved that open standards, built by volunteers, could beat proprietary formats backed by large companies.
+
+It is not the smallest format. It is not the fastest to decode. It does not do animation well, and it is hopeless for photographs. But when you need to know that every pixel you saved is the pixel you will get back — PNG is still the tool you reach for.
+
+Not every image starts out as a PNG. If you have JPGs that need transparency or lossless editing, you can convert them right in your browser — no software to install, nothing leaves your device. [JPG to PNG](/tools/jpg-to-png) handles it locally. For web work where file size matters, [JPG to WebP](/tools/jpg-to-webp) shrinks the files without touching quality. And when you need favicon icons, [JPG to ICO](/tools/jpg-to-ico) turns photos into ICO files at multiple sizes.
+
+## Legal
+
+### Privacy Policy
+
+Last updated: May 18, 2026
+
+**Overview**
+
+File Convert Factory ("we", "us", or "our") operates our website. We are committed to protecting your privacy. This policy explains what information we collect, how we use it, and your rights.
+
+**Data Processing**
+
+All image conversions on File Convert Factory run entirely in your browser using WebAssembly technology. Your images are never sent to our servers. We do not store, log, or have access to any content you process using our tools.
+
+**Information We Collect**
+
+We collect minimal, non-personal information through third-party services:
+- Google Analytics — We use Google Analytics to understand how visitors use our site (page views, device type, country). This data is aggregated and anonymous. Google may set cookies on your browser.
+- Google AdSense — We use Google AdSense to display ads. Google may use cookies and tracking technologies to serve personalized ads based on your browsing history.
+
+**Cookies**
+
+We do not set any first-party cookies. Third-party services (Google Analytics and Google AdSense) may set cookies on your browser. You can control cookie behavior through your browser settings.
+
+**Local Storage**
+
+We use your browser's local storage to save preferences such as recently used tools. This data never leaves your device and can be cleared through your browser settings.
+
+**Third-Party Links**
+
+Our site may contain links to third-party websites. We are not responsible for the privacy practices of those sites.
+
+**Children's Privacy**
+
+Our service is not directed at children under 13. We do not knowingly collect personal information from children.
+
+**Changes to This Policy**
+
+We may update this privacy policy from time to time. Changes will be posted on this page with an updated date.
+
+**Contact**
+
+If you have questions about this privacy policy, please reach out to us.
+
+### Terms of Service
+
+Last updated: May 18, 2026
+
+**Acceptance of Terms**
+
+By accessing and using File Convert Factory, you agree to be bound by these Terms of Service. If you do not agree to these terms, please do not use our service.
+
+**Description of Service**
+
+File Convert Factory provides free, browser-based image conversion tools including but not limited to HEIC to JPG conversion. All conversions run entirely client-side in your browser.
+
+**Use of Service**
+
+You agree to use File Convert Factory only for lawful purposes. You may not:
+- Use the service for any illegal or unauthorized purpose
+- Attempt to interfere with or disrupt the service
+- Attempt to gain unauthorized access to the service or its systems
+- Use automated tools to scrape or overload the service
+
+**Your Data**
+
+All data processing happens locally in your browser. We do not store, transmit, or have access to any data you input into our tools. You are solely responsible for the data you process and any output generated.
+
+**Disclaimer of Warranties**
+
+File Convert Factory is provided "as is" and "as available" without warranties of any kind, either express or implied. We do not guarantee that the service will be uninterrupted, error-free, or that results from the tools will be accurate or reliable. You use the service at your own risk.
+
+**Limitation of Liability**
+
+To the fullest extent permitted by law, File Convert Factory and its creators shall not be liable for any indirect, incidental, special, consequential, or punitive damages resulting from your use of or inability to use the service.
+
+**Intellectual Property**
+
+The File Convert Factory name, logo, design, and code are the property of their respective owners. You may not copy, modify, or distribute any part of the service without permission.
+
+**Changes to Terms**
+
+We reserve the right to modify these terms at any time. Continued use of the service after changes constitutes acceptance of the updated terms.
+
+**Contact**
+
+If you have questions about these terms, please reach out to us.
+
+## Optional
+
+- [Sitemap](https://file-convert-factory.org/sitemap.xml): Complete URL inventory for all 12 supported locales.
+- [LLMs.txt](https://file-convert-factory.org/llms.txt): Concise curated index with links to key pages.
+- [Agents.txt](https://file-convert-factory.org/agents.txt): Agent capability declaration (read-only site, no API or MCP).
+
+This site supports 12 locales: English (en), German (de), Spanish (es), French (fr), Hindi (hi), Italian (it), Japanese (ja), Korean (ko), Portuguese (pt), Russian (ru), Chinese Simplified (zh-Hans), Chinese Traditional (zh-Hant). All non-English content is available at the corresponding /{locale}/ path.

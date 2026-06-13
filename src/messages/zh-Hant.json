@@ -136,7 +136,8 @@
     "proTipTextBefore": "按 ",
     "proTipTextAfter": " 快速搜尋並跳轉到任意工具。",
     "categories": {
-      "imageConversion": "圖片轉換"
+      "imageConversion": "圖片轉換",
+      "textConversion": "文本轉換"
     },
     "tools": {
       "heicToJpg": "批量 HEIC 轉 JPG",
@@ -144,7 +145,15 @@
       "heicToPng": "批量 HEIC 轉 PNG",
       "heicToPngDesc": "將 HEIC 格式轉換為 PNG 格式",
       "heicToWebp": "批量 HEIC 轉 WebP",
-      "heicToWebpDesc": "將 HEIC 格式轉換為 WebP 格式"
+      "heicToWebpDesc": "將 HEIC 格式轉換為 WebP 格式",
+      "jpgToPng": "批次 JPG 轉 PNG",
+      "jpgToPngDesc": "在瀏覽器中將 JPG 轉換為透明 PNG",
+      "jpgToWebp": "批次 JPG 轉 WebP",
+      "jpgToWebpDesc": "在瀏覽器中將 JPG 轉換為更小的 WebP",
+      "jpgToIco": "批次 JPG 轉 ICO",
+      "jpgToIcoDesc": "在瀏覽器中將 JPG 轉換為 Windows ICO 圖示",
+      "textRepeater": "文字重複器",
+      "textRepeaterDesc": "用自訂分隔符重複文字、表情和符號。最高 10,000 次，無需註冊。"
     }
   },
   "howTo": {
@@ -200,6 +209,74 @@
             "description": "下載 WebP — 同等畫質下比 JPG 更小。非常適合網站和應用程式。"
           }
         ]
+      },
+      "jpgToPng": {
+        "heading": "如何將 JPG 轉換為 PNG",
+        "steps": [
+          {
+            "title": "拖入 JPG 檔案",
+            "description": "從電腦拖入照片，或點擊瀏覽。支援 JPG 和 JPEG 檔案。"
+          },
+          {
+            "title": "即時轉換",
+            "description": "工具完全在您的瀏覽器中運行。無需上傳，無需等待，沒有伺服器排隊。"
+          },
+          {
+            "title": "下載 PNG",
+            "description": "下載 PNG — 無損壓縮，透明通道完整保留。適合編輯、設計和存檔。"
+          }
+        ]
+      },
+      "jpgToWebp": {
+        "heading": "如何將 JPG 轉換為 WebP",
+        "steps": [
+          {
+            "title": "拖入 JPG 檔案",
+            "description": "從電腦拖入照片，或點擊瀏覽。支援 JPG 和 JPEG 檔案。"
+          },
+          {
+            "title": "即時轉換",
+            "description": "工具完全在您的瀏覽器中運行。無需上傳，無需等待，沒有伺服器排隊。"
+          },
+          {
+            "title": "下載 WebP",
+            "description": "下載 WebP — 同等畫質下比 JPG 更小。非常適合網站和應用程式。"
+          }
+        ]
+      },
+      "jpgToIco": {
+        "heading": "如何將 JPG 轉換為 ICO",
+        "steps": [
+          {
+            "title": "拖入 JPG 檔案",
+            "description": "從電腦拖入照片，或點擊瀏覽。支援 JPG 和 JPEG 檔案。"
+          },
+          {
+            "title": "即時轉換",
+            "description": "工具完全在您的瀏覽器中運行。無需上傳，無需等待，沒有伺服器排隊。"
+          },
+          {
+            "title": "下載 ICO",
+            "description": "下載 ICO — 多尺寸圖示檔案，適用於 Windows 和網站收藏夾圖示。"
+          }
+        ]
+      },
+      "textRepeater": {
+        "heading": "如何使用文字重複器",
+        "steps": [
+          {
+            "title": "輸入您的文字",
+            "description": "輸入或貼上任何文字、表情或符號。點擊快捷表情欄中的表情即可插入。"
+          },
+          {
+            "title": "選擇設定",
+            "description": "選擇分隔符，使用滑桿或快捷按鈕設定重複次數，然後選擇模式：基礎、編號或 WhatsApp。"
+          },
+          {
+            "title": "複製結果",
+            "description": "輸出會隨輸入即時更新。查看統計資訊後，點擊複製即可儲存到剪貼簿。"
+          }
+        ]
       }
     }
   },
@@ -228,6 +305,38 @@
           "HEIC 是自 iOS 11 起 Apple 的預設照片格式。它在保持同等視覺品質的前提下，將圖片壓縮至 JPG 一半的大小。代價是：大多數 Windows 電腦、Android 裝置、網頁平台和老舊應用程式都無法開啟它。",
           "此工具直接在您的瀏覽器中將 HEIC 檔案轉換為 WebP。WebP 是 Google 開發的現代圖片格式，相比 JPG 和 PNG 提供更好的壓縮效果。照片不會離開您的裝置——轉換透過 WebAssembly 在本地完成。",
           "輸出在解析度和色彩上與原始圖片一致，但檔案體積比同等 JPG 小 25% 到 35%。所有現代瀏覽器均已原生支援——無需外掛程式，沒有浮水印，沒有限制。"
+        ]
+      },
+      "jpgToPng": {
+        "heading": "關於 JPG 轉 PNG",
+        "paragraphs": [
+          "JPG 適合照片，但它有兩個硬傷：不支援透明通道，而且每次儲存都會損失更多畫質。如果你需要在彩色背景上放置 Logo、去除背景，或者反覆編輯同一張圖片而不損失品質，JPG 就不是正確的選擇。PNG 可以同時解決這三個問題。",
+          "此工具直接在您的瀏覽器中將 JPG 檔案轉換為 PNG。PNG 是一種支援透明度的無損格式，非常適合設計工作、編輯和存檔。您的照片永遠不會離開您的裝置 — 轉換使用 Canvas API 在本地運行。沒有上傳隊列，沒有伺服器處理，沒有隱私風險。",
+          "輸出是像素級完美的：完整解析度、精確顏色和保留的透明度。PNG 使用無損壓縮，因此不會丟棄任何資料。非常適合設計流程和存檔 — 沒有浮水印，沒有限制。"
+        ]
+      },
+      "jpgToWebp": {
+        "heading": "關於 JPG 轉 WebP",
+        "paragraphs": [
+          "頁面速度是搜尋排名因素。一張 500 KB 的 JPG 橫幅圖轉成 WebP 後只有 320 KB，肉眼看不出差異——每位訪客少下載 180 KB。如果產品頁有 12 張圖，累積下來能節省數秒載入時間。Google 搜尋、YouTube、地圖自己都使用 WebP。如果你的圖片要放在網路上，它們大概率應該是 WebP。",
+          "此工具直接在您的瀏覽器中將 JPG 檔案轉換為 WebP。WebP 是 Google 開發的現代圖片格式，相比 JPG 和 PNG 提供更好的壓縮效果。您的照片永遠不會離開您的裝置 — 轉換使用 Canvas API 在本地運行。沒有上傳隊列，沒有伺服器處理，沒有隱私風險。",
+          "輸出在解析度和色彩上與原始圖片一致，但檔案體積比同等 JPG 小 25% 到 35%。所有現代瀏覽器均已原生支援 — 無需外掛程式，沒有浮水印，沒有限制。"
+        ]
+      },
+      "jpgToIco": {
+        "heading": "關於 JPG 轉 ICO",
+        "paragraphs": [
+          "網站圖示必須在瀏覽器分頁的 16×16 像素下保持銳利，也要在高解析度桌面的 256×256 像素下保持清晰。JPG 從來不是為這種場景設計的——它是照片格式，沒有原生的多解析度支援，也沒有透明背景的 Alpha 通道。ICO 才是 Windows 和瀏覽器預期的圖示容器格式，單一檔案內保存多個位圖尺寸，作業系統自動選擇最合適的一張。",
+          "此工具直接在您的瀏覽器中將 JPG 檔案轉換為 ICO。ICO 是 Windows 和網站圖示的標準圖示格式。您的照片永遠不會離開您的裝置 — 轉換使用 Canvas API 在本地運行。沒有上傳隊列，沒有伺服器處理，沒有隱私風險。",
+          "根據原圖大小自動在單個 ICO 檔案中生成常用圖示尺寸（16×16 至 256×256）。大於原圖的尺寸會被跳過以避免放大失真。非常適合網站圖示和 Windows 應用程式圖示 — 無需外掛程式，沒有浮水印，沒有限制。"
+        ]
+      },
+      "textRepeater": {
+        "heading": "關於文字重複器",
+        "paragraphs": [
+          "一款免費工具，可在瀏覽器中即時重複任何文字、表情或符號，最高 10,000 次。無需註冊，沒有伺服器，不追蹤資料。您的文字永遠不會離開裝置。",
+          "三種模式覆蓋大多數使用場景。基礎模式用您選擇的分隔符重複文字。編號模式在每行前添加序號——適合清單和模板。WhatsApp 模式強制換行分隔，並即時統計字元數對照 4,096 字上限，讓您清楚知道訊息何時可以傳送。",
+          "支援自訂分隔符、快捷表情插入和即時輸出生成，此工具專為速度和隱私而建構。可用於社群媒體標題、測試資料生成、裝飾性文字、學習練習等。"
         ]
       }
     }
@@ -314,6 +423,106 @@
         {
           "question": "我的照片資料安全嗎？",
           "answer": "安全。所有轉換完全在您的瀏覽器中透過 WebAssembly 完成。照片不會離開您的裝置——不上傳、不經過伺服器、不留任何記錄。"
+        }
+      ],
+      "jpgToPng": [
+        {
+          "question": "為什麼要將 JPG 轉換為 PNG？",
+          "answer": "PNG 是一種支援透明通道的無損格式。與 JPG 不同，它在壓縮過程中不會丟棄影像資料。這使得它非常適合具有銳利邊緣的圖形、文字、標誌，以及任何需要透明背景的圖片。"
+        },
+        {
+          "question": "PNG 是什麼格式？",
+          "answer": "PNG 是一種支援透明通道的無損圖片格式。與 JPG 不同，它在壓縮過程中不會丟棄影像資料，這使其非常適合具有銳利邊緣的圖形、文字、標誌，以及任何需要透明背景的圖片。"
+        },
+        {
+          "question": "圖片品質會被保留嗎？",
+          "answer": "是的。PNG 使用無損壓縮，意味著不會丟棄任何影像資料。解析度、色彩精度和任何透明度都被精確保留。代價是檔案大小比 JPG 或 WebP 更大。"
+        },
+        {
+          "question": "有檔案大小限制嗎？",
+          "answer": "沒有硬性限制。由於處理完全在您的瀏覽器本地執行，實際限制取決於裝置的記憶體大小。大多數照片都能瞬間完成轉換。"
+        },
+        {
+          "question": "需要註冊或付費嗎？",
+          "answer": "不需要。沒有帳號、沒有浮水印、沒有訂閱，也沒有\"付費解鎖高清\"的套路。所有功能完全免費，且沒有任何限制。"
+        },
+        {
+          "question": "我的照片資料安全嗎？",
+          "answer": "安全。所有轉換完全在您的瀏覽器中使用 Canvas API 完成。照片不會離開您的裝置——不上傳、不經過伺服器、不留任何記錄。"
+        }
+      ],
+      "jpgToWebp": [
+        {
+          "question": "為什麼要將 JPG 轉換為 WebP？",
+          "answer": "WebP 是 Google 開發的現代圖片格式。它比 JPG 和 PNG 的壓縮效果更好——在相同視覺品質下檔案更小——同時支援有損和無損壓縮以及透明通道。目前大多數現代瀏覽器和平台都已支援。"
+        },
+        {
+          "question": "WebP 是什麼格式？",
+          "answer": "WebP 是 Google 開發的現代圖片格式。它比 JPG 和 PNG 的壓縮效果更好——在相同視覺品質下檔案更小——同時支援有損和無損壓縮以及透明通道。目前大多數現代瀏覽器和平台都已支援。"
+        },
+        {
+          "question": "圖片品質會被保留嗎？",
+          "answer": "解析度和色彩精度完整保留。WebP 的有損壓縮效率高於 JPG，在相同畫質下檔案更小。在預設 90% 設定下，與原始圖片的差異肉眼無法察覺。你可以透過品質滑桿在檔案大小和畫質之間找到最適合自己的平衡點。"
+        },
+        {
+          "question": "有檔案大小限制嗎？",
+          "answer": "沒有硬性限制。由於處理完全在您的瀏覽器本地執行，實際限制取決於裝置的記憶體大小。大多數照片都能瞬間完成轉換。"
+        },
+        {
+          "question": "需要註冊或付費嗎？",
+          "answer": "不需要。沒有帳號、沒有浮水印、沒有訂閱，也沒有\"付費解鎖高清\"的套路。所有功能完全免費，且沒有任何限制。"
+        },
+        {
+          "question": "我的照片資料安全嗎？",
+          "answer": "安全。所有轉換完全在您的瀏覽器中使用 Canvas API 完成。照片不會離開您的裝置——不上傳、不經過伺服器、不留任何記錄。"
+        }
+      ],
+      "jpgToIco": [
+        {
+          "question": "為什麼要將 JPG 轉換為 ICO？",
+          "answer": "ICO 是標準的 Windows 圖示格式。它用於應用程式圖示、資料夾圖示和網站收藏夾圖示。將 JPG 圖片轉換為 ICO 可以建立適用於所有 Windows 版本和瀏覽器的多尺寸圖示檔案。"
+        },
+        {
+          "question": "ICO 是什麼格式？",
+          "answer": "ICO 是標準的 Windows 圖示格式。它是一個容器，在一個檔案中包含多個圖片尺寸。Windows 將其用於應用程式和資料夾圖示，而網站則將其用作瀏覽器分頁中顯示的收藏夾圖示。"
+        },
+        {
+          "question": "會生成哪些圖示尺寸？",
+          "answer": "此工具根據原圖大小生成常用標準尺寸（16×16、24×24、32×32、48×48、64×64、128×128、256×256）。大於原圖的尺寸會自動跳過以避免放大失真。您也可以在轉換前手動選擇需要包含的尺寸。"
+        },
+        {
+          "question": "有檔案大小限制嗎？",
+          "answer": "沒有硬性限制。由於處理完全在您的瀏覽器本地執行，實際限制取決於裝置的記憶體大小。大多數照片都能瞬間完成轉換。"
+        },
+        {
+          "question": "需要註冊或付費嗎？",
+          "answer": "不需要。沒有帳號、沒有浮水印、沒有訂閱，也沒有\"付費解鎖高清\"的套路。所有功能完全免費，且沒有任何限制。"
+        },
+        {
+          "question": "我的照片資料安全嗎？",
+          "answer": "安全。所有轉換完全在您的瀏覽器中使用 Canvas API 完成。照片不會離開您的裝置——不上傳、不經過伺服器、不留任何記錄。"
+        }
+      ],
+      "textRepeater": [
+        {
+          "question": "這個文字重複器免費使用嗎？",
+          "answer": "是的，完全免費。無需註冊，無使用限制，無浮水印，無隱藏費用。"
+        },
+        {
+          "question": "我的文字會上傳到伺服器嗎？",
+          "answer": "不會。所有處理都在瀏覽器中完成。您的文字不會被傳送到任何伺服器，也不會被儲存或記錄。"
+        },
+        {
+          "question": "最大重複次數是多少？",
+          "answer": "最多 10,000 次。上限是為了在生成大量內容時保持瀏覽器流暢。"
+        },
+        {
+          "question": "三種模式分別有什麼用？",
+          "answer": "基礎模式使用您選擇的任何分隔符重複文字。編號模式在每次重複前添加順序編號。WhatsApp 模式使用換行分隔符並顯示 WhatsApp 字元限制檢查，不應用額外格式。"
+        },
+        {
+          "question": "我可以使用自訂分隔符嗎？",
+          "answer": "可以。在分隔符選項中選擇自訂，然後輸入任意文字、符號或表情作為重複之間的分隔。"
         }
       ]
     }
@@ -619,6 +828,180 @@
         "queuedCount": "{count} 個等待中",
         "convertingCount": "{count} 個轉換中"
       }
+    },
+    "jpgToPng": {
+      "chooseImages": "選擇圖片",
+      "chooseFolder": "選擇資料夾",
+      "convert": "開始轉換",
+      "quality": "品質",
+      "qualityHint": "PNG 為無損格式 — 品質設定不適用",
+      "uploadTitle": "上傳",
+      "dropzoneTitle": "拖放 JPG 檔案或資料夾到此處",
+      "dropzoneActive": "鬆開以放置檔案或資料夾",
+      "dropzoneHint": "點擊瀏覽 — 支援 .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} 個檔案已就緒 — 繼續拖放或轉換",
+      "dropzoneHintWithFiles": "點擊添加更多檔案",
+      "filesAdded": "已添加 {count} 個 JPG 檔案",
+      "fileAdded": "已添加 1 個 JPG 檔案",
+      "fileListTitle": "檔案 ({count})",
+      "pendingCount": "{count} 個待轉換",
+      "doneCount": "{count} 個已完成",
+      "failedCount": "{count} 個失敗",
+      "noHeicFound": "未找到 JPG 檔案，請選擇 .jpg 或 .jpeg 格式的圖片。",
+      "downloadAll": "全部下載",
+      "clearFailed": "清除失敗項目",
+      "clearAll": "清除全部",
+      "tipsTitle": "小提示",
+      "clearAllModalTitle": "清除所有檔案？",
+      "clearAllModalDescription": "這將移除所有檔案，包括已轉換的檔案。請確認您已下載所需內容。",
+      "cancel": "取消",
+      "confirmClear": "清除全部",
+      "removeModalTitle": "移除此檔案？",
+      "removeModalDescription": "這將從列表中移除 \"{name}\"。如果該檔案已轉換，轉換結果也將被刪除。",
+      "confirmRemove": "移除",
+      "statusPending": "就緒",
+      "statusQueued": "等待中",
+      "statusConverting": "轉換中",
+      "statusDone": "完成",
+      "statusError": "失敗",
+      "queuedCount": "{count} 個等待中",
+      "convertingCount": "{count} 個轉換中",
+      "error": {
+        "unsupported": "不支援的格式",
+        "actuallyFormat": "檔案實際為 {format} 格式",
+        "conversionFailed": "轉換失敗"
+      }
+    },
+    "jpgToWebp": {
+      "chooseImages": "選擇圖片",
+      "chooseFolder": "選擇資料夾",
+      "convert": "開始轉換",
+      "quality": "品質",
+      "qualityHint": "建議至少 50% 以避免嚴重失真",
+      "uploadTitle": "上傳",
+      "dropzoneTitle": "拖放 JPG 檔案或資料夾到此處",
+      "dropzoneActive": "鬆開以放置檔案或資料夾",
+      "dropzoneHint": "點擊瀏覽 — 支援 .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} 個檔案已就緒 — 繼續拖放或轉換",
+      "dropzoneHintWithFiles": "點擊添加更多檔案",
+      "filesAdded": "已添加 {count} 個 JPG 檔案",
+      "fileAdded": "已添加 1 個 JPG 檔案",
+      "fileListTitle": "檔案 ({count})",
+      "pendingCount": "{count} 個待轉換",
+      "doneCount": "{count} 個已完成",
+      "failedCount": "{count} 個失敗",
+      "noHeicFound": "未找到 JPG 檔案，請選擇 .jpg 或 .jpeg 格式的圖片。",
+      "downloadAll": "全部下載",
+      "clearFailed": "清除失敗項目",
+      "clearAll": "清除全部",
+      "tipsTitle": "小提示",
+      "clearAllModalTitle": "清除所有檔案？",
+      "clearAllModalDescription": "這將移除所有檔案，包括已轉換的檔案。請確認您已下載所需內容。",
+      "cancel": "取消",
+      "confirmClear": "清除全部",
+      "removeModalTitle": "移除此檔案？",
+      "removeModalDescription": "這將從列表中移除 \"{name}\"。如果該檔案已轉換，轉換結果也將被刪除。",
+      "confirmRemove": "移除",
+      "statusPending": "就緒",
+      "statusQueued": "等待中",
+      "statusConverting": "轉換中",
+      "statusDone": "完成",
+      "statusError": "失敗",
+      "queuedCount": "{count} 個等待中",
+      "convertingCount": "{count} 個轉換中",
+      "error": {
+        "unsupported": "不支援的格式",
+        "actuallyFormat": "檔案實際為 {format} 格式",
+        "conversionFailed": "轉換失敗"
+      }
+    },
+    "jpgToIco": {
+      "chooseImages": "選擇圖片",
+      "chooseFolder": "選擇資料夾",
+      "convert": "開始轉換",
+      "quality": "品質",
+      "qualityHint": "ICO 為無損格式 — 品質設定不適用",
+      "uploadTitle": "上傳",
+      "dropzoneTitle": "拖放 JPG 檔案或資料夾到此處",
+      "dropzoneActive": "鬆開以放置檔案或資料夾",
+      "dropzoneHint": "點擊瀏覽 — 支援 .jpg, .jpeg",
+      "dropzoneTitleWithFiles": "{count} 個檔案已就緒 — 繼續拖放或轉換",
+      "dropzoneHintWithFiles": "點擊添加更多檔案",
+      "filesAdded": "已添加 {count} 個 JPG 檔案",
+      "fileAdded": "已添加 1 個 JPG 檔案",
+      "fileListTitle": "檔案 ({count})",
+      "pendingCount": "{count} 個待轉換",
+      "doneCount": "{count} 個已完成",
+      "failedCount": "{count} 個失敗",
+      "noHeicFound": "未找到 JPG 檔案，請選擇 .jpg 或 .jpeg 格式的圖片。",
+      "downloadAll": "全部下載",
+      "clearFailed": "清除失敗項目",
+      "clearAll": "清除全部",
+      "tipsTitle": "小提示",
+      "clearAllModalTitle": "清除所有檔案？",
+      "clearAllModalDescription": "這將移除所有檔案，包括已轉換的檔案。請確認您已下載所需內容。",
+      "cancel": "取消",
+      "confirmClear": "清除全部",
+      "removeModalTitle": "移除此檔案？",
+      "removeModalDescription": "這將從列表中移除 \"{name}\"。如果該檔案已轉換，轉換結果也將被刪除。",
+      "confirmRemove": "移除",
+      "statusPending": "就緒",
+      "statusQueued": "等待中",
+      "statusConverting": "轉換中",
+      "statusDone": "完成",
+      "statusError": "失敗",
+      "queuedCount": "{count} 個等待中",
+      "convertingCount": "{count} 個轉換中",
+      "iconSizesTitle": "圖示尺寸",
+      "iconSizesHint": "選擇要包含在 ICO 檔案中的尺寸。大於源圖的尺寸會自動跳過。",
+      "error": {
+        "unsupported": "不支援的格式",
+        "actuallyFormat": "檔案實際為 {format} 格式",
+        "conversionFailed": "轉換失敗"
+      }
+    },
+    "textRepeater": {
+      "hero": {
+        "inputLabel": "要重複的文字",
+        "inputPlaceholder": "輸入或貼上要重複的文字、符號或表情...",
+        "inputCharCount": "{count} 字元",
+        "modeBasic": "基礎",
+        "modeNumbered": "編號",
+        "modeWhatsapp": "WhatsApp",
+        "separatorLabel": "分隔符",
+        "separatorNewline": "換行",
+        "separatorSpace": "空格",
+        "separatorComma": "逗號",
+        "separatorDash": "短橫線",
+        "separatorPipe": "豎線",
+        "separatorBullet": "項目符號",
+        "separatorNone": "無",
+        "separatorCustom": "自訂",
+        "customSeparatorPlaceholder": "輸入自訂分隔符...",
+        "repeatCountLabel": "重複次數",
+        "repeatCountMax": "最大 10,000",
+        "repeatCountLimitWarning": "上限為 10,000",
+        "quickSelectLabel": "快速選擇",
+        "repeatButton": "重複文字",
+        "modeNumberedHint": "編號模式在每行前添加 1. 2. 3. — 可直接作為編號列表貼上。",
+        "modeWhatsappHint": "WhatsApp 模式將輸出按行分割，並即時統計字元數對照 WhatsApp 的 4,096 字上限。",
+        "whatsappReady": "WhatsApp 就緒 ✓",
+        "whatsappOverLimit": "{count} / 4096 — 已超限",
+        "clearButton": "清空",
+        "copyButton": "複製",
+        "copiedButton": "已複製",
+        "resultPlaceholder": "開始輸入以查看結果...",
+        "statsRepeated": "次重複",
+        "statsChars": "字元",
+        "statsWords": "詞",
+        "statsLines": "行",
+        "largeOutputWarning": "輸出內容過大可能會拖慢瀏覽器。請嘗試減少重複次數。",
+        "emojiLabel": "快捷表情",
+        "modeLabel": "模式",
+        "outputLabel": "輸出",
+        "currentSeparatorLabel": "目前分隔符",
+        "copyResultButton": "複製"
+      }
     }
   },
   "tips": {
@@ -632,7 +1015,7 @@
           },
           {
             "title": "JPG",
-            "desc": "通用格式。任何裝置無需額外軟體即可開啟。"
+            "desc": "通用格式。任何設備無需額外軟體即可打開。"
           },
           {
             "title": "隱私保護",
@@ -685,6 +1068,90 @@
             "desc": "支援資料夾拖入。失敗項目不會阻塞佇列。"
           }
         ]
+      },
+      "jpgToPng": {
+        "title": "小提示",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "通用格式。任何裝置無需額外軟體即可開啟。"
+          },
+          {
+            "title": "PNG",
+            "desc": "無損格式，支援透明。非常適合編輯和設計。"
+          },
+          {
+            "title": "隱私保護",
+            "desc": "純瀏覽器處理。零上傳，零伺服器存取。"
+          },
+          {
+            "title": "批次處理",
+            "desc": "支援資料夾拖入。失敗項目不會阻塞佇列。"
+          }
+        ]
+      },
+      "jpgToWebp": {
+        "title": "小提示",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "通用格式。任何裝置無需額外軟體即可開啟。"
+          },
+          {
+            "title": "WebP",
+            "desc": "現代格式。比 JPG 更小，畫質相同或更好。"
+          },
+          {
+            "title": "隱私保護",
+            "desc": "純瀏覽器處理。零上傳，零伺服器存取。"
+          },
+          {
+            "title": "批次處理",
+            "desc": "支援資料夾拖入。失敗項目不會阻塞佇列。"
+          }
+        ]
+      },
+      "jpgToIco": {
+        "title": "小提示",
+        "items": [
+          {
+            "title": "JPG",
+            "desc": "通用格式。任何裝置無需額外軟體即可開啟。"
+          },
+          {
+            "title": "ICO",
+            "desc": "Windows 圖示格式。單個檔案包含多尺寸圖示。"
+          },
+          {
+            "title": "隱私保護",
+            "desc": "純瀏覽器處理。零上傳，零伺服器存取。"
+          },
+          {
+            "title": "批次處理",
+            "desc": "支援資料夾拖入。失敗項目不會阻塞佇列。"
+          }
+        ]
+      },
+      "textRepeater": {
+        "title": "提示",
+        "items": [
+          {
+            "title": "最高 10,000 次",
+            "desc": "任意文字、表情或符號最多重複一萬次。"
+          },
+          {
+            "title": "3 種模式",
+            "desc": "基礎、編號列表和 WhatsApp 格式。"
+          },
+          {
+            "title": "自訂分隔符",
+            "desc": "換行、空格、逗號或自訂文字。"
+          },
+          {
+            "title": "WhatsApp 限制",
+            "desc": "即時字元計數器跟踪 4,096 字上限。"
+          }
+        ]
       }
     }
   },
@@ -701,6 +1168,22 @@
       "heicToWebp": {
         "title": "批次將HEIC轉換為WebP — 免費、私密、快速",
         "description": "一次性將多個HEIC檔案轉換為WebP格式。免費批次轉換工具，無需上傳，無需註冊。照片在瀏覽器內處理，隱私絕對安全。"
+      },
+      "jpgToPng": {
+        "title": "批次將 JPG 轉換為 PNG — 免費、私密、瀏覽器內完成",
+        "description": "在瀏覽器中批次將 JPG 圖片轉換為 PNG 格式。無損品質，支援透明。無需上傳，無需註冊 — 您的檔案始終保留在裝置上。"
+      },
+      "jpgToWebp": {
+        "title": "批次將 JPG 轉換為 WebP — 免費、私密、瀏覽器內完成",
+        "description": "在瀏覽器中批次將 JPG 圖片轉換為 WebP 格式。檔案更小，畫質相同。無需上傳，無需註冊 — 您的檔案始終保留在裝置上。"
+      },
+      "jpgToIco": {
+        "title": "批次將 JPG 轉換為 ICO — 免費網站圖示產生器",
+        "description": "在瀏覽器中批次將 JPG 圖片轉換為 Windows ICO 圖示。適用於網站圖示和應用程式圖示。無需上傳，無需註冊 — 您的檔案始終保留在裝置上。"
+      },
+      "textRepeater": {
+        "title": "重複文字、表情與符號 — 免費、私密、瀏覽器內完成",
+        "description": "重複任意文字、表情或符號，最高 10,000 次。無需註冊，沒有廣告，沒有限制。全部在瀏覽器中運行 — 您的文字永遠不會離開裝置。"
       }
     },
     "blog": {

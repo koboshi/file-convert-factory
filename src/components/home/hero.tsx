@@ -7,38 +7,73 @@ import { Image, ArrowRight } from "lucide-react"
 import { COLOR_MAP } from "@/config/tools"
 import HeroDemo from "./hero-demo"
 
-type TargetFormat = "jpg" | "png" | "webp"
+type SourceFormat = "heic" | "jpg"
+type TargetFormat = "jpg" | "png" | "webp" | "ico"
 
-const FORMAT_CONFIG: Record<
-  TargetFormat,
+interface FormatConfigItem {
+  label: string
+  href: string
+  colorKey: keyof typeof COLOR_MAP
+}
+
+const SOURCE_CONFIG: Record<
+  SourceFormat,
   {
     label: string
-    href: string
-    colorKey: keyof typeof COLOR_MAP
+    targetFormats: TargetFormat[]
+    formatConfig: Record<TargetFormat, FormatConfigItem>
   }
 > = {
-  jpg: { label: "JPG", href: "/tools/heic-to-jpg", colorKey: "amber" },
-  png: { label: "PNG", href: "/tools/heic-to-png", colorKey: "emerald" },
-  webp: { label: "WebP", href: "/tools/heic-to-webp", colorKey: "cyan" },
+  heic: {
+    label: "HEIC",
+    targetFormats: ["jpg", "png", "webp"],
+    formatConfig: {
+      jpg: { label: "JPG", href: "/tools/heic-to-jpg", colorKey: "amber" },
+      png: { label: "PNG", href: "/tools/heic-to-png", colorKey: "emerald" },
+      webp: { label: "WebP", href: "/tools/heic-to-webp", colorKey: "cyan" },
+      ico: { label: "ICO", href: "", colorKey: "zinc" },
+    },
+  },
+  jpg: {
+    label: "JPG",
+    targetFormats: ["png", "webp", "ico"],
+    formatConfig: {
+      png: { label: "PNG", href: "/tools/jpg-to-png", colorKey: "blue" },
+      webp: { label: "WebP", href: "/tools/jpg-to-webp", colorKey: "rose" },
+      ico: { label: "ICO", href: "/tools/jpg-to-ico", colorKey: "violet" },
+      jpg: { label: "JPG", href: "", colorKey: "zinc" },
+    },
+  },
 }
 
 const CTA_BG_CLASS: Record<string, string> = {
   amber: "bg-amber-500 hover:bg-amber-400",
   emerald: "bg-emerald-500 hover:bg-emerald-400",
   cyan: "bg-cyan-500 hover:bg-cyan-400",
+  blue: "bg-blue-500 hover:bg-blue-400",
+  rose: "bg-rose-500 hover:bg-rose-400",
+  violet: "bg-violet-500 hover:bg-violet-400",
 }
 
 export default function Hero() {
   const t = useTranslations("home.hero")
   const router = useRouter()
+  const [sourceFormat, setSourceFormat] = useState<SourceFormat>("heic")
   const [targetFormat, setTargetFormat] = useState<TargetFormat>("jpg")
 
-  const handleConvert = useCallback(() => {
-    router.push(FORMAT_CONFIG[targetFormat].href)
-  }, [router, targetFormat])
+  const currentSource = SOURCE_CONFIG[sourceFormat]
+  const currentFormat = currentSource.formatConfig[targetFormat]
+  const ctaBgClass = CTA_BG_CLASS[currentFormat.colorKey]
 
-  const currentColorKey = FORMAT_CONFIG[targetFormat].colorKey
-  const ctaBgClass = CTA_BG_CLASS[currentColorKey]
+  const handleSourceChange = useCallback((format: SourceFormat) => {
+    setSourceFormat(format)
+    // 自动选择第一个有效的目标格式
+    setTargetFormat(SOURCE_CONFIG[format].targetFormats[0])
+  }, [])
+
+  const handleConvert = useCallback(() => {
+    router.push(currentFormat.href)
+  }, [router, currentFormat.href])
 
   return (
     <section className="pb-8 sm:pb-10 pt-0">
@@ -72,11 +107,31 @@ export default function Hero() {
             {/* 源格式 + 目标格式选择器 */}
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-4">
               {/* 源格式区域 */}
-              <div className="flex items-center justify-center sm:justify-start gap-3 px-4 py-3 rounded-lg bg-white/[0.03] border border-white/[0.06]">
-                <Image className="h-4 w-4 text-zinc-400" />
-                <span className="text-sm font-medium text-zinc-300">
-                  {t("sourceFormat")}
-                </span>
+              <div className="flex items-center justify-center sm:justify-start gap-2">
+                {(["heic", "jpg"] as SourceFormat[]).map((format) => {
+                  const isActive = sourceFormat === format
+                  const activeColorClass =
+                    format === "heic"
+                      ? "bg-amber-500/10 border-amber-500/20 text-amber-400"
+                      : "bg-blue-500/10 border-blue-500/20 text-blue-400"
+                  return (
+                    <button
+                      key={format}
+                      onClick={() => handleSourceChange(format)}
+                      className={`flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-base cursor-pointer border ${
+                        isActive
+                          ? activeColorClass
+                          : "bg-white/[0.03] border-white/[0.06] text-zinc-400 hover:bg-white/[0.06] hover:border-white/[0.1] hover:text-zinc-300"
+                      }`}
+                      aria-pressed={isActive}
+                    >
+                      <Image
+                        className={`h-4 w-4 ${isActive ? (format === "heic" ? "text-amber-400" : "text-blue-400") : "text-zinc-500"}`}
+                      />
+                      {format.toUpperCase()}
+                    </button>
+                  )
+                })}
               </div>
 
               {/* 箭头 */}
@@ -87,31 +142,29 @@ export default function Hero() {
 
               {/* 目标格式按钮组 */}
               <div className="flex items-center justify-center sm:justify-start gap-2">
-                {(Object.keys(FORMAT_CONFIG) as TargetFormat[]).map(
-                  (format) => {
-                    const config = FORMAT_CONFIG[format]
-                    const colors = COLOR_MAP[config.colorKey]
-                    const isActive = targetFormat === format
+                {currentSource.targetFormats.map((format) => {
+                  const config = currentSource.formatConfig[format]
+                  const colors = COLOR_MAP[config.colorKey]
+                  const isActive = targetFormat === format
 
-                    return (
-                      <button
-                        key={format}
-                        onClick={() => setTargetFormat(format)}
-                        className={`flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-base cursor-pointer ${
-                          isActive
-                            ? `${colors.bg} ${colors.border} border ${colors.text}`
-                            : "bg-white/[0.03] border border-white/[0.06] text-zinc-400 hover:bg-white/[0.06] hover:border-white/[0.1] hover:text-zinc-300"
-                        }`}
-                        aria-pressed={isActive}
-                      >
-                        <span
-                          className={`w-1.5 h-1.5 rounded-full ${colors.dot} ${isActive ? "opacity-100" : "opacity-40"}`}
-                        />
-                        {config.label}
-                      </button>
-                    )
-                  }
-                )}
+                  return (
+                    <button
+                      key={format}
+                      onClick={() => setTargetFormat(format)}
+                      className={`flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-base cursor-pointer ${
+                        isActive
+                          ? `${colors.bg} ${colors.border} border ${colors.text}`
+                          : "bg-white/[0.03] border border-white/[0.06] text-zinc-400 hover:bg-white/[0.06] hover:border-white/[0.1] hover:text-zinc-300"
+                      }`}
+                      aria-pressed={isActive}
+                    >
+                      <span
+                        className={`w-1.5 h-1.5 rounded-full ${colors.dot} ${isActive ? "opacity-100" : "opacity-40"}`}
+                      />
+                      {config.label}
+                    </button>
+                  )
+                })}
               </div>
             </div>
 
@@ -141,7 +194,7 @@ export default function Hero() {
 
         {/* 桌面端演示动画 */}
         <div className="hidden xl:block flex-shrink-0 w-[320px] xl:w-[360px] self-start">
-          <HeroDemo targetFormat={targetFormat} />
+          <HeroDemo sourceFormat={sourceFormat} targetFormat={targetFormat} />
         </div>
       </div>
     </section>

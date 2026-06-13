@@ -1,0 +1,13 @@
+{
+  "version": "1.0",
+  "site": {
+    "name": "File Convert Factory",
+    "description": "Free browser-based image conversion tool. 100% client-side. No uploads, no signup.",
+    "url": "https://file-convert-factory.org"
+  },
+  "llms": {
+    "txt": "https://file-convert-factory.org/llms.txt",
+    "full": "https://file-convert-factory.org/llms-full.txt"
+  },
+  "capabilities": []
+}

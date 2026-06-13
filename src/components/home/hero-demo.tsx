@@ -12,7 +12,8 @@ import {
   FileImage,
 } from "lucide-react"
 
-type TargetFormat = "jpg" | "png" | "webp"
+type SourceFormat = "heic" | "jpg"
+type TargetFormat = "jpg" | "png" | "webp" | "ico"
 type DemoPhase =
   | "idle"
   | "dropping"
@@ -34,8 +35,8 @@ interface FormatConfig {
   shadow: string
 }
 
-const FORMAT_STYLES: Record<TargetFormat, FormatConfig> = {
-  jpg: {
+const FORMAT_STYLES: Record<string, FormatConfig> = {
+  "heic-jpg": {
     label: "JPG",
     ext: "jpg",
     dot: "bg-amber-400",
@@ -47,7 +48,7 @@ const FORMAT_STYLES: Record<TargetFormat, FormatConfig> = {
     rgb: "251 191 36",
     shadow: "rgba(245_158_11_0.06)",
   },
-  png: {
+  "heic-png": {
     label: "PNG",
     ext: "png",
     dot: "bg-emerald-400",
@@ -59,7 +60,7 @@ const FORMAT_STYLES: Record<TargetFormat, FormatConfig> = {
     rgb: "52 211 153",
     shadow: "rgba(16_185_129_0.06)",
   },
-  webp: {
+  "heic-webp": {
     label: "WebP",
     ext: "webp",
     dot: "bg-cyan-400",
@@ -70,6 +71,42 @@ const FORMAT_STYLES: Record<TargetFormat, FormatConfig> = {
     text300: "text-cyan-300",
     rgb: "34 211 238",
     shadow: "rgba(6_182_212_0.06)",
+  },
+  "jpg-png": {
+    label: "PNG",
+    ext: "png",
+    dot: "bg-blue-400",
+    bg10: "bg-blue-500/10",
+    bg5: "bg-blue-500/5",
+    border40: "border-blue-500/40",
+    text400: "text-blue-400",
+    text300: "text-blue-300",
+    rgb: "96 165 250",
+    shadow: "rgba(59_130_246_0.06)",
+  },
+  "jpg-webp": {
+    label: "WebP",
+    ext: "webp",
+    dot: "bg-rose-400",
+    bg10: "bg-rose-500/10",
+    bg5: "bg-rose-500/5",
+    border40: "border-rose-500/40",
+    text400: "text-rose-400",
+    text300: "text-rose-300",
+    rgb: "251 113 133",
+    shadow: "rgba(244_63_94_0.06)",
+  },
+  "jpg-ico": {
+    label: "ICO",
+    ext: "ico",
+    dot: "bg-violet-400",
+    bg10: "bg-violet-500/10",
+    bg5: "bg-violet-500/5",
+    border40: "border-violet-500/40",
+    text400: "text-violet-400",
+    text300: "text-violet-300",
+    rgb: "167 139 250",
+    shadow: "rgba(139_92_246_0.06)",
   },
 }
 
@@ -92,14 +129,16 @@ const PHASE_ORDER: DemoPhase[] = [
 ]
 
 export default function HeroDemo({
+  sourceFormat,
   targetFormat,
 }: {
+  sourceFormat: SourceFormat
   targetFormat: TargetFormat
 }) {
   const [phase, setPhase] = useState<DemoPhase>("idle")
   const [key, setKey] = useState(0)
   const timerRef = useRef<NodeJS.Timeout | null>(null)
-  const style = FORMAT_STYLES[targetFormat]
+  const style = FORMAT_STYLES[`${sourceFormat}-${targetFormat}`]
 
   const advancePhase = useCallback(() => {
     setPhase((prev) => {
@@ -109,7 +148,7 @@ export default function HeroDemo({
     })
   }, [])
 
-  // 当 targetFormat 变化时重置动画
+  // 当 sourceFormat 或 targetFormat 变化时重置动画
   useEffect(() => {
     setPhase("idle")
     setKey((k) => k + 1)
@@ -117,7 +156,7 @@ export default function HeroDemo({
       clearTimeout(timerRef.current)
       timerRef.current = null
     }
-  }, [targetFormat])
+  }, [sourceFormat, targetFormat])
 
   // 状态机定时推进
   useEffect(() => {
@@ -149,7 +188,7 @@ export default function HeroDemo({
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
         </div>
         <span className="text-2xs text-zinc-500 font-mono ml-2">
-          HEIC → {style.label}
+          {sourceFormat.toUpperCase()} → {style.label}
         </span>
       </div>
 
@@ -188,7 +227,7 @@ export default function HeroDemo({
                     <Upload className={`w-5 h-5 ${style.text400}`} />
                   </div>
                   <p className="text-sm font-medium text-zinc-300">
-                    Drop your HEIC files here
+                    Drop your {sourceFormat.toUpperCase()} files here
                   </p>
                 </motion.div>
               ) : (
@@ -203,7 +242,7 @@ export default function HeroDemo({
                     <Upload className="w-5 h-5 text-zinc-400" />
                   </div>
                   <p className="text-sm font-medium text-zinc-300">
-                    Drop HEIC files here
+                    Drop {sourceFormat.toUpperCase()} files here
                   </p>
                   <p className="text-xs text-zinc-500 mt-1">
                     or click to browse
@@ -424,7 +463,7 @@ export default function HeroDemo({
             >
               <div className="flex items-center justify-between text-xs">
                 <span className="text-zinc-500">
-                  Converting HEIC to {style.label}...
+                  Converting {sourceFormat.toUpperCase()} to {style.label}...
                 </span>
                 <span className={`${style.text400} font-mono`}>87%</span>
               </div>

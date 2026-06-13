@@ -137,6 +137,7 @@ export function useHeicConverter(
                   downloadUrl,
                   previewUrl,
                   outputName,
+                  size: convertedBlob.size,
                 }
               : f
           )

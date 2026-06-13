@@ -1,21 +1,25 @@
 # File Convert Factory
 
-> Free Online HEIC Image Converter -- 100% client-side, no uploads, no sign-up.
+> Free Online Image Converter — 100% client-side, no uploads, no sign-up. Supports HEIC, JPG, PNG, WebP, and ICO formats.
 
 ## Core Pages
 
-- [Homepage](https://file-convert-factory.org/en/): Convert HEIC to JPG, PNG, WebP.
-- [HEIC to JPG](https://file-convert-factory.org/en/tools/heic-to-jpg): HEIC to JPG converter.
-- [HEIC to PNG](https://file-convert-factory.org/en/tools/heic-to-png): HEIC to PNG converter.
-- [HEIC to WebP](https://file-convert-factory.org/en/tools/heic-to-webp): HEIC to WebP converter.
-- [Blog](https://file-convert-factory.org/en/blog): Blog: file format insights and conversion guides.
-- [Privacy Policy](https://file-convert-factory.org/en/privacy): Privacy policy.
-- [Terms of Service](https://file-convert-factory.org/en/terms): Terms of service.
+- [Homepage](https://file-convert-factory.org/en/): Free batch image converter. Convert HEIC, JPG, PNG, WebP, and ICO directly in the browser.
+- [HEIC to JPG](https://file-convert-factory.org/en/tools/heic-to-jpg): Convert iPhone HEIC photos to universally compatible JPG. Adjustable quality, batch processing.
+- [HEIC to PNG](https://file-convert-factory.org/en/tools/heic-to-png): Convert HEIC to lossless PNG with transparency support. Ideal for design and editing workflows.
+- [HEIC to WebP](https://file-convert-factory.org/en/tools/heic-to-webp): Convert HEIC to modern WebP format. 25–35% smaller files than JPG at equal quality.
+- [JPG to PNG](https://file-convert-factory.org/en/tools/jpg-to-png): Convert JPG photos to lossless PNG. Adds transparency support, preserves exact colors. Useful for design work and archival.
+- [JPG to WebP](https://file-convert-factory.org/en/tools/jpg-to-webp): Convert JPG to WebP for smaller file sizes on websites and apps. Maintains visual quality while reducing bandwidth.
+- [JPG to ICO](https://file-convert-factory.org/en/tools/jpg-to-ico): Convert JPG images to Windows ICO icon files. Generates multiple sizes (16×16 to 256×256) for favicons and application icons.
+- [Text Repeater](https://file-convert-factory.org/en/tools/text-repeater): Free online text repeater. Repeat text, emojis & symbols with custom separators up to 10,000×. No signup.
+- [Blog](https://file-convert-factory.org/en/blog): Technical deep dives into image formats, file signatures, compression algorithms, and conversion best practices.
+- [Privacy Policy](https://file-convert-factory.org/en/privacy): All image processing happens locally in the browser. No uploads, no server access, no data collection.
+- [Terms of Service](https://file-convert-factory.org/en/terms): Free browser-based service with no account required.
 
 ## Product Summary
 
-File Convert Factory is a free browser-based image conversion tool. All processing happens locally via WebAssembly -- files never leave the device. Supported conversions: HEIC -> JPG, HEIC -> PNG, HEIC -> WebP. No account, no watermark, no file size limit.
+File Convert Factory is a free browser-based image conversion tool. All processing happens locally via WebAssembly (for HEIC) or HTML5 Canvas API (for JPG) — files never leave the device. Supported conversions: HEIC to JPG, HEIC to PNG, HEIC to WebP, JPG to PNG, JPG to WebP, JPG to ICO. Also includes a free Text Repeater for text, emojis, and symbols. No account, no watermark, no file size limit.
 
 ## Technical Stack
 
-Next.js 15, React 19, WebAssembly (libheif), Cloudflare Workers, next-intl (12 locales).
+Next.js 15, React 19, WebAssembly (libheif for HEIC decoding), HTML5 Canvas API, Cloudflare Workers, next-intl (12 locales).

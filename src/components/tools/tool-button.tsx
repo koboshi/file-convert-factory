@@ -11,7 +11,15 @@ interface ToolButtonProps extends Omit<ButtonProps, "variant" | "className"> {
     | "subtle"
     | "cancel"
     | "confirmDanger"
-  accentColor?: "amber" | "emerald" | "cyan"
+  accentColor?:
+    | "amber"
+    | "emerald"
+    | "cyan"
+    | "blue"
+    | "rose"
+    | "violet"
+    | "orange"
+  className?: string
 }
 
 const baseVariantStyles: Record<ToolButtonProps["variant"], string> = {
@@ -38,20 +46,28 @@ const accentPrimaryMap = {
   amber: "bg-amber-400 hover:bg-amber-300",
   emerald: "bg-emerald-400 hover:bg-emerald-300",
   cyan: "bg-cyan-400 hover:bg-cyan-300",
+  blue: "bg-blue-400 hover:bg-blue-300",
+  rose: "bg-rose-400 hover:bg-rose-300",
+  violet: "bg-violet-400 hover:bg-violet-300",
+  orange: "bg-orange-400 hover:bg-orange-300",
 }
 
 function getVariantStyle(
   variant: ToolButtonProps["variant"],
-  accentColor?: ToolButtonProps["accentColor"]
+  accentColor?: ToolButtonProps["accentColor"],
+  className?: string
 ) {
   const base = baseVariantStyles[variant]
+  let style = base
   if (variant === "primary" && accentColor) {
-    return `${base} ${accentPrimaryMap[accentColor]}`
+    style = `${base} ${accentPrimaryMap[accentColor]}`
+  } else if (variant === "primary") {
+    style = `${base} bg-amber-400 hover:bg-amber-300`
   }
-  if (variant === "primary") {
-    return `${base} bg-amber-400 hover:bg-amber-300`
+  if (className) {
+    style = `${style} ${className}`
   }
-  return base
+  return style
 }
 
 /**
@@ -65,13 +81,14 @@ function getVariantStyle(
 export default function ToolButton({
   variant,
   accentColor,
+  className,
   children,
   ...props
 }: ToolButtonProps) {
   return (
     <Button
       variant="ghost"
-      className={getVariantStyle(variant, accentColor)}
+      className={getVariantStyle(variant, accentColor, className)}
       {...props}
     >
       {children}
