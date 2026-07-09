@@ -1,9 +1,9 @@
 /**
- * 检测图片输入格式（支持 jpg/jpeg/png/webp）
+ * 检测图片输入格式（支持 jpg/jpeg/png/webp/bmp）
  */
 export async function detectInputFormat(
   file: File
-): Promise<"jpeg" | "png" | "webp" | "unknown"> {
+): Promise<"jpeg" | "png" | "webp" | "bmp" | "unknown"> {
   const buffer = await file.slice(0, 12).arrayBuffer()
   const bytes = new Uint8Array(buffer)
 
@@ -40,6 +40,11 @@ export async function detectInputFormat(
     return "webp"
   }
 
+  // BMP: BM
+  if (bytes[0] === 0x42 && bytes[1] === 0x4d) {
+    return "bmp"
+  }
+
   return "unknown"
 }
 
@@ -48,7 +53,13 @@ export async function detectInputFormat(
  */
 export function isImageExtension(name: string): boolean {
   const ext = name.split(".").pop()?.toLowerCase()
-  return ext === "jpg" || ext === "jpeg" || ext === "png" || ext === "webp"
+  return (
+    ext === "jpg" ||
+    ext === "jpeg" ||
+    ext === "png" ||
+    ext === "webp" ||
+    ext === "bmp"
+  )
 }
 
 /**
@@ -135,9 +146,10 @@ export function encodeIco(images: IcoImageData[]): Blob {
  */
 export async function convertImageToFormat(
   file: File,
-  outputFormat: "png" | "webp" | "ico",
+  outputFormat: "png" | "webp" | "ico" | "jpeg",
   quality: number,
-  icoSizes?: number[]
+  icoSizes?: number[],
+  backgroundColor?: string
 ): Promise<Blob> {
   const bitmap = await createImageBitmap(file)
 
@@ -182,6 +194,13 @@ export async function convertImageToFormat(
   canvas.width = bitmap.width
   canvas.height = bitmap.height
   const ctx = canvas.getContext("2d")!
+
+  // JPG/JPEG 不支持透明度，绘制前先填充背景色
+  if (outputFormat === "jpeg" && backgroundColor) {
+    ctx.fillStyle = backgroundColor
+    ctx.fillRect(0, 0, canvas.width, canvas.height)
+  }
+
   ctx.drawImage(bitmap, 0, 0)
 
   if (outputFormat === "png") {
@@ -190,6 +209,19 @@ export async function convertImageToFormat(
         if (blob) resolve(blob)
         else reject(new Error("PNG conversion failed"))
       }, "image/png")
+    })
+  }
+
+  if (outputFormat === "jpeg") {
+    return new Promise((resolve, reject) => {
+      canvas.toBlob(
+        (blob) => {
+          if (blob) resolve(blob)
+          else reject(new Error("JPEG conversion failed"))
+        },
+        "image/jpeg",
+        quality
+      )
     })
   }
 

@@ -19,7 +19,7 @@ author:
 00 00 00 18 66 74 79 70 68 65 69 63
 ```
 
-这是 ISOBMFF —— MP4 使用的同一个容器标准。`0x18`（24 字节）是 box 大小，`ftyp` 是文件类型 box，`heic` 是主品牌。HEIC 文件不是图像编码，它是一个带品牌标记的容器，内部封装 HEVC 编码的图像。
+这是 ISOBMFF，MP4 使用的同一个容器标准。`0x18`（24 字节）是 box 大小，`ftyp` 是文件类型 box，`heic` 是主品牌。HEIC 文件不是图像编码本身，而是一个带品牌标记的容器，内部封装 HEVC 编码的图像。
 
 ## HEIC 到底是什么
 
@@ -33,7 +33,7 @@ HEIC = **High Efficiency Image Container**。Apple 对 HEIF 的品牌化实现�
 - Alpha 通道和深度图
 - 每通道 16 位色深（JPEG 上限为 8 位）
 
-容器使用 box 结构 —— 与 MP4 完全一致：
+容器使用 box 结构（与 MP4 完全一致）：
 
 | Box    | 作用                          |
 | ------ | ----------------------------- |
@@ -42,7 +42,7 @@ HEIC = **High Efficiency Image Container**。Apple 对 HEIF 的品牌化实现�
 | `mdat` | 原始编码图像数据（HEVC 码流） |
 | `iloc` | 项目在 `mdat` 中的位置        |
 
-正是这种可扩展性让 HEIC 做到了 JPEG 永远做不到的事。解析它需要理解 box 层级，而不是简单读取原始码流。
+这种可扩展性让 HEIC 能表达 JPEG 无法直接承载的内容。解析它需要理解 box 层级，而不是直接读取原始码流。
 
 ## Apple 为什么切换
 
@@ -54,7 +54,7 @@ Apple 没有发明 HEIC。MPEG 于 2015 年发布了 HEIF，Apple 在 2017 年�
 
 ## 利弊权衡
 
-HEIC 在几乎所有指标上都优于 JPEG，除了兼容性。
+HEIC 在压缩效率、色深和功能扩展性上优于 JPEG，唯一明显的短板是兼容性。
 
 | 维度             | HEIC                  | JPEG        |
 | ---------------- | --------------------- | ----------- |
@@ -193,16 +193,10 @@ magick identify -verbose photo.heic | grep "Format:"
 
 ## 转换路径
 
-知道一个文件是 HEIC，不代表你能打开它。Windows 需要 [HEIF Image Extensions](https://www.microsoft.com/store/productId/9PMMSR1CGPWG)。大多数浏览器拒绝在 `<img>` 标签中渲染 HEIC。Android 9+ 原生支持，老旧设备不支持。
+知道一个文件是 HEIC，不代表你就能打开它。Windows 需要 [HEIF Image Extensions](https://www.microsoft.com/store/productId/9PMMSR1CGPWG)。大多数浏览器拒绝在 `<img>` 标签中渲染 HEIC。Android 9+ 原生支持，老旧设备不支持。
 
-解决方式：转换。我们的 [HEIC 转 JPG 转换器](/tools/heic-to-jpg) 在浏览器中处理整个流程：
+解决方式：转换。我们的 [HEIC 转 JPG 转换器](/tools/heic-to-jpg) 在浏览器中处理整个流程。你可以拖拽单张照片或整个文件夹，系统会自动批量处理。每个文件都会先经过上面的字节检查，不是 HEIC 的会被立刻拒绝并给出清晰提示。解码在本地完成，用的是 libheif 的 WebAssembly 版本，不会上传到任何服务器。输出为 90% 质量的 JPG，保留原始分辨率与色彩精度。完成后可以单独下载每个文件，也可以打包成一个 ZIP。
 
-1. **拖拽文件** — 单张照片或整个文件夹，自动批量处理。
-2. **签名验证** — 上述字节检查对每个文件运行。非 HEIC 文件立即拒绝并给出清晰提示。
-3. **客户端解码** — libheif 的 WebAssembly 版本在本地运行。不上传。不触碰服务器。
-4. **保质量输出** — 90% 质量的 JPG 保留原始分辨率和色彩精度。
-5. **批量下载** — 单个文件或一个 ZIP 压缩包。
+需要保留透明度的无损输出，用 [HEIC 转 PNG](/tools/heic-to-png)。想要更小的 Web 体积，用 [HEIC 转 WebP](/tools/heic-to-webp)。
 
-需要带透明度的无损输出：[HEIC 转 PNG](/tools/heic-to-png)。需要针对 Web 优化的体积：[HEIC 转 WebP](/tools/heic-to-webp)。
-
-你的文件永远不会离开你的设备。这才是重点。
+文件不会上传，也不会离开你的设备。

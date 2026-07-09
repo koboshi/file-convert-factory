@@ -23,37 +23,37 @@ author:
   avatar: "/blog/authors/default-avatar.png"
 ---
 
-Open any `.jpg` file in a hex editor. The first two bytes:
+If you open a `.jpg` in a hex editor, the first two bytes:
 
 ```
 FF D8
 ```
 
-That is the **Start of Image** marker. Every JPEG file begins with it. Every JPEG decoder on Earth looks for it. The next bytes tell the decoder which flavor of JPEG this is, what color space to expect, and where the pixel data starts. The format is older than the web browser, yet it still carries roughly **57% of all images served on the modern web** according to the 2025 Web Almanac.
+That is the **Start of Image** marker, the signature every JPEG decoder checks for before it does anything else. The bytes that follow describe the JPEG flavor, the color space, and where the pixel data begins. The format predates the web browser, yet the 2025 Web Almanac estimates it still carries roughly **57% of all images served on the modern web**.
 
-## The Storage Crisis That Created JPEG
+## The storage crisis that created JPEG
 
 In 1986, a raw 640 × 480 grayscale image ate **307 KB** of disk space. A color image at the same resolution needed **921 KB**. At a time when a 20 MB hard drive cost hundreds of dollars and 1.44 MB floppy disks were the standard exchange medium, a single uncompressed photo could fill two-thirds of a disk.
 
-The need was obvious: a standard compression format for continuous-tone images — photographs, not line art. Multiple groups were working on the problem. The **Joint Photographic Experts Group**, formed in 1986 by ISO/IEC and ITU-T, merged the best ideas into a single draft. After six years of refinement, the standard was published in 1992 as **ISO/IEC 10918-1**.
+The need was obvious: a standard compression format for continuous-tone images, photographs, not line art. Multiple groups were working on the problem. The **Joint Photographic Experts Group**, formed in 1986 by ISO/IEC and ITU-T, merged the best ideas into a single draft. After six years of refinement, the standard was published in 1992 as **ISO/IEC 10918-1**.
 
 JPEG was never intended to be the only image format. It was designed for one job: making photographs small enough to store and transmit. It does that job by discarding information in a very specific order.
 
-## Why JPEG Compresses So Well
+## Why JPEG compresses so well
 
 JPEG compression is a pipeline, not a single algorithm. Each stage removes data that the human visual system is least likely to miss.
 
-### 1. Color Space Conversion (RGB → YCbCr)
+### 1. Color space conversion (RGB → YCbCr)
 
 Your screen displays RGB. JPEG stores **YCbCr**. The `Y` channel carries luminance (brightness). `Cb` and `Cr` carry chrominance (blue-difference and red-difference). This matters because the human eye has about **2.5 million cone cells** tuned to brightness and only **100,000** tuned to color. We see luminance detail far better than color detail.
 
-### 2. Chroma Subsampling
+### 2. Chroma subsampling
 
 Most JPEGs use **4:2:0 subsampling**. For every 4 luminance samples, there is 1 Cb sample and 1 Cr sample. That means the chroma channels are stored at **one-quarter the resolution** of the luma channel. For a 4000 × 3000 image, the Y plane is full resolution. The Cb and Cr planes are 2000 × 1500 each. You just cut the raw data by roughly 50% before any real compression even starts, and most viewers never notice.
 
-### 3. The Discrete Cosine Transform (DCT)
+### 3. The discrete cosine transform (DCT)
 
-The image is split into **8 × 8 pixel blocks**. Each block is run through a DCT, which converts spatial data (pixel values) into frequency data (how fast the values change across the block). The result is an 8 × 8 matrix of coefficients. The top-left value is the **DC coefficient** — the average brightness of the block. The other 63 are **AC coefficients** representing increasingly high-frequency detail.
+The image is split into **8 × 8 pixel blocks**. Each block is run through a DCT, which converts spatial data (pixel values) into frequency data (how fast the values change across the block). The result is an 8 × 8 matrix of coefficients. The top-left value is the **DC coefficient**, the average brightness of the block. The other 63 are **AC coefficients** representing increasingly high-frequency detail.
 
 High-frequency coefficients encode fine texture: hair, grass, noise. Low-frequency coefficients encode broad shapes: skies, walls, skin tones.
 
@@ -78,13 +78,13 @@ A high-frequency coefficient of, say, 7 gets divided by 121 and rounded to **0**
 
 At quality 90, the quantizers are divided by a smaller scaling factor. At quality 50, the scaling factor is higher. More coefficients zero out. The file gets smaller. The image gets softer.
 
-### 5. Entropy Coding
+### 5. Entropy coding
 
 After quantization, the remaining coefficients are zig-zag scanned, run-length encoded, and compressed with **Huffman coding**. This stage is lossless. It only packs the already-destroyed data more efficiently.
 
 The result: a 12 MP uncompressed RGB image is **36 MB**. Save it as JPEG quality 90 with 4:2:0 subsampling and it drops to **~3.5 MB**. That is a **10:1 reduction** with visible quality loss only under magnification.
 
-## How Lossy Is It, Really?
+## How lossy is it, really?
 
 The damage is not evenly distributed.
 
@@ -104,7 +104,7 @@ Three distinct artifacts appear as quality drops:
 
 The real killer is **generation loss**. Open a JPEG, edit it, save as JPEG again. Each save re-runs the entire pipeline: RGB → YCbCr → subsample → DCT → quantize. The rounding errors compound. After 10 generations, an image can look like it was painted in watercolor. After 50, it is unrecognizable.
 
-## The Green Shift and Other Re-compression Quirks
+## The green shift and other re-compression quirks
 
 Re-save a JPEG enough times and you may notice the color temperature drifting. Some images take on a subtle green cast. Others shift magenta. The reason is buried in the chroma channels.
 
@@ -116,20 +116,17 @@ G = Y - 0.344136 × (Cb - 128) - 0.714136 × (Cr - 128)
 B = Y + 1.772 × (Cb - 128)
 ```
 
-Notice that **green is computed from both Cb and Cr**. When repeated quantization nudges Cb upward and Cr downward by even a single quantization step, the `G` channel drifts. A positive bias in Cb pushes green down. A negative bias in Cr pushes green up. The interaction is not symmetric because the coefficients `-0.344136` and `-0.714136` have different magnitudes. The result: a slow accumulation of green in some image regions, especially where the original chroma values were already near quantization boundaries.
+Notice that **green is computed from both Cb and Cr**. When repeated quantization nudges Cb upward and Cr downward by even a single quantization step, the `G` channel drifts. A positive bias in Cb pushes green down. A negative bias in Cr pushes green up. The interaction is not symmetric because the coefficients `-0.344136` and `-0.714136` have different magnitudes. The result is a slow accumulation of green in some image regions, especially where the original chroma values were already near quantization boundaries.
 
-This is not a guaranteed effect. It depends on the encoder's quantization tables, the subsampling mode, and the image content. But it is real, reproducible, and one reason professional workflows avoid re-saving JPEGs.
+This is not a guaranteed effect. It depends on the encoder's quantization tables, the subsampling mode, and the image content. But it is real and reproducible, and it is one reason professional workflows avoid re-saving JPEGs.
 
-## If JPEG Is So Flawed, Why Does Everything Use It?
+## If JPEG is so flawed, why does everything use it?
 
-JPEG is not popular because it is perfect. It is popular because it is **sufficient and universal**.
+JPEG did not become popular because it is perfect. It became popular because it is good enough and works everywhere.
 
-- **No patent lock-in**: The baseline JPEG patent (held by Forgent Networks) expired in 2006. The format is royalty-free.
-- **Hardware decode**: Every camera, phone, printer, and browser has a JPEG decoder in silicon or highly optimized C. It costs almost nothing to render.
-- **Good enough**: For social media, news sites, and email attachments, quality 75 JPEG is indistinguishable from the source on a phone screen.
-- **Ecosystem inertia**: Content Management Systems, CDNs, image libraries, and legacy archives all speak JPEG. Replacing them requires more than a better format. It requires a better format **plus** a reason to migrate petabytes of existing assets.
+Several things keep it in place. The baseline JPEG patent held by Forgent Networks expired in 2006, so the format is royalty-free. Every camera, phone, printer, and browser already has a JPEG decoder in silicon or heavily optimized C, so rendering costs almost nothing. For social media, news sites, and email attachments, a quality 75 JPEG is usually indistinguishable from the source on a phone screen. And content management systems, CDNs, image libraries, and legacy archives all speak JPEG. Replacing them takes more than a better format; it takes a better format plus a reason to migrate petabytes of existing assets.
 
-## The Formats That Should Have Won
+## The formats that should have won
 
 Several formats have tried to dethrone JPEG. None have succeeded completely.
 
@@ -148,28 +145,24 @@ Several formats have tried to dethrone JPEG. None have succeeded completely.
 
 **HEIC** (Apple, 2017) uses HEVC compression inside an ISOBMFF container. It is ~40–50% smaller than JPEG and holds multiple images per file. It dominates the Apple ecosystem and stalls everywhere else because of HEVC patent pools.
 
-**AVIF** (AOM, 2019) derives from AV1 video. It achieves the best compression ratios of any widely supported format — roughly 30% smaller than WebP at equivalent quality. The downside is **decode speed**. AVIF images can take 2–3× longer to render than JPEG on mobile devices, eating battery and delaying Largest Contentful Paint.
+**AVIF** (AOM, 2019) derives from AV1 video. It achieves the best compression ratios of any widely supported format, roughly 30% smaller than WebP at equivalent quality. The downside is **decode speed**. AVIF images can take 2–3× longer to render than JPEG on mobile devices, eating battery and delaying Largest Contentful Paint.
 
-**JPEG XL** (ISO/IEC 18181, 2021) is technically superior to all of them. It compresses 50–60% smaller than JPEG. It decodes fast. It supports progressive decoding: a usable image appears after downloading only ~1% of the file. Most importantly, it can **losslessly recompress existing JPEGs** for ~20% size savings with bit-for-bit recovery of the original. No other format can do this.
+**JPEG XL** (ISO/IEC 18181, 2021) is technically superior to all of them. It compresses 50–60% smaller than JPEG. It decodes fast. It supports progressive decoding: a usable image appears after downloading only ~1% of the file. Most importantly, it can **losslessly recompress existing JPEGs** for ~20% size savings with bit-for-bit recovery of the original. That combination is unique among current formats.
 
-## Where We Are Now
+## Where we are now
 
-JPEG XL had a rough childhood. Google added experimental support to Chrome in 2021, then **removed it on October 31, 2022** — the "Halloween decision." The stated reason: insufficient incremental benefit over existing formats. The backlash was immediate. The Chromium issue became the second most-starred in the project's history. Google was accused of protecting AVIF, a format tied to the Alliance for Open Media that Google co-founded.
+JPEG XL has had a rough ride. Google added experimental support to Chrome in 2021, then **removed it on October 31, 2022** (the "Halloween decision"). The stated reason: insufficient incremental benefit over existing formats. The backlash was immediate. The Chromium issue became the second most-starred in the project's history. Google was accused of protecting AVIF, a format tied to the Alliance for Open Media that Google co-founded.
 
 In late 2025, Chromium reversed course. A new Rust decoder (`jxl-rs`) landed in Chrome Canary. **Chrome 145**, released February 2026, shipped JPEG XL support behind a flag. Safari has supported it since 2023. Firefox Nightly is integrating the same Rust decoder. JPEG XL is not enabled by default yet, but it is back in the codebase.
 
 AVIF, meanwhile, is the pragmatic choice for 2026. Browser support is broad. Encoders are improving. Cloudinary and Cloudflare both serve AVIF automatically via `Accept` header negotiation. The median page serving AVIF or WebP shows **81% good LCP rates** versus **64%** for JPEG-only pages, per CoreDash data.
 
-## The Bottom Line
+## What this means in practice
 
-JPEG is a 33-year-old compromise. It throws away color resolution, high-frequency texture, and numerical precision in exchange for file sizes that made digital photography viable in the 1990s. The artifacts are well understood. The generation loss is real. The green drift happens.
+JPEG is a 33-year-old compromise. It trades color resolution, high-frequency texture, and numerical precision for file sizes that made digital photography practical in the 1990s. The artifacts are well understood, generation loss is measurable, and the green drift is documented.
 
-Yet JPEG persists for the same reason QWERTY persists: the switching cost is higher than the pain of staying.
+JPEG keeps going for much the same reason QWERTY does: the cost of switching is higher than the cost of staying.
 
-The practical path forward is layered:
+In practice, the sensible approach is to keep three habits. Archive originals as PNG, TIFF, or quality 95+ JPEG, and never re-edit from a quality 75 web export. Serve modern formats dynamically through a CDN or image service that negotiates AVIF, WebP, or JPEG XL from the browser's `Accept` header. Store one master and let the edge convert on demand. And avoid batch-re-encoding JPEGs; each generation destroys data, so if you need smaller files, re-encode from the master rather than from another JPEG.
 
-1. **Keep high-quality masters**. Archive originals as PNG, TIFF, or quality 95+ JPEG. Never re-edit from a quality 75 web export.
-2. **Serve modern formats dynamically**. Use a CDN or image service that negotiates AVIF, WebP, or JPEG XL based on the browser's `Accept` header. Store one master; let the edge convert on demand.
-3. **Do not batch-re-encode JPEGs**. Each generation destroys data. If you need smaller files, re-encode from the master, not from another JPEG.
-
-JPEG will not die suddenly. It will fade the same way GIF faded: still supported everywhere, still opening in every viewer, but increasingly outclassed by formats that do the same job with fewer bytes and fewer artifacts. The difference is that this time, the replacement formats are actually winning.
+JPEG will not disappear overnight. It will fade the way GIF did, still supported and still opening in most viewers, but increasingly outclassed by formats that do the same job with fewer bytes and fewer artifacts. This time, the replacements are gaining ground for real.

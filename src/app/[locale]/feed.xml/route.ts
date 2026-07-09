@@ -1,5 +1,5 @@
 import RSS from "rss"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl } from "@/lib/env"
 import { getAllPosts } from "@/lib/blog"
 import { getTranslations } from "next-intl/server"
 
@@ -15,8 +15,7 @@ interface FeedRouteParams {
 
 export async function GET(_request: Request, { params }: FeedRouteParams) {
   const { locale } = await params
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   const feedUrl = `${baseUrl}/${locale}/feed.xml`
   const blogUrl = `${baseUrl}/${locale}/blog`
 

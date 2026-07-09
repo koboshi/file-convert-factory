@@ -2,6 +2,7 @@
 
 import { useCallback, useEffect, useRef, useState } from "react"
 import pLimit from "p-limit"
+import { formatBytes } from "@/lib/format-bytes"
 import {
   detectInputFormat,
   convertImageToFormat,
@@ -28,24 +29,22 @@ function generateId() {
   return `jpg-${Date.now()}-${++idCounter}`
 }
 
-function formatBytes(bytes: number): string {
-  if (bytes === 0) return "0 B"
-  const k = 1024
-  const sizes = ["B", "KB", "MB", "GB"]
-  const i = Math.floor(Math.log(bytes) / Math.log(k))
-  return parseFloat((bytes / Math.pow(k, i)).toFixed(1)) + " " + sizes[i]
-}
-
 const limit = pLimit(2)
 
-export type JpgOutputFormat = "png" | "webp" | "ico"
+export type JpgOutputFormat = "png" | "webp" | "ico" | "jpeg"
 
 export function useJpgConverter(
   outputFormat: JpgOutputFormat = "png",
-  options?: { defaultErrorMessage?: string }
+  options?: {
+    defaultErrorMessage?: string
+    backgroundColor?: string
+    downloadPrefix?: string
+  }
 ) {
   const defaultErrorMessage =
     options?.defaultErrorMessage ?? "Conversion failed"
+  const backgroundColor = options?.backgroundColor ?? "#ffffff"
+  const downloadPrefix = options?.downloadPrefix ?? "jpg-to-"
   const [files, setFiles] = useState<FileItem[]>([])
   const [quality, setQuality] = useState(0.9)
   const [icoSizes, setIcoSizes] = useState<number[]>([])
@@ -65,7 +64,7 @@ export function useJpgConverter(
     }
   }, [outputFormat])
 
-  // 添加图片文件，只接受 jpg/jpeg/png/webp
+  // 添加图片文件，只接受 jpg/jpeg/png/webp/bmp
   const addFiles = useCallback(async (newFiles: File[]) => {
     const validItems: FileItem[] = []
 
@@ -74,7 +73,8 @@ export function useJpgConverter(
       if (
         realFormat === "jpeg" ||
         realFormat === "png" ||
-        realFormat === "webp"
+        realFormat === "webp" ||
+        realFormat === "bmp"
       ) {
         validItems.push({
           id: generateId(),
@@ -125,7 +125,8 @@ export function useJpgConverter(
           item.file,
           outputFormat,
           outputFormat === "png" || outputFormat === "ico" ? 1 : quality,
-          outputFormat === "ico" ? icoSizes : undefined
+          outputFormat === "ico" ? icoSizes : undefined,
+          outputFormat === "jpeg" ? backgroundColor : undefined
         )
 
         const downloadUrl = URL.createObjectURL(convertedBlob)
@@ -143,8 +144,10 @@ export function useJpgConverter(
             ? ".png"
             : outputFormat === "webp"
               ? ".webp"
-              : ".ico"
-        const outputName = item.name.replace(/\.(jpg|jpeg|png|webp)$/i, ext)
+              : outputFormat === "jpeg"
+                ? ".jpg"
+                : ".ico"
+        const outputName = item.name.replace(/\.(jpg|jpeg|png|webp|bmp)$/i, ext)
 
         setFiles((prev) =>
           prev.map((f) =>
@@ -271,7 +274,7 @@ export function useJpgConverter(
     const url = URL.createObjectURL(zipBlob)
     const a = document.createElement("a")
     a.href = url
-    a.download = `jpg-to-${outputFormat}-${Date.now()}.zip`
+    a.download = `${downloadPrefix}${outputFormat === "jpeg" ? "jpg" : outputFormat}-${Date.now()}.zip`
     document.body.appendChild(a)
     a.click()
     document.body.removeChild(a)

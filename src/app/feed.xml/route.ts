@@ -1,5 +1,5 @@
 import { NextResponse } from "next/server"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl } from "@/lib/env"
 
 /**
  * 根路径 /feed.xml 重定向到默认语言的 RSS feed
@@ -7,7 +7,6 @@ import { getCloudflareContext } from "@opennextjs/cloudflare"
 export const dynamic = "force-static"
 
 export async function GET() {
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   return NextResponse.redirect(`${baseUrl}/en/feed.xml`, 308)
 }

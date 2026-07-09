@@ -1,7 +1,7 @@
 ---
-title: "WebP का जन्म: VP8 कैसे एक इमेज फॉर्मेट बना"
-description: "जानें कि Google ने VP8 वीडियो कोडेक को WebP में कैसे बदला। फाइल सिग्नेचर, कंप्रेशन पाइपलाइन और अपनाने में देरी के कारणों को समझें।"
-summary: "WebP एक RIFF-based कंटेनर है जो VP8 वीडियो फ्रेम को स्थिर छवियों के लिए wrap करता है। Google ने 2010 में इसे घोषित किया, यह दावा करते हुए कि JPEG और PNG की तुलना में 25-34% छोटी फाइलें मिलेंगी। यहाँ पूरी तकनीकी कहानी है — file signature से लेकर real-world adoption gap तक।"
+title: "WebP: VP8 वीडियो कोडेक से निकला एक इमेज फॉर्मेट"
+description: "Google ने VP8 वीडियो कोडेक को WebP इमेज फॉर्मेट में कैसे बदला। फाइल सिग्नेचर, कंप्रेशन पाइपलाइन और धीमी स्वीकृति के कारणों को समझें।"
+summary: "WebP एक RIFF-based कंटेनर है जो VP8 वीडियो फ्रेम को स्थिर छवियों के लिए wrap करता है। Google ने 2010 में इसे घोषित किया, यह दावा करते हुए कि JPEG और PNG की तुलना में 25-34% छोटी फाइलें मिलेंगी। यहाँ पूरी तकनीकी कहानी है, file signature से लेकर adoption gap तक।"
 date: "2026-06-09"
 category: "deep-dives"
 tags:
@@ -22,33 +22,33 @@ author:
   avatar: "/blog/authors/default-avatar.png"
 ---
 
-एक WebP फाइल को हैक्स एडिटर में खोलो। पहले बारह बाइट्स:
+एक WebP फाइल को हैक्स एडिटर में खोलो। पहले बारह बाइट्स देखो:
 
 ```
 52 49 46 46 ?? ?? ?? ?? 57 45 42 50
 ```
 
-यह **RIFF/WAVE-style कंटेनर हेडर** है। `52 49 46 46` ASCII में "RIFF" लिखता है। अगले चार बाइट्स लिटिल-एंडियन uint32 में फाइल साइज़ हैं। `57 45 42 50` ASCII में "WEBP" लिखता है। WebP फाइल कोई रॉ बिटस्ट्रीम नहीं है। यह एक कंटेनर है, बिल्कुल WAV audio या AVI video की तरह, जो उसी RIFF specification पर बना है जिसे Microsoft ने 1991 में पेश किया था। उस कंटेनर के अंदर एक VP8 वीडियो फ्रेम बैठा है, जिसे स्थिर छवि के लिए repurpose किया गया है। यह design choice — photos के लिए एक वीडियो कोडेक का इस्तेमाल करना — WebP को समझने के लिए सबसे ज़रूरी चीज़ है।
+यह **RIFF/WAVE-style कंटेनर हेडर** है। `52 49 46 46` ASCII में "RIFF" लिखता है। अगले चार बाइट्स लिटिल-एंडियन uint32 में फाइल साइज़ हैं। `57 45 42 50` ASCII में "WEBP" लिखता है। WebP फाइल कोई रॉ बिटस्ट्रीम नहीं है। यह एक कंटेनर है, बिल्कुल WAV audio या AVI video की तरह, जो उसी RIFF specification पर बना है जिसे Microsoft ने 1991 में पेश किया था। उस कंटेनर के अंदर एक VP8 वीडियो फ्रेम बैठा है, जिसे स्थिर छवि के लिए repurpose किया गया है। यह design choice, photos के लिए एक वीडियो कोडेक का इस्तेमाल करना, WebP को समझने के लिए सबसे ज़रूरी चीज़ है।
 
-Google ने WebP की घोषणा 30 सितंबर, 2010 को की। pitch सीधी थी: JPEG जितनी ही visual quality, लेकिन 25-34% छोटी फाइलें। PNG के लिए दावा और भी बड़ा था — लॉसलेस छवियों के लिए 26% छोटी फाइलें। एक ऐसे web पर जहाँ transferred data का लगभग आधा हिस्सा image बाइट्स हैं, ये numbers व्यापक स्वीकृति ट्रिगर करने के लिए काफी होने चाहिए थे। वे नहीं हुए।
+Google ने WebP की घोषणा 30 सितंबर, 2010 को की। pitch सीधी थी: JPEG जितनी ही visual quality, लेकिन 25-34% छोटी फाइलें। PNG के लिए दावा और भी बड़ा था; लॉसलेस छवियों के लिए 26% छोटी फाइलें। एक ऐसे web पर जहाँ transferred data का लगभग आधा हिस्सा image बाइट्स हैं, ये numbers व्यापक स्वीकृति ट्रिगर करने के लिए काफी होने चाहिए थे। वे नहीं हुए।
 
-## वह अधिग्रहण जिसने WebP बनाया
+## On2 Technologies का अधिग्रहण
 
 WebP किसी image lab से नहीं आया। यह एक **वीडियो कोडेक** से आया।
 
-फरवरी 2010 में, **Google ने On2 Technologies का अधिग्रहण** लगभग $124 मिलियन में किया। On2 एक video compression कंपनी थी जिसका इतिहास लंबा था — उनके कोडेक्स Flash video, Skype video calls, और AOL streaming को power करते थे। उनका flagship product **VP8** था, एक वीडियो कोडेक जो H.264 से बिना patent royalties के टक्कर लेने के लिए बना था।
+फरवरी 2010 में, **Google ने On2 Technologies का अधिग्रहण** लगभग $124 मिलियन में किया। On2 एक video compression कंपनी थी जिसका इतिहास लंबा था; उनके कोडेक्स Flash video, Skype video calls, और AOL streaming को power करते थे। उनका flagship product **VP8** था, एक वीडियो कोडेक जो H.264 से बिना patent royalties के टक्कर लेने के लिए बना था।
 
 Google ने VP8 को मई 2010 में **WebM** नाम से open-source किया, Vorbis audio codec और Matroska कंटेनर के साथ bundle करते हुए। लक्ष्य साफ था: एक patent-free video stack बनाना जो MPEG-LA के H.264 licensing pool को चुनौती दे, जो web video streaming से royalties मांगना शुरू कर रहा था।
 
-लेकिन Google के दिमाग में एक दूसरा उपयोग का मामला भी था। VP8 की इंट्रा-फ्रेम संपीड़न — किसी single वीडियो फ्रेम को बिना दूसरे फ्रेम्स का reference compress करना —本质上 एक स्थिर-छवि कोडेक थी। वही भविष्यवाणी मोड, ट्रांसफॉर्म कोडिंग, और एन्ट्रॉपी कोडिंग जो VP8 को video के लिए efficient बनाते थे, photographs के लिए भी काम करते थे। Google ने intra-frame mode निकाला, उसे एक RIFF कंटेनर में wrap किया, और इसे WebP नाम दिया।
+लेकिन Google के दिमाग में एक दूसरा उपयोग का मामला भी था। VP8 की इंट्रा-फ्रेम संपीड़न, किसी single वीडियो फ्रेम को बिना दूसरे फ्रेम्स का reference compress करना, मूल रूप से एक स्थिर-छवि कोडेक थी। वही भविष्यवाणी मोड, ट्रांसफॉर्म कोडिंग, और एन्ट्रॉपी कोडिंग जो VP8 को video के लिए efficient बनाते थे, photographs के लिए भी काम करते थे। Google ने intra-frame mode निकाला, उसे एक RIFF कंटेनर में wrap किया, और इसे WebP नाम दिया।
 
-नाम एक marketing choice थी। "Web" क्योंकि यह web के लिए बना था। "P" क्योंकि image formats P से खत्म होते हैं — JPEG, PNG, BMP, TIFF। नतीजा एक ऐसा format था जो technically एक वीडियो फ्रेम था, जो photo होने का नाटक कर रहा था।
+नाम एक marketing choice थी। "Web" क्योंकि यह web के लिए बना था। "P" क्योंकि image formats P से खत्म होते हैं, JPEG, PNG, BMP, TIFF। नतीजा एक ऐसा format था जो technically एक वीडियो फ्रेम था, जो photo होने का नाटक कर रहा था।
 
-## नया Format बनाने की ज़रूरत ही क्या थी?
+## नया फॉर्मेट बनाने की ज़रूरत क्या थी?
 
-2010 तक, JPEG अठारह साल का था और PNG चौदह साल का। दोनों entrenched थे। फिर परेशानी क्यों?
+2010 तक, JPEG अठारह साल का था और PNG चौदह साल का। दोनों पूरी तरह स्थापित थे। फिर परेशानी क्यों?
 
-**JPEG की सीमाएं real और well-known थीं:**
+**JPEG की सीमाएं स्पष्ट और जानी-पहचानी थीं:**
 
 - कोई transparency नहीं। एक JPEG pixel या तो पूरी तरह opaque होता है, या फिर आपको एक अलग mask चाहिए होता है।
 - कोई animation नहीं। Animated JPEG कोई standard के रूप में मौजूद नहीं है।
@@ -56,21 +56,21 @@ Google ने VP8 को मई 2010 में **WebM** नाम से open-so
 - प्रति channel 8-bit color depth। Baseline में कोई wide-gamut या HDR support नहीं।
 - कम quality पर blocking artifacts। 8 x 8 DCT grid quality settings 75 से नीचे दिखाई देता है।
 
-**PNG की सीमाएं उतनी ही real थीं:**
+**PNG की सीमाएं उतनी ही स्पष्ट थीं:**
 
 - कोई लॉसी mode नहीं। PNG हमेशा लॉसलेस होता है। 12 MP photograph PNG में 15-25 MB होती है।
 - Photographs के लिए बड़ी फाइलें। PNG की DEFLATE compression DCT-based psycho-visual discard से मुकाबला नहीं कर सकती।
 - Base spec में कोई animation नहीं। APNG मौजूद है लेकिन browser support पाने में साल लग गए।
 
-Google ने एक gap देखा: एक ऐसा single format जो **लॉसी और लॉसलेस compression, transparency, और animation** सब कर सके, और incumbents से छोटी फाइलों में। यही WebP का pitch था।
+Google ने एक खाली जगह देखी: एक ऐसा single format जो **लॉसी और लॉसलेस compression, transparency, और animation** सब कर सके, और incumbents से छोटी फाइलों में। यही WebP का pitch था।
 
-## WebP वास्तव में कैसे काम करता है
+## WebP कैसे काम करता है
 
-WebP में दो fundamentally different internal formats हैं: **लॉसी WebP** (VP8 intra-frame) और **लॉसलेस WebP** (एक अलग codec, VP8 research से ही निकला)।
+WebP में दो internal formats हैं जो मूल रूप से अलग हैं: **लॉसी WebP** (VP8 intra-frame) और **लॉसलेस WebP** (एक अलग codec, VP8 research से ही निकला)।
 
 ### लॉसी WebP: VP8 Intra
 
-लॉसी WebP एक VP8 bitstream को RIFF कंटेनर के अंदर store करता है। एन्कोडिंग pipeline conceptually JPEG जैसी है, लेकिन मुख्य अंतर हैं:
+लॉसी WebP एक VP8 bitstream को RIFF कंटेनर के अंदर store करता है। एन्कोडिंग pipeline, मूल बातों में JPEG जैसी है, लेकिन मुख्य अंतर हैं:
 
 | Stage              | JPEG              | लॉसी WebP                                   |
 | ------------------ | ----------------- | ------------------------------------------- |
@@ -80,9 +80,9 @@ WebP में दो fundamentally different internal formats हैं: **ल�
 | एन्ट्रॉपी कोडिंग   | Huffman           | Binary arithmetic coding                    |
 | Bit depth          | 8-bit             | 8-bit                                       |
 
-**इंट्रा प्रिडिक्शन** सबसे बड़ी जीत है। JPEG हर 8 x 8 block को independently encode करता है। WebP हर 4 x 4 block को उसके पहले से encode किए गए neighbors — top, left, या दोनों — से predict करता है, फिर सिर्फ prediction error encode करता है। Smooth gradients और बड़े flat regions के लिए, error बहुत छोटा होता है, और compression ratio काफी बेहतर हो जाता है।
+**इंट्रा प्रिडिक्शन** सबसे बड़ी जीत है। JPEG हर 8 x 8 block को independently encode करता है। WebP हर 4 x 4 block को उसके पहले से encode किए गए neighbors, top, left, या दोनों, से predict करता है, फिर सिर्फ prediction error encode करता है। Smooth gradients और बड़े flat regions के लिए, error बहुत छोटा होता है, और compression ratio काफी बेहतर हो जाता है।
 
-Arithmetic coder JPEG के Huffman coding से भी ज़्यादा efficient है — typically 5-10% additional savings उसी quality के लिए।
+Arithmetic coder JPEG के Huffman coding से भी ज़्यादा efficient है, typically 5-10% additional savings उसी quality के लिए।
 
 Google के 2010 के अपने बेंचमार्क ने यह दावा किया:
 
@@ -96,24 +96,15 @@ Google के 2010 के अपने बेंचमार्क ने यह
 
 ### लॉसलेस WebP
 
-लॉसलेस WebP एक completely different codec का इस्तेमाल करता है। यह VP8 नहीं है। यह एक custom format है जो मिलाकर काम करता है:
+लॉसलेस WebP एक अलग codec का इस्तेमाल करता है। यह VP8 नहीं है। यह एक custom format है जो predictive coding, color cache, LZ77 back-references, और Huffman + arithmetic hybrid entropy coding को मिलाकर काम करता है।
 
-- **Predictive coding**: प्रति pixel 14 अलग spatial भविष्यवाणी मोड।
-- **Color cache**: हाल ही में देखे गए colors की hash table, जो local repetition का फायदा उठाती है।
-- **LZ77 back-references**: PNG की DEFLATE की तरह, लेकिन 2D spatial-aware matching के साथ।
-- **Huffman + arithmetic hybrid**: एन्ट्रॉपी कोडिंग local statistics के हिसाब से adapt करती है।
+Predictive coding में प्रति pixel 14 अलग spatial भविष्यवाणी मोड होते हैं। Color cache हाल ही में देखे गए colors की hash table है, जो local repetition का फायदा उठाती है। LZ77 back-references PNG की DEFLATE की तरह हैं, लेकिन 2D spatial-aware matching के साथ। Entropy coding local statistics के हिसाब से adapt करती है, Huffman और arithmetic coding का hybrid बनाकर।
 
-Google ने दावा किया कि average में PNG से 26% छोटी फाइलें मिलती हैं। Practice में, savings बहुत vary करती हैं — simple graphics जिनमें बड़े flat regions हैं, उन्हें कम फायदा मिलता है, जबकि fine texture वाले photographs पर 30-40% reduction देखने को मिलता है।
+Google ने दावा किया कि average में PNG से 26% छोटी फाइलें मिलती हैं। असल में, savings बहुत vary करती हैं; simple graphics जिनमें बड़े flat regions हैं, उन्हें कम फायदा मिलता है, जबकि fine texture वाले photographs पर 30-40% reduction देखने को मिलता है।
 
 ### एक्सटेंडेड WebP (VP8X)
 
-**VP8X chunk** WebP को additional features के साथ extend करता है:
-
-- **Alpha channel**: 8-bit alpha अलग से encode होता है, लॉसलेस WebP के entropy coder से compress किया जाता है।
-- **Animation**: कई frames timing metadata के साथ, essentially एक stripped VP8 video।
-- **EXIF metadata**: Camera और geolocation data।
-- **XMP metadata**: Adobe-style processing instructions।
-- **ICC color profile**: Wide-gamut और HDR color management।
+VP8X chunk WebP को कई अतिरिक्त सुविधाएँ देता है। Alpha channel 8-bit alpha को अलग से encode करता है और लॉसलेस WebP के entropy coder से compress किया जाता है। Animation कई frames को timing metadata के साथ रखता है, जो मूल रूप से एक stripped VP8 video है। EXIF metadata में camera और geolocation data होता है। XMP metadata Adobe-style processing instructions रखता है। ICC color profile wide-gamut और HDR color management के लिए इस्तेमाल होता है।
 
 VP8X फाइल VP8X chunk header से शुरू होती है, जिसके बाद flags आते हैं जो बताते हैं कि कौन से extensions मौजूद हैं।
 
@@ -151,7 +142,7 @@ Bytes 28-30: Canvas height - 1 (little-endian uint24)
 
 Canvas dimensions `width - 1` और `height - 1` के रूप में store होती हैं, इसलिए 1200 x 675 image `1199` और `674` store करती है। अधिकतम canvas size 16,777,215 x 16,777,215 pixels है।
 
-### Chunk Types
+### विभिन्न चंक
 
 | FourCC | Content                 | Compression         |
 | ------ | ----------------------- | ------------------- |
@@ -293,7 +284,7 @@ def inspect_webp(path: str) -> WebPInfo:
     return {"valid": False, "type": "unknown"}
 ```
 
-Pillow के साथ higher-level option:
+Pillow का एक उच्च-स्तरीय विकल्प:
 
 ```python
 from PIL import Image
@@ -305,7 +296,7 @@ with Image.open("image.webp") as img:
     print(img.is_animated) # True if animated
 ```
 
-`webp` library के साथ:
+`webp` लाइब्रेरी के साथ:
 
 ```python
 import webp
@@ -453,41 +444,41 @@ file image.webp
 
 ## मजबूत पक्ष
 
-WebP कुछ specific dimensions में technically impressive है:
+WebP कुछ विशिष्ट पहलुओं में technically प्रभावशाली है:
 
-**छोटी फाइलें**: Google के संदर्भ कॉर्पस पर, लॉसी WebP ने average में JPEG से 25-34% छोटी फाइलें दीं उसी SSIM पर। लॉसलेस WebP ने average में PNG से 26% छोटी फाइलें दीं। High-traffic sites के लिए, ये savings सीधे bandwidth costs और faster page loads में बदल जाती हैं।
+**छोटी फाइलें**: Google के संदर्भ कॉर्पस पर, लॉसी WebP ने average में JPEG से 25-34% छोटी फाइलें दीं उसी SSIM पर। लॉसलेस WebP ने average में PNG से 26% छोटी फाइलें दीं। बड़े ट्रैफिक वाली sites के लिए, ये savings सीधे bandwidth costs और faster page loads में बदल जाती हैं।
 
-**Feature consolidation**: एक format ज्यादातर उपयोग के मामलों के लिए JPEG और PNG दोनों की जगह ले लेता है। लॉसी mode photos के लिए, लॉसलेस mode graphics के लिए, alpha channel transparency के लिए, animation short sequences के लिए। एक web developer को एक format जानने की ज़रूरत है, तीन की नहीं।
+**सुविधाओं का एकीकरण**: एक format ज्यादातर उपयोग के मामलों के लिए JPEG और PNG दोनों की जगह ले लेता है। लॉसी mode photos के लिए, लॉसलेस mode graphics के लिए, alpha channel transparency के लिए, animation short sequences के लिए। एक web developer को एक format जानने की ज़रूरत है, तीन की नहीं।
 
-**Browser-native decode**: Chrome, Firefox, Safari, और Edge सभी hardware-accelerated या highly optimized software WebP decoders ship करते हैं। डिकोड गति desktop पर JPEG के बराबर है और mobile पर 10-20% के भीतर।
+**ब्राउज़र-नेटिव डिकोडिंग**: Chrome, Firefox, Safari, और Edge सभी hardware-accelerated या highly optimized software WebP decoders ship करते हैं। डिकोड गति desktop पर JPEG के बराबर है और mobile पर 10-20% के भीतर।
 
 **प्रोग्रेसिव डिकोडिंग**: WebP incremental display support करता है जैसे ही data आता है, JPEG के progressive mode की तरह। Slow connections के लिए, file के ~30% data मिलने पर ही एक recognizable image दिखाई देती है।
 
-**Animation**: Animated WebP फाइलें typically animated GIFs से 60-80% छोटी होती हैं equivalent visual quality पर, हर frame के लिए full 24-bit color और 8-bit alpha के साथ।
+**ऐनिमेशन**: Animated WebP फाइलें typically animated GIFs से 60-80% छोटी होती हैं equivalent visual quality पर, हर frame के लिए full 24-bit color और 8-bit alpha के साथ।
 
 ## कमजोर पक्ष
 
-WebP की problems technical नहीं हैं। ये ecological हैं।
+WebP की समस्याएँ technical नहीं हैं। ये ecosystem की हैं।
 
-**एन्कोड गति**: 2010 में, WebP encoding लगभग libjpeg से 8x slower था। यह gap कम हुआ है — 2026 में libwebp libjpeg-turbo से लगभग 2-3x slower है — लेकिन यह अभी भी batch workflows के लिए matter करता है। 1,000 images export करने वाला photographer noticeably ज़्यादा इंतज़ार करेगा।
+**एन्कोड गति**: 2010 में, WebP encoding लगभग libjpeg से 8x slower था। यह gap कम हुआ है; 2026 में libwebp libjpeg-turbo से लगभग 2-3x slower है, लेकिन यह अभी भी batch workflows के लिए matter करता है। 1,000 images export करने वाला photographer noticeably ज़्यादा इंतज़ार करेगा।
 
 **कोई 16-bit या HDR support नहीं**: WebP strictly 8-bit per channel है। Wide-gamut photography, medical imaging, या HDR content के लिए WebP unusable है। HEIC, AVIF, और JPEG XL सभी higher bit depths support करते हैं।
 
 **कोई लॉसलेस JPEG recompression नहीं**: JPEG XL किसी मौजूदा JPEG को लेकर उसे लॉसलेस रूप से recompress कर सकता है ~20% savings के लिए। WebP नहीं कर सकता। JPEG को WebP में convert करने के लिए full re-encoding चाहिए, जो generation loss introduce करती है।
 
-**Tooling gaps**: Photoshop ने native WebP support 2022 तक नहीं दिया। ImageMagick का WebP support libwebp plugin compilation चाहता था, जो कई distributions ने default में छोड़ दिया। कई content management systems अभी भी default में JPEG/PNG generate करती हैं।
+**टूलिंग में कमी**: Photoshop ने native WebP support 2022 तक नहीं दिया। ImageMagick का WebP support libwebp plugin compilation चाहता था, जो कई distributions ने default में छोड़ दिया। कई content management systems अभी भी default में JPEG/PNG generate करती हैं।
 
 **VP8 patent cloud**: Google ने VP8 patent indemnification promise के साथ release किया, लेकिन codec का patent landscape कभी भी PNG या JPEG जितना clean नहीं रहा। कुछ organizations ने WebP को इसलिए avoid किया क्योंकि वे Google के legal shield पर court में टिके रहने का भरोसा नहीं करते थे।
 
-## "घटिया" फॉर्मेट क्यों जीता
+## JPEG अब भी क्यों हावी है
 
-JPEG चौंतीस साल का है। इसमें कोई transparency नहीं, कोई animation नहीं, कोई लॉसलेस mode नहीं, और quality 75 पर visible artifacts हैं। WebP लगभग हर metric पर इसे हराता है। फिर भी 2025 Web Almanac JPEG को लगभग **46%** web images में रखता है, WebP के **19%** के मुकाबले।
+JPEG चौंतीस साल का है। इसमें कोई transparency नहीं, कोई animation नहीं, कोई लॉसलेस mode नहीं, और quality 75 पर visible artifacts हैं। WebP लगभग हर पहलू में इसे हराता है। फिर भी 2025 Web Almanac JPEG को लगभग **46%** web images में रखता है, WebP के **19%** के मुकाबले।
 
-Reason technical नहीं है। यह **नेटवर्क प्रभाव और स्विचिंग लागत** है।
+कारण technical नहीं है। यह network effects और switching costs की वजह से है।
 
 JPEG image formats का QWERTY है। हर camera default में JPEG save करता है। हर phone native तरीके से JPEG display करता है। हर printer JPEG accept करता है। हर social network, CMS, CDN, और email client JPEG को बिना plugins, codecs, या conversion के handle करता है। Format इतना universal है कि ज़्यादातर users के लिए "image" और "JPEG" functionally synonymous हैं।
 
-WebP का स्वीकृति curve कहानी बताता है:
+WebP की स्वीकृति का समयरेखा यह कहानी बताता है:
 
 | Year | Milestone                                   |
 | ---- | ------------------------------------------- |
@@ -501,19 +492,19 @@ WebP का स्वीकृति curve कहानी बताता ह�
 | 2022 | Photoshop adds native WebP export           |
 | 2025 | WebP at 19% of web images per Web Almanac   |
 
-Chrome ने WebP को aggressively push किया क्योंकि Google browser और format दोनों control करता था। Facebook ने अपनाया क्योंकि इससे petabytes की bandwidth बचती थी। लेकिन web का लॉन्ग टेल — WordPress blogs, छोटी e-commerce sites, enterprise CMS deployments, email newsletters — धीरे-धीरे या बिल्कुल नहीं बढ़ा।
+Chrome ने WebP को aggressively push किया क्योंकि Google browser और format दोनों control करता था। Facebook ने अपनाया क्योंकि इससे petabytes की bandwidth बचती थी। लेकिन web का लॉन्ग टेल, WordPress blogs, छोटी e-commerce sites, enterprise CMS deployments, email newsletters, धीरे-धीरे या बिल्कुल नहीं बढ़ा।
 
 **Apple का ecosystem** critical failure point था। iPhones default में HEIC save करती हैं, WebP नहीं। macOS Preview ने WebP support macOS 11 Big Sur (2020) तक नहीं दिया। iOS share sheet ने WebP export offer नहीं किया। Photographers, designers, और social media creators जो primarily Apple devices पर काम करते थे, उनके लिए WebP invisible था।
 
-इस बीच, AVIF 2019 में आया, WebP से better compression और Alliance for Open Media से royalty-free licensing के साथ। Chrome, Firefox, और Safari सभी AVIF ship करते हैं। Cloudflare और Cloudinary AVIF automatically serve करते हैं। WebP एक stepping stone बन गया — JPEG से better, लेकिन अगले generation द्वारा already leapfrogged।
+इस बीच, AVIF 2019 में आया, WebP से better compression और Alliance for Open Media से royalty-free licensing के साथ। Chrome, Firefox, और Safari सभी AVIF ship करते हैं। Cloudflare और Cloudinary AVIF automatically serve करते हैं। WebP एक stepping stone बन गया, JPEG से better, लेकिन अगले generation द्वारा already leapfrogged।
 
 ## WebP आज कहाँ खड़ा है
 
-WebP कोई failure नहीं है। यह एक **partial success** है।
+WebP कोई असफलता नहीं है, लेकिन इसकी सफलता आंशिक रही है।
 
 2026 में नए projects बना रहे web developers के लिए, WebP transparency या animation चाहने वाली images के लिए pragmatic default है। यह लॉसलेस graphics के लिए PNG से छोटा है और photographs के लिए JPEG से छोटा है। Browser support universal है। Encode tooling mature है।
 
-लेकिन WebP ने JPEG को replace नहीं किया। उसके साथ एक niche carve out की — वही niche जो PNG पहले से रखती थी, बस छोटी फाइलों के साथ। "One format for all images" का vision materialize नहीं हुआ।
+लेकिन WebP ने JPEG को replace नहीं किया। उसके साथ एक niche carve out की, वही niche जो PNG पहले से रखती थी, बस छोटी फाइलों के साथ। "One format for all images" का vision materialize नहीं हुआ।
 
 2026 की practical reality:
 
@@ -528,16 +519,16 @@ WebP कोई failure नहीं है। यह एक **partial success** 
 | Wide-gamut / HDR       | AVIF or JPEG XL | 10+ bit depth, ICC/ICC v4 support                |
 | Print workflows        | TIFF or JPEG XL | CMYK, 16-bit, लॉसलेस JPEG recompression          |
 
-WebP की real legacy यह proof है कि web **can** adopt new image formats जब कोई major browser vendor काफी ज़ोर से push करे। इसने AVIF के लिए रास्ता बनाया। इसने Apple को मजबूर किया कि वह non-JPEG/PNG formats को native support दे। इसने दिखाया कि transparency और animation एक single कंटेनर में belong करते हैं।
+WebP की असली विरासत यह साबित करना है कि web नए image formats अपना सकता है जब कोई major browser vendor काफी ज़ोर से push करे। इसने AVIF के लिए रास्ता बनाया, Apple को मजबूर किया कि वह non-JPEG/PNG formats को native support दे, और यह दिखाया कि transparency और animation एक ही कंटेनर में रह सकते हैं।
 
-लेकिन इसने यह भी proof किया कि **technical superiority enough नहीं है**। Ubiquity, inertia, और ecosystem alignment compression ratios से ज़्यादा matter करते हैं। JPEG WebP से outlive करेगा, क्योंकि यह better है इसलिए नहीं, बल्कि इसलिए क्योंकि यह पहले से हर जगह है।
+लेकिन इसने यह भी साबित किया कि केवल technical बेहतरी काफी नहीं है। Ubiquity, inertia, और ecosystem alignment compression ratios से ज़्यादा मायने रखते हैं। JPEG WebP से ज़्यादा दिन तक चलेगा, इसलिए नहीं कि यह बेहतर है, बल्कि इसलिए कि यह पहले से हर जगह है।
 
-## निष्कर्ष
+## अंतिम विचार
 
-WebP को एक वीडियो कोडेक से बनाया गया था ताकि एक bandwidth problem solve हो सके। इसने वो problem solve किया — Google के लिए, Facebook के लिए, किसी भी site के लिए जो अपनी image pipeline convert करने को तैयार थी। Compression real है, features useful हैं, और browser support complete है।
+WebP को एक वीडियो कोडेक से बनाया गया था ताकि एक bandwidth problem solve हो सके। इसने वो problem solve किया, Google के लिए, Facebook के लिए, किसी भी site के लिए जो अपनी image pipeline convert करने को तैयार थी। Compression real है, features useful हैं, और browser support complete है।
 
 लेकिन web format इसलिए नहीं बदलता क्योंकि कोई white paper कहता है कि नया वाला 25% छोटा है। यह तब बदलता है जब नया format **पुराने से इस्तेमाल करना आसान हो**, या जब पुराना format इतनी बुरी तरह fail करे कि migration अनिवार्य हो जाए। JPEG इतनी बुरी तरह fail नहीं किया। WebP इतना आसान नहीं था। और जब WebP आसान बना, तब तक AVIF पहले से ही आ चुका था, spec sheet पर एक बड़ा number लेकर।
 
-WebP image formats का Betamax है — technically solid, well-supported, और ultimately कुछ ऐसे द्वारा overtaken जो थोड़ा बाद में आया, better marketing और broader backing के साथ। यह disappear नहीं होगा। यह JPEG, PNG, AVIF, और जो कुछ आएगा उसके साथ coexist करेगा, वही role निभाते हुए जो आज PNG निभाती है: safe, capable fallback जो हर जगह काम करता है।
+WebP image formats का Betamax है, technically ठोस, broadly supported, और आखिर में उस चीज़ से पीछे रह गया जो थोड़ी देर में आई, बेहतर marketing और व्यापक समर्थन के साथ। यह गायब नहीं होगा। यह JPEG, PNG, AVIF, और भविष्य के किसी भी फॉर्मेट के साथ coexist करेगा, वही role निभाते हुए जो आज PNG निभाती है: safe, capable fallback जो हर जगह काम करता है।
 
-अगर आपके पास PNG files हैं जिन्हें web के लिए छोटा footprint चाहिए, [PNG to WebP](/tools/png-to-webp) उन्हें locally browser में convert करता है — कोई upload नहीं, कोई server processing नहीं। उन JPEGs के लिए जिन्हें transparency या animation चाहिए, [JPG to WebP](/tools/jpg-to-webp) quality control के साथ conversion handle करता है। और जब आपको universal fallback चाहिए, [WebP to PNG](/tools/webp-to-png) और [WebP to JPG](/tools/webp-to-jpg) WebP files को वापस ऐसे formats में लाते हैं जो हर viewer में खुलते हैं।
+अगर आपके पास PNG files हैं जिन्हें web के लिए छोटा footprint चाहिए, [PNG to WebP](/tools/png-to-webp) उन्हें locally browser में convert करता है, कोई upload नहीं, कोई server processing नहीं। उन JPEGs के लिए जिन्हें transparency या animation चाहिए, [JPG to WebP](/tools/jpg-to-webp) quality control के साथ conversion handle करता है। और जब आपको universal fallback चाहिए, [WebP to PNG](/tools/webp-to-png) और [WebP to JPG](/tools/webp-to-jpg) WebP files को वापस ऐसे formats में लाते हैं जो हर viewer में खुलते हैं।

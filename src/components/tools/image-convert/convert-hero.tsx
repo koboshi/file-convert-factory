@@ -20,6 +20,7 @@ import {
   ImagePlus,
   FolderOpen,
   Check,
+  FileText,
 } from "lucide-react"
 import {
   useHeicConverter,
@@ -31,6 +32,8 @@ import {
   useJpgConverter,
   type JpgOutputFormat,
 } from "@/hooks/use-jpg-converter"
+import { usePdfConverter } from "@/hooks/use-pdf-converter"
+import { type PdfOutputFormat } from "@/lib/pdf-utils"
 import { getFilesFromDataTransferItems } from "@/lib/heic-utils"
 
 export type AccentColor =
@@ -40,6 +43,19 @@ export type AccentColor =
   | "blue"
   | "rose"
   | "violet"
+  | "teal"
+  | "fuchsia"
+  | "indigo"
+  | "orange"
+  | "lime"
+  | "sky"
+  | "red"
+  | "yellow"
+  | "purple"
+  | "pink"
+  | "coral"
+  | "mint"
+  | "lavender"
 
 export interface ConvertHeroConfig {
   tNamespace: string
@@ -47,8 +63,10 @@ export interface ConvertHeroConfig {
   accentColor: AccentColor
   showQualitySlider: boolean
   accept?: Record<string, string[]>
-  converterType?: "heic" | "jpg"
+  converterType?: "heic" | "jpg" | "pdf"
   icoSizes?: number[]
+  backgroundColor?: string
+  downloadPrefix?: string
 }
 
 const ACCENT_MAP: Record<
@@ -123,6 +141,136 @@ const ACCENT_MAP: Record<
     text300: "text-violet-300",
     rgb: "167 139 250",
     shadow: "rgba(139_92_246_0.06)",
+  },
+  teal: {
+    dot: "bg-teal-400",
+    bg500_10: "bg-teal-500/10",
+    bg500_5: "bg-teal-500/5",
+    border500_40: "border-teal-500/40",
+    text400: "text-teal-400",
+    text300: "text-teal-300",
+    rgb: "45 212 191",
+    shadow: "rgba(20_184_166_0.06)",
+  },
+  fuchsia: {
+    dot: "bg-fuchsia-400",
+    bg500_10: "bg-fuchsia-500/10",
+    bg500_5: "bg-fuchsia-500/5",
+    border500_40: "border-fuchsia-500/40",
+    text400: "text-fuchsia-400",
+    text300: "text-fuchsia-300",
+    rgb: "232 121 249",
+    shadow: "rgba(217_70_239_0.06)",
+  },
+  indigo: {
+    dot: "bg-indigo-400",
+    bg500_10: "bg-indigo-500/10",
+    bg500_5: "bg-indigo-500/5",
+    border500_40: "border-indigo-500/40",
+    text400: "text-indigo-400",
+    text300: "text-indigo-300",
+    rgb: "129 140 248",
+    shadow: "rgba(99_102_241_0.06)",
+  },
+  orange: {
+    dot: "bg-orange-400",
+    bg500_10: "bg-orange-500/10",
+    bg500_5: "bg-orange-500/5",
+    border500_40: "border-orange-500/40",
+    text400: "text-orange-400",
+    text300: "text-orange-300",
+    rgb: "251 146 60",
+    shadow: "rgba(249_115_22_0.06)",
+  },
+  lime: {
+    dot: "bg-lime-400",
+    bg500_10: "bg-lime-500/10",
+    bg500_5: "bg-lime-500/5",
+    border500_40: "border-lime-500/40",
+    text400: "text-lime-400",
+    text300: "text-lime-300",
+    rgb: "163 230 53",
+    shadow: "rgba(132_204_22_0.06)",
+  },
+  sky: {
+    dot: "bg-sky-400",
+    bg500_10: "bg-sky-500/10",
+    bg500_5: "bg-sky-500/5",
+    border500_40: "border-sky-500/40",
+    text400: "text-sky-400",
+    text300: "text-sky-300",
+    rgb: "56 189 248",
+    shadow: "rgba(14_165_233_0.06)",
+  },
+  red: {
+    dot: "bg-red-400",
+    bg500_10: "bg-red-500/10",
+    bg500_5: "bg-red-500/5",
+    border500_40: "border-red-500/40",
+    text400: "text-red-400",
+    text300: "text-red-300",
+    rgb: "248 113 113",
+    shadow: "rgba(239_68_68_0.06)",
+  },
+  yellow: {
+    dot: "bg-yellow-400",
+    bg500_10: "bg-yellow-500/10",
+    bg500_5: "bg-yellow-500/5",
+    border500_40: "border-yellow-500/40",
+    text400: "text-yellow-400",
+    text300: "text-yellow-300",
+    rgb: "250 204 21",
+    shadow: "rgba(234_179_8_0.06)",
+  },
+  purple: {
+    dot: "bg-purple-400",
+    bg500_10: "bg-purple-500/10",
+    bg500_5: "bg-purple-500/5",
+    border500_40: "border-purple-500/40",
+    text400: "text-purple-400",
+    text300: "text-purple-300",
+    rgb: "192 132 252",
+    shadow: "rgba(168_85_247_0.06)",
+  },
+  pink: {
+    dot: "bg-pink-400",
+    bg500_10: "bg-pink-500/10",
+    bg500_5: "bg-pink-500/5",
+    border500_40: "border-pink-500/40",
+    text400: "text-pink-400",
+    text300: "text-pink-300",
+    rgb: "244 114 182",
+    shadow: "rgba(236_72_153_0.06)",
+  },
+  coral: {
+    dot: "bg-coral-400",
+    bg500_10: "bg-coral-500/10",
+    bg500_5: "bg-coral-500/5",
+    border500_40: "border-coral-500/40",
+    text400: "text-coral-400",
+    text300: "text-coral-300",
+    rgb: "251 138 128",
+    shadow: "rgba(249_112_102_0.06)",
+  },
+  mint: {
+    dot: "bg-mint-400",
+    bg500_10: "bg-mint-500/10",
+    bg500_5: "bg-mint-500/5",
+    border500_40: "border-mint-500/40",
+    text400: "text-mint-400",
+    text300: "text-mint-300",
+    rgb: "74 222 128",
+    shadow: "rgba(34_197_94_0.06)",
+  },
+  lavender: {
+    dot: "bg-lavender-400",
+    bg500_10: "bg-lavender-500/10",
+    bg500_5: "bg-lavender-500/5",
+    border500_40: "border-lavender-500/40",
+    text400: "text-lavender-400",
+    text300: "text-lavender-300",
+    rgb: "192 132 252",
+    shadow: "rgba(168_85_247_0.06)",
   },
 }
 
@@ -320,6 +468,8 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
     accept,
     converterType,
     icoSizes: configIcoSizes,
+    backgroundColor,
+    downloadPrefix,
   } = config
   const t = useTranslations(tNamespace)
 
@@ -328,9 +478,19 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
   })
   const jpgConverter = useJpgConverter(outputFormat as JpgOutputFormat, {
     defaultErrorMessage: t("error.conversionFailed"),
+    backgroundColor,
+    downloadPrefix,
+  })
+  const pdfConverter = usePdfConverter(outputFormat as PdfOutputFormat, {
+    defaultErrorMessage: t("error.conversionFailed"),
+    downloadPrefix,
   })
   const converter =
-    (converterType ?? "heic") === "heic" ? heicConverter : jpgConverter
+    converterType === "jpg"
+      ? jpgConverter
+      : converterType === "pdf"
+        ? pdfConverter
+        : heicConverter
 
   const {
     files,
@@ -352,7 +512,8 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
     icoSizes,
     setIcoSizes,
   } = converter as ReturnType<typeof useHeicConverter> &
-    ReturnType<typeof useJpgConverter>
+    ReturnType<typeof useJpgConverter> &
+    ReturnType<typeof usePdfConverter>
 
   const [showClearAllModal, setShowClearAllModal] = useState(false)
   const [noHeicNotice, setNoHeicNotice] = useState(false)
@@ -510,9 +671,13 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
             <span
               className={`flex items-center justify-center w-6 h-6 rounded-md ${color.bg500_10}`}
             >
-              <ImagePlus className={`w-3.5 h-3.5 ${color.text400}`} />
+              {converterType === "pdf" ? (
+                <FileText className={`w-3.5 h-3.5 ${color.text400}`} />
+              ) : (
+                <ImagePlus className={`w-3.5 h-3.5 ${color.text400}`} />
+              )}
             </span>
-            {t("chooseImages")}
+            {converterType === "pdf" ? t("chooseFiles") : t("chooseImages")}
           </ToolButton>
           <ToolButton variant="action" onPress={handleChooseFolder}>
             <span className="flex items-center justify-center w-6 h-6 rounded-md bg-sky-500/10">
@@ -812,7 +977,9 @@ export default function ConvertHero({ config }: { config: ConvertHeroConfig }) {
             className={`flex items-center gap-2 px-4 py-3 rounded-xl ${color.bg500_10} border ${color.border500_40}`}
           >
             <AlertCircle className={`w-4 h-4 ${color.text400} flex-shrink-0`} />
-            <p className={`text-sm ${color.text300}`}>{t("noHeicFound")}</p>
+            <p className={`text-sm ${color.text300}`}>
+              {converterType === "pdf" ? t("noPdfFound") : t("noHeicFound")}
+            </p>
           </motion.div>
         )}
       </AnimatePresence>

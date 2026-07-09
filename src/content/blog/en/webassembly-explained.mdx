@@ -1,0 +1,114 @@
+---
+title: "WebAssembly explained: what it fixes and where it falls short"
+description: "A technical look at WebAssembly — what it is, why the browser needed it, where it helps, and where it does not."
+summary: "WebAssembly is not a replacement for JavaScript. It is a compact binary instruction format that lets browsers run code compiled from C, C++, Rust, and other languages at near-native speed. This post covers the limitations of pure web apps, what WebAssembly solves, its trade-offs, common use cases, and why client-side HEIC conversion depends on it."
+date: "2026-06-16"
+category: "deep-dives"
+tags: ["webassembly", "wasm", "performance", "browser", "heic-to", "deep-dives"]
+featured: false
+coverImage: "https://img.file-convert-factory.org/blog/webassembly-explained.jpg"
+author:
+  name: "koboshi"
+  title: "Co-founder"
+  avatar: "/blog/authors/default-avatar.png"
+---
+
+Drop a HEIC photo into a browser converter. The file is a container holding HEVC-encoded image data — the same H.265 compression used for 4K video. Your browser has no built-in HEVC decoder, and writing one from scratch in JavaScript would be slow, fragile, and enormous. The decoder you actually need is libheif, a C++ library maintained by strukturag. WebAssembly is what lets that C++ decoder run inside the browser tab.
+
+That one example captures the whole idea. WebAssembly is not a new programming language and it is not a JavaScript replacement. It is a portable binary instruction format and a sandboxed execution environment that runs inside the browser alongside JavaScript.
+
+## What WebAssembly actually is
+
+WebAssembly (Wasm) is a W3C standard. It defines a compact, binary instruction format and a stack-based virtual machine. You do not usually write Wasm by hand; you compile to it from C, C++, Rust, Go, Zig, C#, or a growing list of other languages. The result is a `.wasm` module that the browser downloads, validates, and executes inside a memory-safe sandbox.
+
+All major browsers have supported WebAssembly since 2017. The module format is designed to be:
+
+- **Compact**: binary, so it parses faster than equivalent JavaScript source.
+- **Fast**: ahead-of-time compiled to machine code by the browser.
+- **Safe**: each module gets an isolated linear memory with bounds checks.
+- **Language-agnostic**: any language that can target the Wasm instruction set can run on the web.
+
+## The limits of the traditional web
+
+JavaScript is a good language for user interfaces, network requests, and glue code. It is dynamically typed, garbage-collected, and JIT-compiled. Those properties make it flexible, but they also make it unpredictable for heavy compute.
+
+A garbage collection pause can freeze a UI thread in the middle of an animation. JIT warm-up means the same code can run at different speeds at different moments. For numeric or bitwise work — image decoding, video encoding, cryptography, physics simulation, large matrix operations — JavaScript is often an order of magnitude slower than the same logic compiled from C or Rust.
+
+The other limitation is ecosystem lock-in. Decades of image, audio, video, and scientific libraries are written in C and C++. Rewriting them in JavaScript is not a realistic way to bring that capability to the web.
+
+## Why WebAssembly exists
+
+Wasm was created to solve two problems at once:
+
+1. **Run existing native code in the browser** without rewriting it in JavaScript.
+2. **Give web apps a predictable, high-performance execution layer** for the parts JavaScript was never designed for.
+
+It is explicitly a companion to JavaScript, not a successor. The DOM, network stack, and most APIs are still owned by JavaScript. Wasm handles the isolated compute; JavaScript handles the orchestration.
+
+## What WebAssembly solves
+
+- **CPU-bound workloads**: decoding images, transcoding video, running physics, encrypting data.
+- **Predictable performance**: no garbage collector, no JIT warm-up curve.
+- **Code reuse**: bring battle-tested libraries like libheif, FFmpeg, SQLite, and OpenCV to the browser.
+- **Privacy**: sensitive data can be processed locally instead of uploaded to a server.
+- **Offline execution**: once the `.wasm` module is downloaded, it runs without a network round-trip.
+
+## Pros and cons
+
+| Aspect      | Advantage                                            | Limitation                                                      |
+| ----------- | ---------------------------------------------------- | --------------------------------------------------------------- |
+| Performance | Near-native speed for numeric and memory-bound tasks | Not faster than native; still bounded by browser and device     |
+| Portability | One module runs on any browser and OS                | Requires a JavaScript host for DOM and most browser APIs        |
+| Security    | Sandboxed linear memory with bounds checks           | Vulnerable to Spectre-style side channels like any browser code |
+| Ecosystem   | Reuses existing C/C++/Rust codebases                 | Interop with JavaScript adds complexity and overhead            |
+| Startup     | Binary parses quickly                                | Module download and instantiation can be large on first load    |
+
+Wasm makes the browser capable of work it could not do before, but it does not remove the constraints of running on a user's device.
+
+## Common use cases
+
+WebAssembly has become the default answer when a web app needs to do heavy lifting locally:
+
+- **Image and video editing**: Figma, Photopea, and similar tools use Wasm for rendering and effects.
+- **Video transcoding**: FFmpeg.wasm runs FFmpeg inside the browser for format conversion.
+- **Optical character recognition**: Tesseract.js ports the Tesseract OCR engine to Wasm.
+- **Gaming**: Unity, Godot, and Unreal Engine can export to Wasm for browser-based games.
+- **Data analysis**: Pyodide brings Python and scientific packages; sql.js runs SQLite in the browser.
+- **Machine learning inference**: ONNX Runtime Web uses a Wasm backend for CPU inference.
+- **CAD and 3D viewers**: complex geometry kernels that were previously desktop-only.
+- **Cryptography**: hashing, encryption, and zero-knowledge proofs executed client-side.
+
+## Common WebAssembly-based libraries
+
+| Library              | Origin                       | What it does                                                                |
+| -------------------- | ---------------------------- | --------------------------------------------------------------------------- |
+| **heic-to**          | libheif via Emscripten       | Decode HEIC/HEIF images and convert to JPEG, PNG, or bitmap in the browser. |
+| **FFmpeg.wasm**      | FFmpeg via Emscripten        | Audio/video transcoding, remuxing, and filtering entirely client-side.      |
+| **Tesseract.js**     | Tesseract OCR via Emscripten | Recognize text from images in the browser.                                  |
+| **sql.js**           | SQLite via Emscripten        | Run a full SQLite database engine in the browser using an in-memory file.   |
+| **Pyodide**          | CPython via Emscripten       | Run Python and packages like NumPy, Pandas, and SciPy without a backend.    |
+| **ONNX Runtime Web** | ONNX Runtime via Emscripten  | Execute ONNX machine-learning models on CPU (Wasm) or GPU (WebGL/WebGPU).   |
+
+The pattern behind every entry is the same: compile a mature native project to Wasm and wrap it with a JavaScript API. That is what WebAssembly is for in practice.
+
+## Why online HEIC to JPG/PNG/WebP needs WebAssembly
+
+HEIC is a container, not a codec. The actual image data is encoded with HEVC, which is computationally expensive and patent-encumbered. No browser ships a native HEVC decoder that web pages can use. Server-side conversion is the obvious fallback, but it requires uploading the user's photos.
+
+The alternative is to ship libheif — the same decoder used by desktop tools — compiled to WebAssembly. When you use our [HEIC to JPG converter](/tools/heic-to-jpg), the decoding happens in your browser:
+
+1. The file is validated by reading the `ftyp` box signature.
+2. The libheif Wasm module decodes the HEVC bitstream locally.
+3. The decoded bitmap is written to a canvas and exported as JPEG.
+
+The same module powers [HEIC to PNG](/tools/heic-to-png) for lossless output with transparency and [HEIC to WebP](/tools/heic-to-webp) for web-optimized sizes. No upload, no server processing, and no third party sees the image.
+
+That workflow only works because WebAssembly can run a real image decoder. JavaScript alone cannot parse HEVC in reasonable time; a server upload would defeat the privacy promise. Wasm is what makes it possible.
+
+## The future of WebAssembly
+
+Wasm is moving beyond the browser. The WebAssembly System Interface (WASI) defines a portable system interface that lets Wasm modules run on servers, edge workers, and IoT devices. Runtimes like Wasmtime, Wasmer, and WasmEdge are already deployed in production outside the browser.
+
+The Component Model proposal will let Wasm modules expose typed interfaces and compose like libraries, making it easier to plug a Rust module into a Python host or a Go service. WebAssembly GC adds better support for managed languages such as Java and Kotlin. None of this is about replacing JavaScript in the browser — it is about making Wasm a universal, lightweight runtime target.
+
+The same trend is visible inside the browser: more native capabilities moved client-side, more privacy-preserving tools, and more libraries that were once desktop-only running in a tab. Users rarely notice WebAssembly directly, but it is what makes demanding workloads runnable in a browser.

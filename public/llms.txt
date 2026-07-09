@@ -1,25 +1,60 @@
 # File Convert Factory
 
-> Free Online Image Converter — 100% client-side, no uploads, no sign-up. Supports HEIC, JPG, PNG, WebP, and ICO formats.
+> Free online image converter — 100% client-side, no uploads, no sign-up. Convert HEIC, JPG, PNG, WebP, and ICO directly in your browser. Also includes a free Text Repeater.
 
-## Core Pages
+File Convert Factory is a browser-based file conversion suite. All image processing runs locally via WebAssembly (for HEIC) or the HTML5 Canvas API (for JPG, PNG, WebP, and ICO). Files never leave the device. The site is built with Next.js 15, React 19, and next-intl, and supports 12 locales.
 
-- [Homepage](https://file-convert-factory.org/en/): Free batch image converter. Convert HEIC, JPG, PNG, WebP, and ICO directly in the browser.
-- [HEIC to JPG](https://file-convert-factory.org/en/tools/heic-to-jpg): Convert iPhone HEIC photos to universally compatible JPG. Adjustable quality, batch processing.
-- [HEIC to PNG](https://file-convert-factory.org/en/tools/heic-to-png): Convert HEIC to lossless PNG with transparency support. Ideal for design and editing workflows.
-- [HEIC to WebP](https://file-convert-factory.org/en/tools/heic-to-webp): Convert HEIC to modern WebP format. 25–35% smaller files than JPG at equal quality.
-- [JPG to PNG](https://file-convert-factory.org/en/tools/jpg-to-png): Convert JPG photos to lossless PNG. Adds transparency support, preserves exact colors. Useful for design work and archival.
-- [JPG to WebP](https://file-convert-factory.org/en/tools/jpg-to-webp): Convert JPG to WebP for smaller file sizes on websites and apps. Maintains visual quality while reducing bandwidth.
-- [JPG to ICO](https://file-convert-factory.org/en/tools/jpg-to-ico): Convert JPG images to Windows ICO icon files. Generates multiple sizes (16×16 to 256×256) for favicons and application icons.
+## Core Tools
+
+- [Batch HEIC to JPG](https://file-convert-factory.org/en/tools/heic-to-jpg): Convert HEIC format to JPG format
+- [Batch HEIC to PNG](https://file-convert-factory.org/en/tools/heic-to-png): Convert HEIC format to PNG format
+- [Batch HEIC to WebP](https://file-convert-factory.org/en/tools/heic-to-webp): Convert HEIC format to WebP format
+- [Batch JPG to PNG](https://file-convert-factory.org/en/tools/jpg-to-png): Convert JPG to transparent PNG in your browser
+- [Batch JPG to WebP](https://file-convert-factory.org/en/tools/jpg-to-webp): Convert JPG to smaller WebP for the web
+- [Batch JPG to ICO](https://file-convert-factory.org/en/tools/jpg-to-ico): Convert JPG to Windows ICO favicon icons
+- [Batch WebP to PNG](https://file-convert-factory.org/en/tools/webp-to-png): Convert WebP to transparent PNG in your browser
+- [Batch WebP to JPG](https://file-convert-factory.org/en/tools/webp-to-jpg): Convert WebP to JPG with adjustable quality
+- [Batch WebP to ICO](https://file-convert-factory.org/en/tools/webp-to-ico): Convert WebP to Windows ICO favicon icons
+- [Batch PNG to JPG](https://file-convert-factory.org/en/tools/png-to-jpg): Convert PNG to JPG with adjustable quality
+- [Batch PNG to WebP](https://file-convert-factory.org/en/tools/png-to-webp): Convert PNG to smaller WebP for the web
+- [Batch PNG to ICO](https://file-convert-factory.org/en/tools/png-to-ico): Convert PNG to Windows ICO favicon icons
+- [Batch BMP to JPG](https://file-convert-factory.org/en/tools/bmp-to-jpg): Convert BMP images to smaller JPG files in your browser
+- [Batch BMP to PNG](https://file-convert-factory.org/en/tools/bmp-to-png): Convert BMP images to lossless PNG in your browser
+- [Batch BMP to WebP](https://file-convert-factory.org/en/tools/bmp-to-webp): Convert BMP images to smaller WebP files in your browser
+- [Batch BMP to ICO](https://file-convert-factory.org/en/tools/bmp-to-ico): Convert BMP images to Windows ICO icons in your browser
 - [Text Repeater](https://file-convert-factory.org/en/tools/text-repeater): Free online text repeater. Repeat text, emojis & symbols with custom separators up to 10,000×. No signup.
-- [Blog](https://file-convert-factory.org/en/blog): Technical deep dives into image formats, file signatures, compression algorithms, and conversion best practices.
-- [Privacy Policy](https://file-convert-factory.org/en/privacy): All image processing happens locally in the browser. No uploads, no server access, no data collection.
+- [Batch PDF to JPG](https://file-convert-factory.org/en/tools/pdf-to-jpg): Convert PDF pages to JPG images in your browser
+- [Batch PDF to PNG](https://file-convert-factory.org/en/tools/pdf-to-png): Convert PDF pages to PNG images in your browser
+- [Batch PDF to WebP](https://file-convert-factory.org/en/tools/pdf-to-webp): Convert PDF pages to WebP images in your browser
+- [Batch PDF to Markdown](https://file-convert-factory.org/en/tools/pdf-to-markdown): Convert PDFs to editable Markdown in your browser
+- [Batch Markdown to PDF](https://file-convert-factory.org/en/tools/markdown-to-pdf): Convert Markdown files to PDF documents in your browser
+
+## Blog
+
+- [The birth of Markdown: why plain text won the web](https://file-convert-factory.org/en/blog/birth-of-markdown): Markdown started as a writing shortcut for web publishers. Two decades later it powers GitHub READMEs, static sites, note-taking apps, and most LLM outputs. This post traces its origins, compares it with HTML and rich document formats, weighs its real trade-offs, and looks at the tools and libraries that keep it alive across platforms and programming languages.
+- [Markdown cheatsheet: a fast, practical tutorial](https://file-convert-factory.org/en/blog/markdown-cheatsheet): Markdown looks simple until you need a table, a footnote, or a strikethrough that renders the same everywhere. This post covers the core syntax, the main standards, practical examples, advanced tricks, and a printable cheatsheet. It also points to the browser-based Markdown to PDF and PDF to Markdown converters when you need to move between formats.
+- [How to convert PDF pages to images: a practical guide](https://file-convert-factory.org/en/blog/convert-pdf-to-images): PDF pages don't always fit where you need them. This guide covers when to convert PDF to images, the trade-offs of each approach, native OS methods, and code examples in five languages.
+- [A short history of PDF: why the document format won](https://file-convert-factory.org/en/blog/history-of-pdf): PDF solved a simple problem: a document should look the same on every device. This post traces the format from John Warnock's 1991 Camelot Project to ISO 32000, explains why it beat rival formats, and covers the strengths, weaknesses, and future of the Portable Document Format.
+- [How to convert BMP to JPG, PNG, and WebP: a practical guide](https://file-convert-factory.org/en/blog/bmp-conversion-guide): BMP is easy to read but bulky to store. This guide covers native OS tools, command-line workflows, and code examples in five languages for converting BMP to JPG, PNG, or WebP.
+- [BMP format explained: Windows' simplest image format](https://file-convert-factory.org/en/blog/bmp-format-deep-dive): BMP has been part of Windows since 1990. It stores raw pixels with minimal headers, no compression, and no alpha. This post covers the format from the 14-byte BITMAPFILEHEADER to the places it still shows up, like embedded systems and medical imaging.
+- [WebAssembly explained: what it fixes and where it falls short](https://file-convert-factory.org/en/blog/webassembly-explained): WebAssembly is not a replacement for JavaScript. It is a compact binary instruction format that lets browsers run code compiled from C, C++, Rust, and other languages at near-native speed. This post covers the limitations of pure web apps, what WebAssembly solves, its trade-offs, common use cases, and why client-side HEIC conversion depends on it.
+- [ICO Format Decoded: Structure, Headers, and Why It Survived](https://file-convert-factory.org/en/blog/ico-format-deep-dive): ICO is a container, not an image codec. Invented for Windows 1.0 in 1985, it stores multiple resolutions of the same icon in one file so the OS can pick the right size at runtime. Here is the complete technical breakdown — from the six-byte header to why SVG favicons still have not killed it off.
+- [The Birth of WebP: How VP8 Became an Image Format](https://file-convert-factory.org/en/blog/birth-of-webp): WebP is a RIFF-based container wrapping VP8 video frames for still images. Google announced it in 2010 with bold claims of 25-34% smaller files than JPEG and PNG. Here is the full technical story — from the file signature to the real-world adoption gap.
+- [The Birth of PNG: How a Patent War Created the Web's Favorite Lossless Format](https://file-convert-factory.org/en/blog/birth-of-png): PNG was born from a GIF patent crisis in 1995. Built by volunteers in four months, it replaced GIF for static images by combining filter preprocessing with DEFLATE compression. Here is the full technical story — from the Unisys lawsuit to the file signature you can read in a hex editor.
+- [The Secret Life of JPEG: How a 1992 Format Took Over the Internet](https://file-convert-factory.org/en/blog/history-of-jpg): JPEG is not magic. It is a pipeline of discrete cosine transforms, quantization tables, and chroma subsampling that throws away data your eyes were unlikely to notice. Thirty-three years later, it still dominates for one reason: everything opens it.
+- [What Is HEIC? A Technical Deep Dive into File Signatures, Detection, and Conversion](https://file-convert-factory.org/en/blog/what-is-heic): HEIC is not just a smaller JPEG. It is a container format based on ISO Base Media File Format with HEVC-encoded images inside. Here is how it works, how to detect it by reading raw bytes, and how to convert it when compatibility fails.
+
+## Legal & Information
+
+- [Privacy Policy](https://file-convert-factory.org/en/privacy): All processing happens locally in the browser; no uploads, no server access, no data collection.
 - [Terms of Service](https://file-convert-factory.org/en/terms): Free browser-based service with no account required.
+- [Sitemap](https://file-convert-factory.org/sitemap.xml): Complete URL inventory for all supported locales.
+- [Agents.txt](https://file-convert-factory.org/agents.txt): Agent capability declaration — read-only site, no API or MCP.
 
-## Product Summary
+## Optional
 
-File Convert Factory is a free browser-based image conversion tool. All processing happens locally via WebAssembly (for HEIC) or HTML5 Canvas API (for JPG) — files never leave the device. Supported conversions: HEIC to JPG, HEIC to PNG, HEIC to WebP, JPG to PNG, JPG to WebP, JPG to ICO. Also includes a free Text Repeater for text, emojis, and symbols. No account, no watermark, no file size limit.
+These resources can be skipped if a shorter context is needed.
 
-## Technical Stack
-
-Next.js 15, React 19, WebAssembly (libheif for HEIC decoding), HTML5 Canvas API, Cloudflare Workers, next-intl (12 locales).
+- Homepage translations: [en](https://file-convert-factory.org/en/), [de](https://file-convert-factory.org/de/), [es](https://file-convert-factory.org/es/), [fr](https://file-convert-factory.org/fr/), [hi](https://file-convert-factory.org/hi/), [it](https://file-convert-factory.org/it/), [ja](https://file-convert-factory.org/ja/), [ko](https://file-convert-factory.org/ko/), [pt](https://file-convert-factory.org/pt/), [ru](https://file-convert-factory.org/ru/), [zh-Hans](https://file-convert-factory.org/zh-Hans/), [zh-Hant](https://file-convert-factory.org/zh-Hant/)
+- [RSS Feed](https://file-convert-factory.org/en/feed.xml): Latest blog posts and updates.
+- [LLMs Full Export](https://file-convert-factory.org/llms-full.txt): Complete content export of tools, FAQs, blog posts, and legal pages.

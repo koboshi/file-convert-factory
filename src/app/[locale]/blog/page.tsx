@@ -1,6 +1,6 @@
 import { Suspense } from "react"
 import { getTranslations } from "next-intl/server"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl, getAppFullName } from "@/lib/env"
 import { getAlternates } from "@/lib/hreflang"
 import type { Metadata } from "next"
 import CategoryFilter from "@/components/blog/category-filter"
@@ -23,14 +23,13 @@ export async function generateMetadata({
   params: Promise<{ locale: string }>
 }): Promise<Metadata> {
   const { locale } = await params
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   const t = await getTranslations({
     locale,
     namespace: "metadata.blog.list",
   })
 
-  const name = env.NEXT_PUBLIC_APP_FULL_NAME || "File Convert Factory"
+  const name = getAppFullName()
 
   return {
     title: t("title"),
@@ -92,8 +91,7 @@ export default async function BlogPage({
       : filteredPosts
 
   // 构建 JSON-LD
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   const blogUrl = `${baseUrl}/${locale}/blog`
   const tMeta = await getTranslations({
     locale,

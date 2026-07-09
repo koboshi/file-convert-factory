@@ -1,6 +1,6 @@
 import type { Metadata, Viewport } from "next"
 import { Space_Grotesk, JetBrains_Mono } from "next/font/google"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getGa4Id, getAppShortName, getAppVersion } from "@/lib/env"
 import { hasLocale, NextIntlClientProvider } from "next-intl"
 import { getMessages, setRequestLocale } from "next-intl/server"
 import { notFound } from "next/navigation"
@@ -54,7 +54,6 @@ export default async function LocaleLayout({
   setRequestLocale(locale)
 
   const messages = await getMessages()
-  const { env } = await getCloudflareContext({ async: true })
 
   return (
     <html lang={locale} className="dark">
@@ -62,11 +61,11 @@ export default async function LocaleLayout({
       <body
         className={`${spaceGrotesk.variable} ${jetbrainsMono.variable} font-sans antialiased flex flex-col h-screen overflow-hidden`}
       >
-        <GoogleAnalytics ga4Id={env.GA4_ID} />
+        <GoogleAnalytics ga4Id={getGa4Id()} />
         <NextIntlClientProvider messages={messages}>
           <Header
-            appShortName={env.NEXT_PUBLIC_APP_SHORT_NAME}
-            appVersion={env.NEXT_PUBLIC_APP_VERSION}
+            appShortName={getAppShortName()}
+            appVersion={getAppVersion()}
           />
           <div className="flex flex-1 min-h-0 overflow-hidden">
             <Sidebar categories={TOOL_CATEGORIES} />

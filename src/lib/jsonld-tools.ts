@@ -1,5 +1,5 @@
 import { getTranslations } from "next-intl/server"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl, getAppVersion } from "@/lib/env"
 import { ALL_TOOLS } from "@/config/tools"
 import { buildGraph } from "./jsonld"
 import type { Graph } from "schema-dts"
@@ -11,8 +11,7 @@ export async function buildToolJsonLd(
   toolId: string,
   locale: string
 ): Promise<Graph> {
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
 
   const tool = ALL_TOOLS.find((t) => t.id === toolId)
   if (!tool) throw new Error(`Tool not found: ${toolId}`)
@@ -62,7 +61,7 @@ export async function buildToolJsonLd(
         priceCurrency: "USD",
       },
       featureList,
-      softwareVersion: env.NEXT_PUBLIC_APP_VERSION || "0.1",
+      softwareVersion: getAppVersion(),
       url: toolUrl,
     },
     {

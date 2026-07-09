@@ -19,11 +19,11 @@ Apri un file HEIC in un editor esadecimale. I primi dodici byte:
 00 00 00 18 66 74 79 70 68 65 69 63
 ```
 
-Questo è ISOBMFF — lo stesso standard di contenitore che usa MP4. `0x18` (24 byte) è la dimensione della box, `ftyp` è la box del tipo di file, `heic` è il brand principale. Un file HEIC non è una codifica di immagine. È un contenitore con un marker di brand, che ospita immagini codificate in HEVC.
+Questo è ISOBMFF, lo stesso standard di contenitore usato da MP4. `0x18` (24 byte) è la dimensione della box, `ftyp` è la box del tipo di file, `heic` è il brand principale. Un file HEIC non è una codifica di immagine. È un contenitore con un marker di brand che ospita immagini codificate in HEVC.
 
 ## Cos'è realmente HEIC
 
-HEIC = **High Efficiency Image Container**. L'implementazione con marchio Apple di HEIF, standardizzato dal MPEG come ISO/IEC 23008-12 nel 2015. JPEG è sia un algoritmo di compressione che un formato di file. HEIC è solo un contenitore. La compressione interna è HEVC (H.265), lo stesso codec utilizzato per il video 4K.
+HEIC = **High Efficiency Image Container**. È l'implementazione con marchio Apple di HEIF, standardizzato dal MPEG come ISO/IEC 23008-12 nel 2015. JPEG è sia un algoritmo di compressione che un formato di file. HEIC, invece, è principalmente un contenitore. La compressione interna è HEVC (H.265), lo stesso codec utilizzato per il video 4K.
 
 Un singolo file HEIC può memorizzare:
 
@@ -33,7 +33,7 @@ Un singolo file HEIC può memorizzare:
 - Canali alpha e mappe di profondità
 - Profondità di colore a 16 bit per canale (JPEG è limitato a 8 bit)
 
-Il contenitore usa una struttura di box — esattamente come MP4:
+Il contenitore usa una struttura di box, esattamente come MP4:
 
 | Box    | Scopo                                                |
 | ------ | ---------------------------------------------------- |
@@ -42,19 +42,19 @@ Il contenitore usa una struttura di box — esattamente come MP4:
 | `mdat` | Dati immagine codificati grezzi (flusso di bit HEVC) |
 | `iloc` | Posizioni degli elementi all'interno di `mdat`       |
 
-Questa estensibilità permette a HEIC di fare cose che JPEG non ha mai potuto fare. Il parsing richiede la comprensione della gerarchia dei box, non solo la lettura di un flusso di bit grezzo.
+Questa struttura consente funzionalità che JPEG non supporta. Per fare il parsing devi conoscere la gerarchia dei box, non bastano i byte grezzi.
 
 ## Perché Apple ha cambiato
 
 Apple non ha inventato HEIC. MPEG ha pubblicato HEIF nel 2015. Apple lo ha adottato come formato fotocamera predefinito dell'iPhone in iOS 11 (2017).
 
-Il cambiamento era aritmetico, non marketing. Una tipica foto iPhone da 12 MP in JPEG è ~3,5 MB. In HEIC, ~1,8 MB. Con 50 GB di piano iCloud gratuito, questa differenza significa circa 14.000 foto aggiuntive. Apple vende piani di archiviazione. Il conto si fa da sé.
+Il cambiamento era aritmetico, non marketing. Una tipica foto iPhone da 12 MP in JPEG pesa circa 3,5 MB. In HEIC, circa 1,8 MB. Con 50 GB di piano iCloud gratuito, questa differenza significa circa 14.000 foto aggiuntive. Apple vende piani di archiviazione. Il conto si fa da sé.
 
 C'era anche l'allineamento dell'ecosistema. Apple aveva già adottato HEVC per il video (H.265 in iOS 11). Riutilizzare lo stesso codec per le immagini fisse significava blocchi di decodifica hardware condivisi sui chip della serie A, minore consumo di energia e un unico percorso di licenza.
 
 ## I compromessi
 
-HEIC è superioreriormente tecnicamente a JPEG in quasi ogni metrica, tranne la compatibilità.
+Dal punto di vista tecnico, HEIC supera JPEG su quasi ogni fronte. Il problema è la compatibilità.
 
 | Aspetto                    | HEIC                                    | JPEG                |
 | -------------------------- | --------------------------------------- | ------------------- |
@@ -98,7 +98,7 @@ async function isHeic(file: File): Promise<boolean> {
 }
 ```
 
-Il nostro convertitore esegue questo controllo prima di tentare la decodifica. Brand sbagliato = rifiuto immediato, nessun ciclo CPU sprecato.
+Il nostro convertitore esegue questo controllo prima di tentare la decodifica. Se il brand è sbagliato, il file viene rifiutato immediatamente senza sprecare cicli CPU.
 
 ### Python
 
@@ -195,14 +195,8 @@ Senza libheif: `no decode delegate for this image format`. Nella maggior parte d
 
 Sapere che un file è HEIC non significa che puoi aprirlo. Windows richiede le [HEIF Image Extensions](https://www.microsoft.com/store/productId/9PMMSR1CGPWG). La maggior parte dei browser rifiuta ancora di renderizzare HEIC nei tag `<img>`. Android 9+ lo gestisce nativamente; i dispositivi più vecchi no.
 
-La soluzione: convertire. Il nostro [convertitore da HEIC a JPG](/tools/heic-to-jpg) gestisce l'intero pipeline nel tuo browser:
-
-1. **Rilascia file** — foto singole o intere cartelle, l'elaborazione batch è automatica.
-2. **Validazione della firma** — il controllo esatto dei byte sopra descritto viene eseguito su ogni file. I file non-HEIC vengono immediatamente rifiutati con un messaggio chiaro.
-3. **Decodifica lato client** — una build WebAssembly di libheif viene eseguita localmente. Nessun caricamento. Nessun server.
-4. **Output che preserva la qualità** — JPG al 90% di qualità preserva risoluzione e accuratezza del colore originali.
-5. **Download batch** — file individuali o un unico archivio ZIP.
+La soluzione è convertire. Il nostro [convertitore da HEIC a JPG](/tools/heic-to-jpg) gestisce l'intero pipeline nel tuo browser. Puoi trascinare foto singole o intere cartelle, e l'elaborazione batch parte automaticamente. Ogni file viene validato con il controllo byte per byte descritto sopra; i file non HEIC vengono rifiutati subito con un messaggio chiaro. La decodifica avviene lato client tramite una build WebAssembly di libheif, quindi non c'è caricamento verso server esterni. L'output è JPG al 90% di qualità, che conserva risoluzione e accuratezza del colore originali. Puoi scaricare i file singoli o un unico archivio ZIP.
 
 Per output senza perdita con trasparenza: [HEIC a PNG](/tools/heic-to-png). Per dimensioni ottimizzate per il web: [HEIC a WebP](/tools/heic-to-webp).
 
-I tuoi file non lasciano mai il tuo dispositivo. Questo è il punto.
+I file restano sempre sul tuo dispositivo, senza mai raggiungere un server.

@@ -8,11 +8,12 @@ import WhatIsHeic from "@/components/home/what-is-heic"
 import HowItWorks from "@/components/home/how-it-works"
 import FormatComparison from "@/components/home/format-comparison"
 import HomeFaq from "@/components/home/faq-section"
+import FeaturedBlogPosts from "@/components/home/featured-blog-posts"
 import JsonLdScript from "@/components/jsonld-script"
 import { getAlternates } from "@/lib/hreflang"
 import { getCanonicalUrl } from "@/lib/canonical"
 import { getTranslations } from "next-intl/server"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl, getAppFullName } from "@/lib/env"
 import { buildGraph } from "@/lib/jsonld"
 import type { Metadata } from "next"
 
@@ -26,10 +27,9 @@ export async function generateMetadata({
     locale,
     namespace: "metadata.home",
   })
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   const siteUrl = `${baseUrl}/${locale}`
-  const name = env.NEXT_PUBLIC_APP_FULL_NAME || "File Convert Factory"
+  const name = getAppFullName()
 
   return {
     title: t("title"),
@@ -69,11 +69,10 @@ export default async function Home({
   params: Promise<{ locale: string }>
 }) {
   const { locale } = await params
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   const t = await getTranslations({ locale, namespace: "metadata.home" })
   const siteUrl = `${baseUrl}/${locale}`
-  const name = env.NEXT_PUBLIC_APP_FULL_NAME || "File Convert Factory"
+  const name = getAppFullName()
   const description = t("description")
 
   const jsonLd = buildGraph(
@@ -111,6 +110,7 @@ export default async function Home({
           <HowItWorks />
           <WhyChoose />
           <HomeFaq />
+          <FeaturedBlogPosts />
         </div>
       </main>
     </>

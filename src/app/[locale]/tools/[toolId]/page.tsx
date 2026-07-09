@@ -1,7 +1,7 @@
 import type { ComponentType } from "react"
 import { notFound } from "next/navigation"
 import { getTranslations } from "next-intl/server"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl, getAppFullName } from "@/lib/env"
 import { buildToolJsonLd } from "@/lib/jsonld-tools"
 import { getAlternates } from "@/lib/hreflang"
 import { getCanonicalUrl } from "@/lib/canonical"
@@ -29,7 +29,35 @@ const heroImports: Record<string, () => Promise<{ default: ComponentType }>> = {
     import("@/components/tools/image-convert/jpg-to-webp/hero"),
   "jpg-to-ico": () =>
     import("@/components/tools/image-convert/jpg-to-ico/hero"),
+  "webp-to-png": () =>
+    import("@/components/tools/image-convert/webp-to-png/hero"),
+  "webp-to-jpg": () =>
+    import("@/components/tools/image-convert/webp-to-jpg/hero"),
+  "webp-to-ico": () =>
+    import("@/components/tools/image-convert/webp-to-ico/hero"),
+  "png-to-jpg": () =>
+    import("@/components/tools/image-convert/png-to-jpg/hero"),
+  "png-to-webp": () =>
+    import("@/components/tools/image-convert/png-to-webp/hero"),
+  "png-to-ico": () =>
+    import("@/components/tools/image-convert/png-to-ico/hero"),
+  "bmp-to-jpg": () =>
+    import("@/components/tools/image-convert/bmp-to-jpg/hero"),
+  "bmp-to-png": () =>
+    import("@/components/tools/image-convert/bmp-to-png/hero"),
+  "bmp-to-webp": () =>
+    import("@/components/tools/image-convert/bmp-to-webp/hero"),
+  "bmp-to-ico": () =>
+    import("@/components/tools/image-convert/bmp-to-ico/hero"),
   "text-repeater": () => import("@/components/tools/text-repeater/hero"),
+  "pdf-to-jpg": () => import("@/components/tools/pdf-convert/pdf-to-jpg/hero"),
+  "pdf-to-png": () => import("@/components/tools/pdf-convert/pdf-to-png/hero"),
+  "pdf-to-webp": () =>
+    import("@/components/tools/pdf-convert/pdf-to-webp/hero"),
+  "pdf-to-markdown": () =>
+    import("@/components/tools/document-convert/pdf-to-markdown/hero"),
+  "markdown-to-pdf": () =>
+    import("@/components/tools/document-convert/markdown-to-pdf/hero"),
 }
 
 export async function generateStaticParams() {
@@ -49,9 +77,8 @@ export async function generateMetadata({
     locale,
     namespace: config.metadataNamespace,
   })
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
-  const name = env.NEXT_PUBLIC_APP_FULL_NAME || "File Convert Factory"
+  const baseUrl = getBaseUrl()
+  const name = getAppFullName()
   const toolUrl = `${baseUrl}/${locale}/tools/${toolId}`
 
   return {

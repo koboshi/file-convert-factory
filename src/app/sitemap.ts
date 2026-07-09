@@ -1,50 +1,34 @@
 import type { MetadataRoute } from "next"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl } from "@/lib/env"
 import { routing } from "@/i18n/routing"
 import { getAlternates } from "@/lib/hreflang"
 import { TOOL_CATEGORIES } from "@/config/tools"
-import blogDataJson from "@/generated/blog-data.json"
+import { getAllPostsMeta } from "@/lib/blog"
 
 /**
  * 强制在构建时静态生成 sitemap.xml
  */
 export const dynamic = "force-static"
 
-interface BlogDataEntry {
-  slug: string
-  date: string
-}
-
 /**
- * 从预编译的 blog-data.json 提取默认语言的博客文章 slug 和发布日期
- * 不依赖 fs，确保在 Cloudflare 构建环境中稳定可用
+ * 从默认语言的博客数据中提取 slug 和发布日期
  */
 function getBlogRoutes(): Array<{
   path: string
   priority: number
   lastModified: Date
 }> {
-  const blogData = blogDataJson as Record<string, BlogDataEntry>
-  const defaultLocale = routing.defaultLocale
-  const slugToDate = new Map<string, string>()
+  const posts = getAllPostsMeta(routing.defaultLocale)
 
-  for (const [key, post] of Object.entries(blogData)) {
-    const [locale, slug] = key.split("/")
-    if (locale === defaultLocale && !slugToDate.has(slug)) {
-      slugToDate.set(slug, post.date)
-    }
-  }
-
-  return Array.from(slugToDate.entries()).map(([slug, date]) => ({
-    path: `/blog/${slug}`,
+  return posts.map((post) => ({
+    path: `/blog/${post.slug}`,
     priority: 0.7,
-    lastModified: new Date(date),
+    lastModified: new Date(post.date),
   }))
 }
 
 export default async function sitemap(): Promise<MetadataRoute.Sitemap> {
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   const locales = routing.locales
 
   // 从配置动态提取所有工具路由，确保新增工具自动进入 sitemap

@@ -29,33 +29,33 @@ Abra qualquer arquivo `.jpg` em um editor hexadecimal. Os primeiros dois bytes:
 FF D8
 ```
 
-Esse é o marcador de **Início da Imagem** (Start of Image). Todo arquivo JPEG começa com ele. Todo decodificador JPEG na Terra procura por ele. Os bytes seguintes dizem ao decodificador qual sabor de JPEG é esse, qual espaço de cor esperar e onde os dados de pixel começam. O formato é mais antigo que o navegador web, mas ainda carrega aproximadamente **57% de todas as imagens servidas na web moderna**, segundo o Web Almanac de 2025.
+Esse é o marcador de **início da imagem** (Start of Image). Qualquer arquivo JPEG começa com ele, e qualquer decodificador JPEG procura por ele para saber por onde começar. Os bytes seguintes dizem ao decodificador qual sabor de JPEG é esse, qual espaço de cor esperar e onde os dados de pixel começam. O formato é mais antigo que o navegador web, mas ainda carrega aproximadamente **57% de todas as imagens servidas na web moderna**, segundo o Web Almanac de 2025.
 
-## A Crise de Armazenamento que Criou o JPEG
+## A crise de armazenamento que criou o JPEG
 
 Em 1986, uma imagem em escala de cinza raw de 640 × 480 consumia **307 KB** de espaço em disco. Uma imagem colorida na mesma resolução precisava de **921 KB**. Num época em que um disco rígido de 20 MB custava centenas de dólares e disquetes de 1,44 MB eram o meio de troca padrão, uma única foto descomprimida podia encher dois terços de um disco.
 
-A necessidade era óbvia: um formato de compressão padrão para imagens de tom contínuo — fotografias, não arte em linha. Vários grupos trabalhavam no problema. O **Joint Photographic Experts Group**, formado em 1986 pela ISO/IEC e ITU-T, fundiu as melhores ideias em um único rascunho. Após seis anos de refinamento, o padrão foi publicado em 1992 como **ISO/IEC 10918-1**.
+A necessidade era óbvia: um formato de compressão padrão para imagens de tom contínuo, como fotografias, e não arte em linha. Vários grupos trabalhavam no problema. O **Joint Photographic Experts Group**, formado em 1986 pela ISO/IEC e ITU-T, fundiu as melhores ideias em um único rascunho. Após seis anos de refinamento, o padrão foi publicado em 1992 como **ISO/IEC 10918-1**.
 
-O JPEG nunca foi destinado a ser o único formato de imagem. Foi projetado para um único trabalho: tornar as fotografias pequenas o suficiente para armazenar e transmitir. Ele faz esse trabalho descartando informação numa ordem muito específica.
+O JPEG nunca foi destinado a ser o único formato de imagem. Foi projetado para um trabalho específico: tornar as fotografias pequenas o suficiente para armazenar e transmitir. Ele faz isso descartando informação numa ordem muito específica.
 
-## Por que o JPEG Comprime Tão Bem
+## Por que o JPEG comprime tão bem
 
 A compressão JPEG é um pipeline, não um único algoritmo. Cada estágio remove dados que o sistema visual humano tem menos probabilidade de sentir falta.
 
-### 1. Conversão de Espaço de Cor (RGB → YCbCr)
+### 1. Conversão de espaço de cor (RGB → YCbCr)
 
-Sua tela exibe RGB. O JPEG armazena **YCbCr**. O canal `Y` carrega a luminância (brilho). `Cb` e `Cr` carregam a crominância (diferença de azul e diferença de vermelho). Isso importa porque o olho humano tem cerca de **2,5 milhões de células de cone** sintonizadas para o brilho e apenas **100.000** sintonizadas para a cor. Nós vemos detalhes de luminância muito melhor do que detalhes de cor.
+Sua tela exibe RGB. O JPEG armazena **YCbCr**. O canal `Y` carrega a luminância, ou seja, o brilho. `Cb` e `Cr` carregam a crominância, a diferença de azul e a diferença de vermelho. Isso importa porque o olho humano tem cerca de **2,5 milhões de células de cone** sintonizadas para o brilho e apenas **100.000** sintonizadas para a cor. Nós vemos detalhes de luminância muito melhor do que detalhes de cor.
 
-### 2. Subamostragem de Croma (Chroma Subsampling)
+### 2. Subamostragem de croma (chroma subsampling)
 
-A maioria dos JPEGs usa **subamostragem 4:2:0**. Para cada 4 amostras de luminância, há 1 amostra Cb e 1 amostra Cr. Isso significa que os canais de croma são armazenados em **um quarto da resolução** do canal de luma. Para uma imagem de 4000 × 3000, o plano Y está em resolução completa. Os planos Cb e Cr estão em 2000 × 1500 cada. Você acaba de cortar os dados raw em aproximadamente 50% antes mesmo de qualquer compressão real começar, e a maioria dos espectadores nunca percebe.
+A maioria dos JPEGs usa **subamostragem 4:2:0**. Para cada 4 amostras de luminância, há 1 amostra Cb e 1 amostra Cr. Isso significa que os canais de croma são armazenados em **um quarto da resolução** do canal de luma. Para uma imagem de 4000 × 3000, o plano Y está em resolução completa. Os planos Cb e Cr estão em 2000 × 1500 cada. Você acaba de cortar os dados raw em aproximadamente 50% antes mesmo de qualquer compressão real começar, e a maioria dos espectadores não percebe.
 
-### 3. A Transformada Discreta de Cosseno (DCT)
+### 3. A transformada discreta de cosseno (DCT)
 
-A imagem é dividida em **blocos de 8 × 8 pixels**. Cada bloco passa por uma DCT, que converte dados espaciais (valores de pixel) em dados de frequência (quão rápido os valores mudam no bloco). O resultado é uma matriz de 8 × 8 de coeficientes. O valor no canto superior esquerdo é o **coeficiente DC** — o brilho médio do bloco. Os outros 63 são **coeficientes AC** representando detalhes de alta frequência cada vez maiores.
+A imagem é dividida em **blocos de 8 × 8 pixels**. Cada bloco passa por uma DCT, que converte dados espaciais (valores de pixel) em dados de frequência, mostrando quão rápido os valores mudam no bloco. O resultado é uma matriz de 8 × 8 de coeficientes. O valor no canto superior esquerdo é o **coeficiente DC**, que representa o brilho médio do bloco. Os outros 63 são **coeficientes AC**, representando detalhes de alta frequência cada vez maiores.
 
-Coeficientes de alta frequência codificam textura fina: cabelo, grama, ruído. Coeficientes de baixa frequência codificam formas amplas: céus, paredes, tons de pele.
+Coeficientes de alta frequência codificam textura fina, como cabelo, grama e ruído. Coeficientes de baixa frequência codificam formas amplas, como céus, paredes e tons de pele.
 
 ### 4. Quantização
 
@@ -74,17 +74,17 @@ A tabela de quantização padrão atinge os coeficientes de alta frequência com
 72  92  95  98 112 100 103  99
 ```
 
-Um coeficiente de alta frequência de, digamos, 7 é dividido por 121 e arredondado para **0**. Ele se foi. Irreversível. O decodificador nunca o vê. Isso é compressão com perda (lossy): os dados são destruídos, não apenas re-codificados.
+Um coeficiente de alta frequência de, digamos, 7 é dividido por 121 e arredondado para **0**. Ele se foi. Irreversível. O decodificador nunca o vê. Isso é compressão com perda, ou lossy: os dados são destruídos, não apenas re-codificados.
 
-Na qualidade 90, os quantizadores são divididos por um fator de escala menor. Na qualidade 50, o fator de escala é maior. Mais coeficientes zeram. O arquivo fica menor. A imagem fica mais suave.
+Na qualidade 90, os quantizadores são divididos por um fator de escala menor. Na qualidade 50, o fator de escala é maior. Mais coeficientes zeram, o arquivo fica menor e a imagem fica mais suave.
 
-### 5. Codificação Entrópica (Entropy Coding)
+### 5. Codificação entrópica (entropy coding)
 
 Após a quantização, os coeficientes restantes são escaneados em zigue-zague, codificados por comprimento de corrida (run-length encoded) e comprimidos com **codificação de Huffman**. Este estágio é sem perda (lossless). Ele apenas empacota os dados já destruídos de forma mais eficiente.
 
-O resultado: uma imagem RGB descomprimida de 12 MP tem **36 MB**. Salve-a como JPEG qualidade 90 com subamostragem 4:2:0 e ela cai para **~3,5 MB**. Isso é uma **redução de 10:1** com perda de qualidade visível apenas sob ampliação.
+O resultado: uma imagem RGB descomprimida de 12 MP tem **36 MB**. Salve-a como JPEG qualidade 90 com subamostragem 4:2:0 e ela cai para **~3,5 MB**. Isso é uma **redução de 10:1**, com perda de qualidade visível apenas sob ampliação.
 
-## Quanto com Perda Ele É, Realmente?
+## Quanto com perda ele é, realmente?
 
 O dano não é distribuído uniformemente.
 
@@ -98,13 +98,13 @@ O dano não é distribuído uniformemente.
 
 Três artefatos distintos aparecem à medida que a qualidade cai:
 
-- **Blocagem**: Bordas de grade 8 × 8 visíveis, especialmente em gradientes suaves como céus.
-- **Ringing**: Halos oscilantes ao redor de bordas de alto contraste (texto ao lado de fundo).
-- **Sangramento de cor**: A subamostragem de croma borra a cor através de limites nítidos.
+- **Blocagem**: bordas de grade 8 × 8 visíveis, especialmente em gradientes suaves como céus.
+- **Ringing**: halos oscilantes ao redor de bordas de alto contraste, como texto ao lado de fundo.
+- **Sangramento de cor**: a subamostragem de croma borra a cor através de limites nítidos.
 
-O verdadeiro assassino é a **perda de geração** (generation loss). Abra um JPEG, edite-o, salve como JPEG novamente. Cada salvamento re-executa o pipeline inteiro: RGB → YCbCr → subamostragem → DCT → quantização. Os erros de arredondamento se acumulam. Após 10 gerações, uma imagem pode parecer que foi pintada em aquarela. Após 50, é irreconhecível.
+O verdadeiro problema é a **perda de geração** (generation loss). Abra um JPEG, edite-o e salve como JPEG novamente. Cada salvamento re-executa o pipeline inteiro: RGB → YCbCr → subamostragem → DCT → quantização. Os erros de arredondamento se acumulam. Após 10 gerações, uma imagem pode parecer que foi pintada em aquarela. Após 50, é irreconhecível.
 
-## O Desvio para o Verde e Outras Quirks de Re-compressão
+## O desvio para o verde e outras quirks de re-compressão
 
 Re-salve um JPEG vezes suficientes e você pode notar a temperatura de cor derivando. Algumas imagens adquirem uma sutil tonalidade verde. Outras derivam para o magenta. A razão está enterrada nos canais de croma.
 
@@ -116,20 +116,20 @@ G = Y - 0.344136 × (Cb - 128) - 0.714136 × (Cr - 128)
 B = Y + 1.772 × (Cb - 128)
 ```
 
-Note que o **verde é computado a partir de Cb e Cr**. Quando a quantização repetida empurra Cb para cima e Cr para baixo por mesmo um único passo de quantização, o canal `G` deriva. Um viés positivo em Cb empurra o verde para baixo. Um viés negativo em Cr empurra o verde para cima. A interação não é simétrica porque os coeficientes `-0.344136` e `-0.714136` têm magnitudes diferentes. O resultado: uma lenta acumulação de verde em algumas regiões da imagem, especialmente onde os valores de croma originais já estavam próximos dos limites de quantização.
+Note que o **verde é computado a partir de Cb e Cr**. Quando a quantização repetida empurra Cb para cima e Cr para baixo por mesmo um único passo de quantização, o canal `G` deriva. Um viés positivo em Cb empurra o verde para baixo. Um viés negativo em Cr empurra o verde para cima. A interação não é simétrica porque os coeficientes `-0.344136` e `-0.714136` têm magnitudes diferentes. O resultado é uma lenta acumulação de verde em algumas regiões da imagem, especialmente onde os valores de croma originais já estavam próximos dos limites de quantização.
 
 Isso não é um efeito garantido. Depende das tabelas de quantização do codificador, do modo de subamostragem e do conteúdo da imagem. Mas é real, reproduzível, e uma razão pela qual fluxos de trabalho profissionais evitam re-salvar JPEGs.
 
-## Se o JPEG É Tão Falho, Por que Tudo o Usa?
+## Se o JPEG é tão falho, por que tudo o usa?
 
 O JPEG não é popular porque é perfeito. É popular porque é **suficiente e universal**.
 
-- **Sem bloqueio de patentes**: A patente base do JPEG (detida pela Forgent Networks) expirou em 2006. O formato é livre de royalties.
-- **Decodificação em hardware**: Toda câmera, telefone, impressora e navegador tem um decodificador JPEG em silício ou C altamente otimizado. Quase não custa nada renderizar.
-- **Bom o suficiente**: Para mídia social, sites de notícias e anexos de e-mail, um JPEG de qualidade 75 é indistinguível da fonte numa tela de telefone.
-- **Inércia do ecossistema**: Sistemas de Gerenciamento de Conteúdo, CDNs, bibliotecas de imagem e arquivos legados todos falam JPEG. Substituí-los requer mais do que um formato melhor. Requer um formato melhor **mais** uma razão para migrar petabytes de ativos existentes.
+- **Sem bloqueio de patentes**: a patente base do JPEG (detida pela Forgent Networks) expirou em 2006. O formato é livre de royalties.
+- **Decodificação em hardware**: câmeras, telefones, impressoras e navegadores têm decodificadores JPEG em silício ou em C altamente otimizado. Renderizar custa pouco.
+- **Bom o suficiente**: para mídia social, sites de notícias e anexos de e-mail, um JPEG de qualidade 75 é indistinguível da fonte numa tela de telefone.
+- **Inércia do ecossistema**: sistemas de gerenciamento de conteúdo, CDNs, bibliotecas de imagem e arquivos legados todos falam JPEG. Substituí-los exige mais do que um formato melhor. É preciso um formato melhor e uma razão forte para migrar petabytes de ativos existentes.
 
-## Os Formatos que Deveriam Ter Vencido
+## Os formatos que deveriam ter vencido
 
 Vários formatos tentaram destronar o JPEG. Nenhum conseguiu completamente.
 
@@ -142,34 +142,30 @@ Vários formatos tentaram destronar o JPEG. Nenhum conseguiu completamente.
 | AVIF    | Sim   | Sim      | Sim           | Sim      | 12-bit              | Melhor compressão hoje, livre de royalties               |
 | JPEG XL | Sim   | Sim      | Sim           | Sim      | 32-bit              | Recompressão lossless de JPEG, decodificação progressiva |
 
-**PNG** resolveu o problema lossless mas produz arquivos 5–10× maiores que o JPEG para fotos. Ele domina screenshots, ativos de UI e gráficos.
+**PNG** resolveu o problema lossless, mas produz arquivos 5–10× maiores que o JPEG para fotos. Ele domina screenshots, ativos de UI e gráficos.
 
 **WebP** (Google, 2010) supera o JPEG em tamanho e adiciona transparência e animação. Agora vem em todos os principais navegadores. O Web Almanac de 2025 coloca o WebP em **11%** das imagens LCP, contra 7% em 2024. É o caminho de upgrade seguro hoje.
 
 **HEIC** (Apple, 2017) usa compressão HEVC dentro de um contêiner ISOBMFF. É ~40–50% menor que o JPEG e armazena múltiplas imagens por arquivo. Domina o ecossistema Apple e estagna em todo o lado por causa dos pools de patentes HEVC.
 
-**AVIF** (AOM, 2019) deriva do vídeo AV1. Ele alcança as melhores taxas de compressão de qualquer formato amplamente suportado — aproximadamente 30% menor que o WebP em qualidade equivalente. A desvantagem é a **velocidade de decodificação**. Imagens AVIF podem levar 2–3× mais tempo para renderizar que JPEG em dispositivos móveis, consumindo bateria e atrasando o Largest Contentful Paint.
+**AVIF** (AOM, 2019) deriva do vídeo AV1. Ele alcança as melhores taxas de compressão de qualquer formato amplamente suportado, ficando aproximadamente 30% menor que o WebP em qualidade equivalente. A desvantagem é a **velocidade de decodificação**. Imagens AVIF podem levar 2–3× mais tempo para renderizar que JPEG em dispositivos móveis, consumindo bateria e atrasando o Largest Contentful Paint.
 
-**JPEG XL** (ISO/IEC 18181, 2021) é tecnicamente superior a todos eles. Comprime 50–60% menor que o JPEG. Decodifica rápido. Suporta decodificação progressiva: uma imagem utilizável aparece após baixar apenas ~1% do arquivo. Mais importante, pode **recomprimir JPEGs existentes de forma lossless** para ~20% de economia de tamanho com recuperação bit-a-bit do original. Nenhum outro formato pode fazer isso.
+**JPEG XL** (ISO/IEC 18181, 2021) é tecnicamente superior a todos eles. Comprime 50–60% menor que o JPEG. Decodifica rápido. Suporta decodificação progressiva, onde uma imagem utilizável aparece após baixar apenas ~1% do arquivo. Mais importante, pode **recomprimir JPEGs existentes de forma lossless** para ~20% de economia de tamanho com recuperação bit-a-bit do original. Nenhum outro formato pode fazer isso.
 
-## Onde Estamos Agora
+## Onde estamos agora
 
-O JPEG XL teve uma infância difícil. O Google adicionou suporte experimental ao Chrome em 2021, depois **removeu-o em 31 de outubro de 2022** — a "decisão de Halloween". A razão declarada: benefício incremental insuficiente sobre formatos existentes. A reação foi imediata. O issue do Chromium tornou-se o segundo mais estrelado na história do projeto. O Google foi acusado de proteger o AVIF, um formato ligado à Alliance for Open Media que o Google co-fundou.
+O JPEG XL teve uma infância difícil. O Google adicionou suporte experimental ao Chrome em 2021, depois **removeu-o em 31 de outubro de 2022**, a "decisão de Halloween". A razão declarada: benefício incremental insuficiente sobre formatos existentes. A reação foi imediata. O issue do Chromium tornou-se o segundo mais estrelado na história do projeto. O Google foi acusado de proteger o AVIF, um formato ligado à Alliance for Open Media que o Google co-fundou.
 
 No final de 2025, o Chromium reverteu a decisão. Um novo decodificador em Rust (`jxl-rs`) entrou no Chrome Canary. O **Chrome 145**, lançado em fevereiro de 2026, enviou suporte a JPEG XL atrás de uma flag. O Safari suporta desde 2023. O Firefox Nightly está integrando o mesmo decodificador Rust. O JPEG XL ainda não está habilitado por padrão, mas está de volta na base de código.
 
 O AVIF, entretanto, é a escolha pragmática para 2026. O suporte do navegador é amplo. Os codificadores estão melhorando. A Cloudinary e a Cloudflare servem AVIF automaticamente via negociação de cabeçalho `Accept`. A página mediana servindo AVIF ou WebP mostra **81% de boas taxas LCP** versus **64%** para páginas apenas JPEG, segundo dados do CoreDash.
 
-## A Conclusão
+## O que fazer com isso
 
 O JPEG é um compromisso de 33 anos. Ele descarta resolução de cor, textura de alta frequência e precisão numérica em troca de tamanhos de arquivo que tornaram a fotografia digital viável nos anos 1990. Os artefatos são bem compreendidos. A perda de geração é real. O desvio para o verde acontece.
 
 Ainda assim, o JPEG persiste pela mesma razão que o QWERTY persiste: o custo de mudança é maior do que a dor de ficar.
 
-O caminho prático para a frente é em camadas:
+Para quem trabalha com imagens na web, o caminho prático é dividido em três partes. Primeiro, mantenha masters de alta qualidade. Arquive originais como PNG, TIFF ou JPEG qualidade 95+. Nunca re-edite a partir de um export web de qualidade 75. Segundo, sirva formatos modernos dinamicamente. Use uma CDN ou serviço de imagem que negocie AVIF, WebP ou JPEG XL com base no cabeçalho `Accept` do navegador. Armazene um master e deixe a borda converter sob demanda. Terceiro, não re-codifique JPEGs em lote. Cada geração destrói dados. Se precisar de arquivos menores, re-codifique a partir do master, não a partir de outro JPEG.
 
-1. **Mantenha masters de alta qualidade**. Arquive originais como PNG, TIFF ou JPEG qualidade 95+. Nunca re-edite a partir de um export web de qualidade 75.
-2. **Sirva formatos modernos dinamicamente**. Use uma CDN ou serviço de imagem que negocie AVIF, WebP ou JPEG XL com base no cabeçalho `Accept` do navegador. Armazene um master; deixe a borda converter sob demanda.
-3. **Não re-codifique JPEGs em lote**. Cada geração destrói dados. Se precisar de arquivos menores, re-codifique a partir do master, não a partir de outro JPEG.
-
-O JPEG não morrerá de repente. Ele desvanecerá da mesma forma que o GIF desvaneceu: ainda suportado em toda parte, ainda abrindo em todo visualizador, mas cada vez mais superado por formatos que fazem o mesmo trabalho com menos bytes e menos artefatos. A diferença é que desta vez, os formatos de substituição estão realmente vencendo.
+O JPEG não vai desaparecer da noite para o dia. Ele vai se tornando cada vez menos relevante, assim como o GIF: ainda suportado em toda parte, ainda abrindo em todo visualizador, mas cada vez mais superado por formatos que fazem o mesmo trabalho com menos bytes e menos artefatos. Diferente de outras transições, desta vez os substitutos já estão ganhando tração.

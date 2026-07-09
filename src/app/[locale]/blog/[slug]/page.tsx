@@ -10,7 +10,7 @@ import JsonLdScript from "@/components/jsonld-script"
 import { buildGraph } from "@/lib/jsonld"
 
 import { getPostBySlug, getAllPostsMeta, getRelatedPosts } from "@/lib/blog"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl, getAppFullName } from "@/lib/env"
 import { getAlternates } from "@/lib/hreflang"
 import { getCanonicalUrl } from "@/lib/canonical"
 import { notFound } from "next/navigation"
@@ -63,8 +63,7 @@ export async function generateMetadata({
     }
   }
 
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
 
   const ogTitle =
     post.title.length > 60 ? post.title.slice(0, 57) + "..." : post.title
@@ -84,7 +83,7 @@ export async function generateMetadata({
       title: ogTitle,
       description: post.description,
       url: `${baseUrl}/${locale}/blog/${slug}`,
-      siteName: env.NEXT_PUBLIC_APP_FULL_NAME || "File Convert Factory",
+      siteName: getAppFullName(),
       type: "article",
       publishedTime: post.date,
       authors: [post.author.name],
@@ -113,8 +112,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
   const summary = post.summary || post.description
 
   // 构建 JSON-LD
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   const siteUrl = `${baseUrl}/${locale}`
   const postUrl = `${siteUrl}/blog/${slug}`
   const blogUrl = `${siteUrl}/blog`
@@ -135,7 +133,7 @@ export default async function BlogPostPage({ params }: BlogPostPageProps) {
     image: resolveImageUrl(post.coverImage, baseUrl),
     publisher: {
       "@type": "Organization" as const,
-      name: env.NEXT_PUBLIC_APP_FULL_NAME || "File Convert Factory",
+      name: getAppFullName(),
       logo: {
         "@type": "ImageObject" as const,
         url: `${baseUrl}/logo.png`,

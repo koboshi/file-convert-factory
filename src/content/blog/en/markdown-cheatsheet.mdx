@@ -1,0 +1,285 @@
+---
+title: "Markdown cheatsheet: a fast, practical tutorial"
+description: "A no-fluff guide to Markdown syntax, standards, and real-world tricks. Learn headings, lists, tables, code blocks, and when to convert Markdown to PDF or PDF back to Markdown."
+summary: "Markdown looks simple until you need a table, a footnote, or a strikethrough that renders the same everywhere. This post covers the core syntax, the main standards, practical examples, advanced tricks, and a printable cheatsheet. It also points to the browser-based Markdown to PDF and PDF to Markdown converters when you need to move between formats."
+date: "2026-07-09"
+category: "deep-dives"
+tags:
+  ["markdown", "tutorial", "cheatsheet", "pdf", "documentation", "deep-dives"]
+featured: false
+coverImage: "https://img.file-convert-factory.org/blog/markdown-cheatsheet.jpg"
+author:
+  name: "koboshi"
+  title: "Co-founder"
+  avatar: "/blog/authors/default-avatar.png"
+---
+
+Most documentation starts as a plain text file with a few asterisks and hash signs. That file is usually Markdown. It is not the only way to write for the web, but it is the default for READMEs, issue trackers, chatbots, and static sites because the source is readable before it is rendered.
+
+This post is a fast, practical tutorial. It assumes you have ten minutes and a text editor. No installation required.
+
+## What Markdown is
+
+Markdown is a lightweight markup syntax. John Gruber published the original spec in 2004 with one goal: a format that looks good in plain text and converts cleanly to HTML. Since then it has become the input format for GitHub, Obsidian, Notion, many static site generators, and most large language model outputs.
+
+The core idea is simple. You mark structure with punctuation instead of tags:
+
+```markdown
+# This is a heading
+
+This is a paragraph.
+
+- This is a list item
+- This is another one
+```
+
+A parser turns that into HTML. Different parsers support different extensions, which is where the standards come in.
+
+## Markdown standards matter
+
+Markdown has no single official standard. Gruber's original spec leaves gaps, so different tools filled them in incompatible ways. If you write a table in one app and paste it into another, it may break. Know which flavor you are targeting.
+
+- **CommonMark.** A strict, well-tested specification started in 2014. It defines core syntax precisely. If you want portability, write CommonMark.
+- **GitHub Flavored Markdown (GFM).** Adds tables, task lists, strikethrough, fenced code blocks, and autolinks. This is what you see in GitHub READMEs and issue comments.
+- **Pandoc Markdown.** Adds citations, footnotes, definition lists, subscripts, superscripts, and math. Common in academic writing.
+- **Obsidian / Quarto / MDX.** These add wiki links, callouts, executable code cells, or embedded components. They are powerful but not portable.
+
+For most daily work, GFM is the safest target. For long-form documentation that may move between tools, CommonMark plus a documented extension set is better.
+
+## Markdown basics
+
+### Headings
+
+Use one to six hash signs. One is the largest.
+
+```markdown
+# Heading 1
+
+## Heading 2
+
+### Heading 3
+```
+
+### Paragraphs and line breaks
+
+Separate paragraphs with a blank line. End a line with two spaces or a backslash to force a line break.
+
+```markdown
+This is the first paragraph.
+
+This is the second.
+```
+
+### Emphasis
+
+```markdown
+_italic_ or _italic_
+**bold** or **bold**
+**_bold and italic_**
+~~strikethrough~~ (GFM only)
+```
+
+### Lists
+
+Unordered lists use `-`, `*`, or `+`:
+
+```markdown
+- Item one
+- Item two
+  - Nested item
+```
+
+Ordered lists use numbers:
+
+```markdown
+1. Step one
+2. Step two
+3. Step three
+```
+
+The numbers do not have to be correct. Markdown renumbers them on render. Still, use sequential numbers so the source is readable.
+
+### Links and images
+
+```markdown
+[Link text](https://example.com)
+[Link with title](https://example.com "Title")
+![Alt text](https://example.com/image.png)
+```
+
+For internal links, use relative paths:
+
+```markdown
+[Convert Markdown to PDF](/tools/markdown-to-pdf)
+```
+
+### Code
+
+Inline code uses single backticks: `` `console.log("hi")` ``.
+
+Code blocks use triple backticks:
+
+````markdown
+```python
+def hello():
+    return "hello"
+```
+````
+
+````
+
+Add a language identifier after the opening backticks so syntax highlighters can do their job.
+
+## Common tricks and examples
+
+### Blockquotes
+
+```markdown
+> This is a quote.
+> It can span lines.
+````
+
+You can nest them:
+
+```markdown
+> Outer quote
+>
+> > Nested quote
+```
+
+### Horizontal rules
+
+```markdown
+---
+```
+
+Use three or more dashes, asterisks, or underscores on a line by themselves.
+
+### Task lists
+
+GFM supports checkboxes:
+
+```markdown
+- [x] Write the draft
+- [ ] Review the tables
+- [ ] Publish the post
+```
+
+They render as disabled checkboxes in HTML. Do not use them as a substitute for real form inputs.
+
+### Escaping characters
+
+Prefix Markdown characters with a backslash when you want them literally:
+
+```markdown
+\*not italic\*
+\# not a heading
+```
+
+## Advanced tricks and examples
+
+### Tables
+
+Tables are a GFM extension, not part of the original Markdown spec.
+
+```markdown
+| Feature    | CommonMark | GFM |
+| ---------- | ---------- | --- |
+| Tables     | No         | Yes |
+| Task lists | No         | Yes |
+```
+
+Alignment is optional:
+
+```markdown
+| Left | Center | Right |
+| :--- | :----: | ----: |
+| A    |   B    |     C |
+```
+
+Keep tables simple. Nested tables, row spans, and column spans are not standard and often fail.
+
+### Footnotes
+
+Pandoc and some GFM parsers support footnotes:
+
+```markdown
+Here is a statement.[^1]
+
+[^1]: This is the footnote text.
+```
+
+If you need footnotes in a rendered PDF, use a converter that supports Pandoc-style syntax or embed them manually.
+
+### Math
+
+Pandoc and many modern editors support LaTeX math:
+
+```markdown
+Inline math: $E = mc^2$
+
+Block math:
+
+$$
+\int_a^b f(x) \, dx = F(b) - F(a)
+$$
+```
+
+Math rendering depends on the parser and the output format. HTML usually needs MathJax or KaTeX. PDF converters often need a LaTeX backend.
+
+### Definition lists
+
+Another Pandoc extension:
+
+```markdown
+Term
+: Definition of the term.
+
+Another term
+: Another definition.
+```
+
+### HTML inside Markdown
+
+When Markdown falls short, you can drop into HTML:
+
+```markdown
+<p style="color: red;">This is red text.</p>
+```
+
+This works for layout, embedded video, or attributes that Markdown does not support. It also kills portability, so use it sparingly.
+
+## When to convert Markdown
+
+Markdown is great for writing and version control. It is not great for final documents that must look identical everywhere. That is why converters exist.
+
+If you have a Markdown draft that needs to become a shareable PDF, use the [Markdown to PDF converter](/tools/markdown-to-pdf). It runs in the browser, so your file never leaves your machine.
+
+If you have a PDF and need editable Markdown, use the [PDF to Markdown converter](/tools/pdf-to-markdown). It extracts headings, lists, and paragraphs without uploading anything to a server.
+
+## Markdown cheatsheet
+
+| Element         | Syntax         | Example output              |
+| --------------- | -------------- | --------------------------- |
+| Heading 1       | `# H1`         | H1                          |
+| Heading 2       | `## H2`        | H2                          |
+| Heading 3       | `### H3`       | H3                          |
+| Bold            | `**bold**`     | **bold**                    |
+| Italic          | `*italic*`     | _italic_                    |
+| Strikethrough   | `~~text~~`     | ~~text~~                    |
+| Inline code     | `` `code` ``   | `code`                      |
+| Link            | `[text](url)`  | [text](https://example.com) |
+| Image           | `![alt](url)`  | image                       |
+| Blockquote      | `> quote`      | blockquote                  |
+| Unordered list  | `- item`       | list item                   |
+| Ordered list    | `1. item`      | list item                   |
+| Horizontal rule | `---`          | horizontal rule             |
+| Code block      | ` ```lang `    | syntax-highlighted block    |
+| Task list       | `- [ ] task`   | checkbox                    |
+| Table           | `\| a \| b \|` | table                       |
+
+Print this table, tape it to your monitor, and you will rarely need to look up Markdown syntax again.
+
+## Final notes
+
+Markdown rewards restraint. Use the core syntax for 90% of what you write. Reach for tables, footnotes, and HTML only when the document actually needs them. If you stick to CommonMark or GFM, your files will move between editors, platforms, and converters without surprises.

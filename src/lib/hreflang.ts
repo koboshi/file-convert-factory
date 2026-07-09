@@ -1,4 +1,4 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl } from "@/lib/env"
 import { routing } from "@/i18n/routing"
 
 /**
@@ -6,8 +6,7 @@ import { routing } from "@/i18n/routing"
  * @param pathWithoutLocale - 不带 locale 前缀的路径，如 "/" 或 "/blog/what-is-heic"
  */
 export async function getAlternates(pathWithoutLocale: string) {
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
 
   const languages: Record<string, string> = {}
 

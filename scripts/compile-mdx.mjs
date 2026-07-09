@@ -163,7 +163,6 @@ const mdxComponents = {
 
 const CONTENT_DIR = path.join(process.cwd(), "src", "content", "blog")
 const OUTPUT_DIR = path.join(process.cwd(), "src", "generated")
-const BLOG_DATA_FILE = path.join(OUTPUT_DIR, "blog-data.json")
 
 function calculateReadingTime(content) {
   const words = content.trim().split(/\s+/).length
@@ -199,13 +198,12 @@ function renderMdxToHtml(compiledSource) {
 
 async function compileAllMdx() {
   const mdxCache = {}
-  const blogData = {}
+  const blogDataByLocale = {}
 
   if (!fs.existsSync(CONTENT_DIR)) {
     console.log("No blog content directory found, skipping MDX compilation.")
     fs.mkdirSync(OUTPUT_DIR, { recursive: true })
     fs.writeFileSync(MDX_CACHE_FILE, JSON.stringify(mdxCache, null, 2), "utf-8")
-    fs.writeFileSync(BLOG_DATA_FILE, JSON.stringify(blogData, null, 2), "utf-8")
     return
   }
 
@@ -215,6 +213,7 @@ async function compileAllMdx() {
     const stat = fs.statSync(localeDir)
     if (!stat.isDirectory()) continue
 
+    const localeData = {}
     const files = fs.readdirSync(localeDir).filter((f) => f.endsWith(".mdx"))
     for (const file of files) {
       const filePath = path.join(localeDir, file)
@@ -244,7 +243,7 @@ async function compileAllMdx() {
 
       const htmlContent = renderMdxToHtml(compiledSource)
 
-      blogData[key] = {
+      localeData[slug] = {
         slug,
         title: data.title || slug,
         description: data.description || "",
@@ -257,16 +256,60 @@ async function compileAllMdx() {
         author,
         readingTime: data.readingTime || calculateReadingTime(content),
         headings: extractHeadings(content),
-        compiledContent: compiledSource,
         htmlContent,
       }
     }
+
+    blogDataByLocale[locale] = localeData
   }
 
   fs.mkdirSync(OUTPUT_DIR, { recursive: true })
-  fs.writeFileSync(BLOG_DATA_FILE, JSON.stringify(blogData, null, 2), "utf-8")
+
+  // 删除旧的聚合 blog-data.json
+  const oldBlogDataFile = path.join(OUTPUT_DIR, "blog-data.json")
+  if (fs.existsSync(oldBlogDataFile)) {
+    fs.rmSync(oldBlogDataFile)
+  }
+
+  // 按 locale 写入拆分后的 JSON 文件
+  let totalPosts = 0
+  const generatedLocales = Object.keys(blogDataByLocale)
+  for (const [locale, localeData] of Object.entries(blogDataByLocale)) {
+    const filePath = path.join(OUTPUT_DIR, `blog-data-${locale}.json`)
+    fs.writeFileSync(filePath, JSON.stringify(localeData, null, 2), "utf-8")
+    totalPosts += Object.keys(localeData).length
+  }
+
+  // 生成 TypeScript 索引文件，通过静态 import 把 JSON 打包进 bundle
+  // 避免 Cloudflare Worker 运行时依赖 fs/process.cwd()
+  const indexImports = generatedLocales
+    .map(
+      (locale) =>
+        `import ${locale.replace(/-/g, "_")} from "./blog-data-${locale}.json"`
+    )
+    .join("\n")
+  const indexEntries = generatedLocales
+    .map((locale) => {
+      const identifier = locale.replace(/-/g, "_")
+      return locale === identifier
+        ? `  ${identifier},`
+        : `  "${locale}": ${identifier},`
+    })
+    .join("\n")
+  const indexContent = `${indexImports}
+
+export const blogDataByLocale = {
+${indexEntries}
+}
+`
+  fs.writeFileSync(
+    path.join(OUTPUT_DIR, "blog-data-index.ts"),
+    indexContent,
+    "utf-8"
+  )
+
   console.log(
-    `Compiled ${Object.keys(mdxCache).length} MDX files, generated blog data for ${Object.keys(blogData).length} posts to ${BLOG_DATA_FILE}`
+    `Compiled ${Object.keys(mdxCache).length} MDX files, generated blog data for ${totalPosts} posts across ${generatedLocales.length} locales`
   )
 }
 

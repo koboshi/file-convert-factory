@@ -1,9 +1,9 @@
 import { getTranslations } from "next-intl/server"
+import { getBaseUrl } from "@/lib/env"
 import { getAlternates } from "@/lib/hreflang"
 import { getCanonicalUrl } from "@/lib/canonical"
 import JsonLdScript from "@/components/jsonld-script"
 import { buildGraph } from "@/lib/jsonld"
-import { getCloudflareContext } from "@opennextjs/cloudflare"
 import type { Metadata } from "next"
 
 export async function generateMetadata({
@@ -37,8 +37,7 @@ export default async function PrivacyPage({
   const t = await getTranslations("legal.privacy")
   const sections = t.raw("sections") as LegalSection[]
 
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   const canonicalUrl = `${baseUrl}/${locale}/privacy`
 
   const jsonLd = buildGraph({

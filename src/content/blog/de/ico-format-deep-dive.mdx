@@ -1,7 +1,7 @@
 ---
-title: "ICO-Format entschlüsselt: Struktur, Header und sein Überleben"
-description: "So funktioniert das ICO-Format: Sechs-Byte-Header, Verzeichnisse mit mehreren Auflösungen und warum es trotz PNG und WebP Standard für Windows-Icons und Browser-Favicons bleibt."
-summary: "ICO ist ein Container, kein Bild-Codec. Für Windows 1.0 im Jahr 1985 erfunden, speichert es mehrere Auflösungen desselben Icons in einer Datei, damit das Betriebssystem zur Laufzeit die passende Größe auswählen kann. Hier ist die vollständige technische Aufschlüsselung — vom sechs Byte langen Header bis zur Frage, warum SVG-Favicons es immer noch nicht verdrängt haben."
+title: "ICO-Format: Aufbau, Header und warum es weiterhin genutzt wird"
+description: "Das ICO-Format erklärt: Sechs-Byte-Header, Verzeichnisse mit mehreren Auflösungen und warum es trotz PNG und WebP Standard für Windows-Icons und Browser-Favicons bleibt."
+summary: "ICO ist ein Container, kein Bild-Codec. Für Windows 1.0 im Jahr 1985 erfunden, speichert es mehrere Auflösungen desselben Icons in einer Datei, damit das Betriebssystem zur Laufzeit die passende Größe auswählen kann. Dieser Artikel geht den Aufbau vom sechs Byte langen Header bis zur Frage nach, warum SVG-Favicons es bisher nicht verdrängt haben."
 date: "2026-06-10"
 category: "deep-dives"
 tags:
@@ -22,7 +22,7 @@ author:
 
 Das ist der gesamte Datei-Header. `00 00` ist das Reserved-Feld — immer Null. `01 00` ist das Type-Feld — `1` bedeutet, dass dies eine Icon-Datei ist (Cursor-Dateien verwenden `2`). `03 00` ist das Count-Feld — Little-Endian für `3`, was bedeutet, dass diese ICO drei separate Bilder enthält. Sechs Bytes, um einen Container zu beschreiben, der drei unabhängige Bilddateien aufnimmt. Der Rest der Datei besteht aus Metadaten über diese Bilder, gefolgt von den Bilddaten selbst.
 
-ICO ist weder ein Komprimierungsalgorithmus noch ein Farbraum — es ist ein Container, und zwar der kleinste, primitivste Container-Format, das auf jedem Windows-Rechner und in jedem gängigen Browser noch täglich im Einsatz ist.
+ICO ist weder ein Komprimierungsalgorithmus noch ein Farbraum, es ist ein Container. Genauer gesagt das kleinste und primitivste Containerformat, das auf jedem Windows-Rechner und in jedem gängigen Browser noch täglich im Einsatz ist.
 
 ## Woher ICO kommt
 
@@ -128,7 +128,7 @@ Für 24-Bit- und kleinere BMP-kodierte Icons ohne Alpha ist die AND-Maske der ei
 
 Seit Windows Vista können ICO-Dateien PNG-kodierte Bilder speichern. Die Bilddaten am in `ICONDIRENTRY` angegebenen Offset sind eine rohe PNG-Datei — komplett mit ihrer eigenen `89 50 4E 47`-Signatur und voller PNG-Chunk-Struktur.
 
-Das ist das Format, das du für 256 x 256 Icons willst. Ein 256 x 256 32-Bit-BMP wäre unkomprimiert etwa 262 KB groß. Dasselbe Bild als PNG ist typischerweise 20-60 KB. Moderne Icon-Tools generieren PNG-kodierte Einträge für 256 x 256 und BMP-kodierte Einträge für kleinere Größen und erzielen so die beste Balance aus Kompatibilität und Dateigröße.
+Das ist das Format, das du für 256 x 256 Icons willst. Ein 256 x 256 32-Bit-BMP wäre unkomprimiert etwa 262 KB groß. Dasselbe Bild als PNG ist typischerweise 20-60 KB. Moderne Icon-Tools generieren PNG-kodierte Einträge für 256 x 256 und BMP-kodierte Einträge für kleinere Größen und stimmen so Kompatibilität und Dateigröße ab.
 
 ### Vergleich der Kodierungen
 
@@ -470,6 +470,6 @@ Windows 11 verwendet ICO weiterhin für Anwendungs-Icons, Ordner-Icons und Syste
 
 Verändert hat sich lediglich, wie ICO-Dateien erstellt werden. Moderne Toolchains — IconKitchen, Figma-Plugins, Online-Generatoren — geben ICO-Dateien mit automatisch PNG-kodierten Hochauflösungs-Einträgen aus. Der Container bleibt gleich, nur die Nutzlast wird besser.
 
-ICO ist kein Format, das jemand aus Leidenschaft verwendet. Es funktioniert einfach überall, zerbricht nichts und kostet nichts, um es zu unterstützen. Genau deshalb wird es auch 2035 noch existieren.
+ICO ist kein Format, das jemand aus Leidenschaft verwendet. Es funktioniert einfach überall, zerbricht nichts und kostet nichts, um es zu unterstützen. Deshalb wird es auch 2035 noch verwendet werden.
 
-Wenn du ICO-Dateien aus bestehenden Bildern erstellen musst, wandelt [JPG to ICO](/tools/jpg-to-ico) JPG-, PNG- und WebP-Quellen direkt im Browser in Multi-Resolution-ICO-Dateien um — keine Uploads, keine Server-Verarbeitung. Es generiert die Standard-Größen-Matrix und wählt automatisch PNG-Kodierung für 256 x 256 und BMP-Kodierung für kleinere Größen, sodass du die optimale Balance aus Kompatibilität und Dateigröße erhältst.
+Wenn du ICO-Dateien aus bestehenden Bildern erstellen musst, wandelt [JPG to ICO](/tools/jpg-to-ico) JPG-, PNG- und WebP-Quellen direkt im Browser in Multi-Resolution-ICO-Dateien um — keine Uploads, keine Server-Verarbeitung. Es generiert die Standard-Größen-Matrix und wählt automatisch PNG-Kodierung für 256 x 256 und BMP-Kodierung für kleinere Größen, um Kompatibilität und Dateigröße abzustimmen.

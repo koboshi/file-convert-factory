@@ -152,7 +152,8 @@
     "proTipTextAfter": " to quickly search and jump to any tool.",
     "categories": {
       "imageConversion": "Image Conversion",
-      "textConversion": "Text Conversion"
+      "textConversion": "Text Conversion",
+      "pdfConversion": "PDF Conversion"
     },
     "tools": {
       "heicToJpg": "Batch HEIC to JPG",
@@ -167,8 +168,38 @@
       "jpgToWebpDesc": "Convert JPG to smaller WebP for the web",
       "jpgToIco": "Batch JPG to ICO",
       "jpgToIcoDesc": "Convert JPG to Windows ICO favicon icons",
+      "webpToPng": "Batch WebP to PNG",
+      "webpToPngDesc": "Convert WebP to transparent PNG in your browser",
+      "webpToJpg": "Batch WebP to JPG",
+      "webpToJpgDesc": "Convert WebP to JPG with adjustable quality",
+      "webpToIco": "Batch WebP to ICO",
+      "webpToIcoDesc": "Convert WebP to Windows ICO favicon icons",
       "textRepeater": "Text Repeater",
-      "textRepeaterDesc": "Free online text repeater. Repeat text, emojis & symbols with custom separators up to 10,000×. No signup."
+      "textRepeaterDesc": "Free online text repeater. Repeat text, emojis & symbols with custom separators up to 10,000×. No signup.",
+      "pngToJpg": "Batch PNG to JPG",
+      "pngToJpgDesc": "Convert PNG to JPG with adjustable quality",
+      "pngToWebp": "Batch PNG to WebP",
+      "pngToWebpDesc": "Convert PNG to smaller WebP for the web",
+      "pngToIco": "Batch PNG to ICO",
+      "pngToIcoDesc": "Convert PNG to Windows ICO favicon icons",
+      "bmpToJpg": "Batch BMP to JPG",
+      "bmpToJpgDesc": "Convert BMP images to smaller JPG files in your browser",
+      "bmpToPng": "Batch BMP to PNG",
+      "bmpToPngDesc": "Convert BMP images to lossless PNG in your browser",
+      "bmpToWebp": "Batch BMP to WebP",
+      "bmpToWebpDesc": "Convert BMP images to smaller WebP files in your browser",
+      "bmpToIco": "Batch BMP to ICO",
+      "bmpToIcoDesc": "Convert BMP images to Windows ICO icons in your browser",
+      "pdfToJpg": "Batch PDF to JPG",
+      "pdfToJpgDesc": "Convert PDF pages to JPG images in your browser",
+      "pdfToPng": "Batch PDF to PNG",
+      "pdfToPngDesc": "Convert PDF pages to PNG images in your browser",
+      "pdfToWebp": "Batch PDF to WebP",
+      "pdfToWebpDesc": "Convert PDF pages to WebP images in your browser",
+      "pdfToMarkdown": "Batch PDF to Markdown",
+      "pdfToMarkdownDesc": "Convert PDFs to editable Markdown in your browser",
+      "markdownToPdf": "Batch Markdown to PDF",
+      "markdownToPdfDesc": "Convert Markdown files to PDF documents in your browser"
     }
   },
   "howTo": {
@@ -183,7 +214,7 @@
           },
           {
             "title": "Convert instantly",
-            "description": "The tool runs entirely in your browser. No uploads, no waiting, no server queue."
+            "description": "The tool decodes each HEIC file locally in your browser using WebAssembly. Your files are not uploaded to any server."
           },
           {
             "title": "Download JPG",
@@ -200,7 +231,7 @@
           },
           {
             "title": "Convert instantly",
-            "description": "The tool runs entirely in your browser. No uploads, no waiting, no server queue."
+            "description": "The HEIC decoder runs locally in your browser via WebAssembly. Your files stay on your device throughout the conversion."
           },
           {
             "title": "Download PNG",
@@ -217,7 +248,7 @@
           },
           {
             "title": "Convert instantly",
-            "description": "The tool runs entirely in your browser. No uploads, no waiting, no server queue."
+            "description": "Each HEIC file is decoded locally in your browser using WebAssembly. Nothing is sent to a server."
           },
           {
             "title": "Download WebP",
@@ -234,7 +265,7 @@
           },
           {
             "title": "Convert instantly",
-            "description": "The tool runs entirely in your browser. No uploads, no waiting, no server queue."
+            "description": "The tool reads each JPG file locally in your browser using the Canvas API. Your files are not uploaded to any server."
           },
           {
             "title": "Download PNG",
@@ -251,7 +282,7 @@
           },
           {
             "title": "Convert instantly",
-            "description": "The tool runs entirely in your browser. No uploads, no waiting, no server queue."
+            "description": "Each JPG is processed locally in your browser using the Canvas API. Your files stay on your device."
           },
           {
             "title": "Download WebP",
@@ -268,7 +299,58 @@
           },
           {
             "title": "Convert instantly",
-            "description": "The tool runs entirely in your browser. No uploads, no waiting, no server queue."
+            "description": "The tool resamples each JPG locally in your browser using the Canvas API. Your files are not uploaded."
+          },
+          {
+            "title": "Download ICO",
+            "description": "Download ICO — multi-size icon files ready for Windows and favicon use."
+          }
+        ]
+      },
+      "webpToPng": {
+        "heading": "How to Convert WebP to PNG",
+        "steps": [
+          {
+            "title": "Drop your WebP files",
+            "description": "Drag images from your computer, or click to browse. We accept .webp files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "The tool decodes each WebP file locally in your browser using the Canvas API. Your files stay on your device."
+          },
+          {
+            "title": "Download PNG",
+            "description": "Download PNG — lossless with transparency preserved. Ideal for editing, design, and archival."
+          }
+        ]
+      },
+      "webpToJpg": {
+        "heading": "How to Convert WebP to JPG",
+        "steps": [
+          {
+            "title": "Drop your WebP files",
+            "description": "Drag images from your computer, or click to browse. We accept .webp files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "Each WebP is processed locally in your browser using the Canvas API. Your files are not uploaded to any server."
+          },
+          {
+            "title": "Download JPG",
+            "description": "Download JPG — universal on every device. Use the quality slider to balance size and fidelity."
+          }
+        ]
+      },
+      "webpToIco": {
+        "heading": "How to Convert WebP to ICO",
+        "steps": [
+          {
+            "title": "Drop your WebP files",
+            "description": "Drag images from your computer, or click to browse. We accept .webp files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "The tool reads each WebP locally in your browser using the Canvas API. Your files stay on your device."
           },
           {
             "title": "Download ICO",
@@ -292,6 +374,210 @@
             "description": "The output updates live as you type. Review the stats, then click Copy to save it to your clipboard."
           }
         ]
+      },
+      "pngToJpg": {
+        "heading": "How to Convert PNG to JPG",
+        "steps": [
+          {
+            "title": "Drop your PNG files",
+            "description": "Drag images from your computer, or click to browse. We accept .png files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "The tool reads each PNG file locally in your browser using the Canvas API. Your files are not uploaded to any server."
+          },
+          {
+            "title": "Download JPG",
+            "description": "Download JPG — universal on every device. Transparent areas are filled with white. Use the quality slider to balance size and fidelity."
+          }
+        ]
+      },
+      "pngToWebp": {
+        "heading": "How to Convert PNG to WebP",
+        "steps": [
+          {
+            "title": "Drop your PNG files",
+            "description": "Drag images from your computer, or click to browse. We accept .png files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "Each PNG is processed locally in your browser using the Canvas API. Your files stay on your device."
+          },
+          {
+            "title": "Download WebP",
+            "description": "Download WebP — smaller than PNG with transparency support. Perfect for websites and apps."
+          }
+        ]
+      },
+      "pngToIco": {
+        "heading": "How to Convert PNG to ICO",
+        "steps": [
+          {
+            "title": "Drop your PNG files",
+            "description": "Drag images from your computer, or click to browse. We accept .png files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "The tool converts each PNG locally in your browser using the Canvas API. Your files are not uploaded."
+          },
+          {
+            "title": "Download ICO",
+            "description": "Download ICO — multi-size icon files ready for Windows and favicon use."
+          }
+        ]
+      },
+      "bmpToJpg": {
+        "heading": "How to Convert BMP to JPG",
+        "steps": [
+          {
+            "title": "Drop your BMP files",
+            "description": "Drag images from your computer, or click to browse. We accept .bmp files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "The tool reads each BMP file locally in your browser using the Canvas API. Your files are not uploaded to any server."
+          },
+          {
+            "title": "Download JPG",
+            "description": "Download JPG — smaller and compatible with every device. Use the quality slider to balance size and fidelity."
+          }
+        ]
+      },
+      "bmpToPng": {
+        "heading": "How to Convert BMP to PNG",
+        "steps": [
+          {
+            "title": "Drop your BMP files",
+            "description": "Drag images from your computer, or click to browse. We accept .bmp files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "Each BMP is processed locally in your browser using the Canvas API. Your files stay on your device."
+          },
+          {
+            "title": "Download PNG",
+            "description": "Download PNG — lossless with no compression artifacts. Ideal for editing, design, and archival."
+          }
+        ]
+      },
+      "bmpToWebp": {
+        "heading": "How to Convert BMP to WebP",
+        "steps": [
+          {
+            "title": "Drop your BMP files",
+            "description": "Drag images from your computer, or click to browse. We accept .bmp files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "The tool decodes each BMP locally in your browser using the Canvas API. Your files are not uploaded."
+          },
+          {
+            "title": "Download WebP",
+            "description": "Download WebP — smaller than JPG at the same quality. Perfect for websites and apps."
+          }
+        ]
+      },
+      "bmpToIco": {
+        "heading": "How to Convert BMP to ICO",
+        "steps": [
+          {
+            "title": "Drop your BMP files",
+            "description": "Drag images from your computer, or click to browse. We accept .bmp files."
+          },
+          {
+            "title": "Convert instantly",
+            "description": "Each BMP is read locally in your browser using the Canvas API. Your files stay on your device."
+          },
+          {
+            "title": "Download ICO",
+            "description": "Download ICO — multi-size icon files ready for Windows and favicon use."
+          }
+        ]
+      },
+      "pdfToJpg": {
+        "heading": "How to Convert PDF to JPG",
+        "steps": [
+          {
+            "title": "Drop your PDF files",
+            "description": "Drag PDFs from your computer, or click to browse. We accept multiple files at once."
+          },
+          {
+            "title": "Convert locally",
+            "description": "The tool renders each PDF page directly in your browser using PDF.js. Your files are not uploaded to any server."
+          },
+          {
+            "title": "Download JPG",
+            "description": "Download individual pages or everything as a ZIP. Use the quality slider to balance size and fidelity."
+          }
+        ]
+      },
+      "pdfToPng": {
+        "heading": "How to Convert PDF to PNG",
+        "steps": [
+          {
+            "title": "Drop your PDF files",
+            "description": "Drag PDFs from your computer, or click to browse. We accept multiple files at once."
+          },
+          {
+            "title": "Convert locally",
+            "description": "Each PDF page is rendered locally in your browser via PDF.js. Your files stay on your device."
+          },
+          {
+            "title": "Download PNG",
+            "description": "Download lossless PNG images for each page. Ideal for editing, design, and archival."
+          }
+        ]
+      },
+      "pdfToWebp": {
+        "heading": "How to Convert PDF to WebP",
+        "steps": [
+          {
+            "title": "Drop your PDF files",
+            "description": "Drag PDFs from your computer, or click to browse. We accept multiple files at once."
+          },
+          {
+            "title": "Convert locally",
+            "description": "The tool renders each PDF page directly in your browser using PDF.js. Your files are not uploaded."
+          },
+          {
+            "title": "Download WebP",
+            "description": "Download smaller WebP images for each page. Perfect for websites and apps."
+          }
+        ]
+      },
+      "pdfToMarkdown": {
+        "heading": "How to Convert PDF to Markdown",
+        "steps": [
+          {
+            "title": "Drop your PDF files",
+            "description": "Drag PDFs from your computer, or click to browse. We accept multiple files at once."
+          },
+          {
+            "title": "Extract text locally",
+            "description": "The tool reads each PDF in your browser and pulls out headings, paragraphs, lists, and code blocks as Markdown. Nothing is sent to a server."
+          },
+          {
+            "title": "Download Markdown",
+            "description": "Save the extracted text as a .md file. You can edit it in any text editor or publish it directly."
+          }
+        ]
+      },
+      "markdownToPdf": {
+        "heading": "How to Convert Markdown to PDF",
+        "steps": [
+          {
+            "title": "Drop your Markdown files",
+            "description": "Drag .md, .markdown, or .mdx files from your computer, or click to browse. We accept multiple files at once."
+          },
+          {
+            "title": "Render locally",
+            "description": "The tool parses each Markdown file in your browser and renders it as a styled PDF. Your files stay on your device."
+          },
+          {
+            "title": "Download PDF",
+            "description": "Save the rendered document as a .pdf file. Formatting for headings, lists, links, and code is preserved."
+          }
+        ]
       }
     }
   },
@@ -302,48 +588,72 @@
         "heading": "About HEIC to JPG",
         "paragraphs": [
           "HEIC is Apple's default photo format since iOS 11. It compresses images at half the file size of JPG while keeping the same visual quality. The trade-off: most Windows PCs, Android devices, web platforms, and older apps cannot open it.",
-          "This tool converts HEIC files to JPG directly in your browser. Your photos never leave your device — the conversion runs locally using WebAssembly. No upload queue, no server processing, no privacy risk.",
-          "Output keeps full resolution and color accuracy. At the default 90% quality, the difference from the original is invisible to the eye. JPG opens on every device without extra software — no hidden compression, no watermark, no limit."
+          "This tool converts HEIC files to JPG directly in your browser. The conversion runs locally with WebAssembly, so your photos stay on your device. Nothing is uploaded to a server.",
+          "Output keeps full resolution and color accuracy. At the default 90% quality, the difference from the original is usually invisible. JPG opens on every device without extra software. We do not add watermarks or impose usage limits."
         ]
       },
       "heicToPng": {
         "heading": "About HEIC to PNG",
         "paragraphs": [
           "HEIC is Apple's default photo format since iOS 11. It compresses images at half the file size of JPG while keeping the same visual quality. The trade-off: most Windows PCs, Android devices, web platforms, and older apps cannot open it.",
-          "This tool converts HEIC files to PNG directly in your browser. PNG is a lossless format that supports transparency, making it ideal for design work, editing, and archival. Your photos never leave your device — the conversion runs locally using WebAssembly.",
-          "Output is pixel-perfect: full resolution, exact colors, and transparency preserved. PNG uses lossless compression, so nothing is thrown away. Ideal for design pipelines and archival — no watermark, no limit."
+          "This tool converts HEIC files to PNG directly in your browser. PNG supports transparency and lossless compression, which makes it useful for design work and archival. Because everything runs locally with WebAssembly, your photos never leave your device.",
+          "Output keeps full resolution and color accuracy. PNG preserves transparency and uses lossless compression, so no image data is discarded. We do not add watermarks or impose usage limits."
         ]
       },
       "heicToWebp": {
         "heading": "About HEIC to WebP",
         "paragraphs": [
           "HEIC is Apple's default photo format since iOS 11. It compresses images at half the file size of JPG while keeping the same visual quality. The trade-off: most Windows PCs, Android devices, web platforms, and older apps cannot open it.",
-          "This tool converts HEIC files to WebP directly in your browser. WebP is a modern image format developed by Google that provides superior compression compared to JPG and PNG. Your photos never leave your device — the conversion runs locally using WebAssembly.",
-          "Output matches the original in resolution and color, but at 25–35% smaller file sizes than equivalent JPG. Every modern browser supports it natively — no plugin needed, no watermark, no limit."
+          "This tool converts HEIC files to WebP directly in your browser. WebP typically produces smaller files than JPG at the same visual quality. The conversion runs locally with WebAssembly; your photos are not uploaded.",
+          "Output matches the original in resolution and color, but at 25–35% smaller file sizes than equivalent JPG. WebP is supported by all current browsers. We do not add watermarks or impose usage limits."
         ]
       },
       "jpgToPng": {
         "heading": "About JPG to PNG",
         "paragraphs": [
           "JPG works well for photos, but it has two hard limits: no transparency, and every save throws away more data. If you need to place a logo on a colored background, remove a background, or edit an image repeatedly without quality loss, JPG is the wrong starting point. PNG solves all three problems.",
-          "This tool converts JPG files to PNG directly in your browser. PNG is a lossless format that supports transparency, making it ideal for design work, editing, and archival. Your photos never leave your device — the conversion runs locally using the Canvas API. No upload queue, no server processing, no privacy risk.",
-          "Output is pixel-perfect: full resolution, exact colors, and transparency preserved. PNG uses lossless compression, so nothing is thrown away. Ideal for design pipelines and archival — no watermark, no limit."
+          "This tool converts JPG files to PNG directly in your browser. PNG is a lossless format that supports transparency, making it ideal for design work, editing, and archival. The conversion runs locally using the Canvas API, so your photos stay on your device.",
+          "Output keeps full resolution, exact colors, and transparency preserved. PNG uses lossless compression, so no image data is discarded. We do not add watermarks or impose usage limits."
         ]
       },
       "jpgToWebp": {
         "heading": "About JPG to WebP",
         "paragraphs": [
-          "Page speed is a ranking factor. A 500 KB JPG banner becomes a 320 KB WebP file with no visible difference — that is 180 KB less per visitor. For a product page with twelve images, the savings add up to multiple seconds of load time. WebP is the format Google itself serves on Search, YouTube, and Maps. If your images live on the web, they should probably be WebP.",
-          "This tool converts JPG files to WebP directly in your browser. WebP is a modern image format developed by Google that provides superior compression compared to JPG and PNG. Your photos never leave your device — the conversion runs locally using the Canvas API. No upload queue, no server processing, no privacy risk.",
-          "Output matches the original in resolution and color, but at 25–35% smaller file sizes than equivalent JPG. Every modern browser supports it natively — no plugin needed, no watermark, no limit."
+          "Page speed affects user experience and search rankings. A 500 KB JPG banner often becomes a 320 KB WebP file with no visible difference, which is 180 KB less per visitor. For a product page with twelve images, the savings add up to multiple seconds of load time. WebP works in all current browsers and is a practical choice for images that live on the web.",
+          "This tool converts JPG files to WebP directly in your browser. WebP supports both lossy and lossless compression, and it can produce smaller files than JPG. The conversion runs locally using the Canvas API; your photos never leave your device.",
+          "Output matches the original in resolution and color, but at 25–35% smaller file sizes than equivalent JPG. WebP is supported by all current browsers. We do not add watermarks or impose usage limits."
         ]
       },
       "jpgToIco": {
         "heading": "About JPG to ICO",
         "paragraphs": [
           "A favicon must render sharp at 16×16 pixels in a browser tab and crisp at 256×256 on a high-DPI desktop. JPG was never designed for this — it is a photo format with no native multi-resolution support and no alpha channel for transparent backgrounds. ICO is the container format Windows and browsers expect for icons, holding multiple bitmap sizes in a single file so the OS picks the right one automatically.",
-          "This tool converts JPG files to ICO directly in your browser. ICO is the standard Windows icon format, used for application icons, folder icons, and website favicons. Your photos never leave your device — the conversion runs locally using the Canvas API. No upload queue, no server processing, no privacy risk.",
-          "Automatically generates commonly used icon sizes (16×16 to 256×256) based on your source image in a single ICO file. Sizes larger than the source image are skipped to avoid upscaling artifacts. Perfect for website favicons and Windows application icons — no plugin needed, no watermark, no limit."
+          "This tool converts JPG files to ICO directly in your browser. ICO is the standard Windows icon format, used for application icons, folder icons, and website favicons. The conversion runs locally using the Canvas API, so your photos stay on your device.",
+          "Automatically generates commonly used icon sizes (16×16 to 256×256) based on your source image in a single ICO file. Sizes larger than the source image are skipped to avoid upscaling artifacts. The result works for website favicons and Windows application icons. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "webpToPng": {
+        "heading": "About WebP to PNG",
+        "paragraphs": [
+          "WebP produces smaller files than JPG and supports transparency, which makes it excellent for the web. But not every design tool, old browser, or editing workflow accepts WebP natively. PNG is the safer choice when you need lossless quality, universal compatibility, or a transparent background that every editor understands.",
+          "This tool converts WebP files to PNG directly in your browser. PNG stores every pixel exactly, so resolution, colors, and transparency are preserved without loss. Everything runs locally using the Canvas API; your images are not uploaded.",
+          "Output preserves resolution, colors, and transparency from the original WebP. File sizes will be larger because PNG does not use lossy compression, but nothing is thrown away. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "webpToJpg": {
+        "heading": "About WebP to JPG",
+        "paragraphs": [
+          "WebP is efficient for websites, but it is not accepted everywhere. Some galleries, print services, legacy systems, and social platforms still expect JPG. JPG also has one practical advantage: almost every device and application can open it without extra software.",
+          "This tool converts WebP files to JPG directly in your browser. Because JPG does not support transparency, any transparent areas in the source image are filled with a white background before conversion. The conversion runs locally using the Canvas API, so your images stay on your device.",
+          "Use the quality slider to choose between smaller files and higher fidelity. At the default 90% quality, the difference from the original is usually invisible. Output keeps the original resolution and works on every device. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "webpToIco": {
+        "heading": "About WebP to ICO",
+        "paragraphs": [
+          "A website favicon or Windows application icon needs to look crisp at multiple sizes, from 16×16 in a browser tab to 256×256 on a high-DPI desktop. WebP is not designed for this. ICO is the container format that packs several bitmap sizes into one file, letting the operating system choose the best size automatically.",
+          "This tool converts WebP files to ICO directly in your browser. It generates common icon sizes and packs them into a single ICO file suitable for favicons and Windows icons. The conversion runs locally using the Canvas API; your images are not uploaded.",
+          "Sizes larger than your source image are skipped to avoid blurry upscaling. You can also manually select which sizes to include. The result is a single ICO file ready to use for a website or Windows project. We do not add watermarks or impose usage limits."
         ]
       },
       "textRepeater": {
@@ -352,6 +662,102 @@
           "Text Repeater is a free online tool that repeats any text, emoji, or symbol up to 10,000 times — instantly, in your browser. No signup, no servers, no tracking. Your text never leaves your device.",
           "Three modes cover most use cases. Basic repeats your text with any separator you choose. Numbered adds a sequential number before each line — handy for checklists and templates. WhatsApp forces newline separators and tracks the character count against the 4,096-character limit, so you know exactly when your message is ready to send.",
           "Add custom separators, insert emojis in one tap, and watch the output update live. Use this text repeater for social media captions, test data, decorative borders, vocabulary practice, or any task that needs repeated text."
+        ]
+      },
+      "pngToJpg": {
+        "heading": "About PNG to JPG",
+        "paragraphs": [
+          "PNG is the right choice when you need lossless quality or a transparent background. It preserves every pixel, which makes it ideal for logos, screenshots, and design assets. The downside is file size. A PNG photograph can be several times larger than the equivalent JPG, which matters when you are sharing by email, uploading to a gallery, or printing through a service that caps file size.",
+          "This tool converts PNG files to JPG directly in your browser. JPG is supported by every device, browser, and print service without extra software. Because JPG does not support transparency, transparent areas are filled with a white background before conversion. The conversion runs locally using the Canvas API; your images stay on your device.",
+          "Use the quality slider to choose between smaller files and higher fidelity. At the default 90% quality, the difference from the original is usually invisible. Output keeps the original resolution and works on every device. Transparent areas are filled with white. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "pngToWebp": {
+        "heading": "About PNG to WebP",
+        "paragraphs": [
+          "PNG is excellent for preserving transparency and sharp edges, but its lossless compression produces large files. WebP gives you a smaller file at the same visual quality, and it also supports transparency. That combination makes WebP the better choice for almost any image that will be served on a website or inside an app.",
+          "This tool converts PNG files to WebP directly in your browser. If your source PNG has a transparent background, the WebP output preserves it. The conversion runs locally using the Canvas API, so your images never leave your device.",
+          "At the default 90% quality, the difference from the original PNG is usually invisible while the file size drops significantly. WebP is supported by all current browsers. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "pngToIco": {
+        "heading": "About PNG to ICO",
+        "paragraphs": [
+          "A favicon or application icon has to look sharp at 16×16 pixels in a browser tab and crisp at 256×256 on a high-DPI desktop. PNG alone cannot do that — it is a single-resolution image with no concept of icon sizes. ICO is the container format that packs multiple bitmap sizes into one file, letting the operating system or browser pick the best size automatically.",
+          "This tool converts PNG files to ICO directly in your browser. PNG is a good source for icons because it supports transparency, letting the icon blend into any background. The conversion runs locally using the Canvas API; your images are not uploaded.",
+          "The tool generates common icon sizes (16×16 to 256×256) based on your source image. Sizes larger than the source are skipped to avoid blurry upscaling. The result is a single ICO file ready to use as a favicon or Windows application icon. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "bmpToJpg": {
+        "heading": "About BMP to JPG",
+        "paragraphs": [
+          "BMP is Windows' legacy bitmap format. It stores uncompressed pixels, which keeps decoding simple but produces large files. A 1920 x 1080 24-bit BMP is roughly 6 MB; the same image as a high-quality JPG is usually under 500 KB. If you need to share, email, or upload a BMP, converting to JPG is the practical fix.",
+          "This tool converts BMP files to JPG directly in your browser. JPG is supported by every device and browser, and it produces much smaller files than uncompressed BMP. The conversion runs locally using the Canvas API; your images stay on your device.",
+          "Use the quality slider to choose between smaller files and higher fidelity. At the default 90% quality, the difference from the original is usually invisible. Output keeps the original resolution and works on every device. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "bmpToPng": {
+        "heading": "About BMP to PNG",
+        "paragraphs": [
+          "BMP and PNG are both lossless formats, but BMP stores pixels uncompressed while PNG applies DEFLATE compression. That means a PNG converted from a BMP is typically much smaller without any loss in quality. PNG also handles transparency, though standard BMP files do not contain an alpha channel.",
+          "This tool converts BMP files to PNG directly in your browser. PNG applies lossless DEFLATE compression to the same pixel data, so files get smaller without any quality loss. The conversion runs locally using the Canvas API, so your images are not uploaded.",
+          "Output keeps full resolution, exact colors, and no compression artifacts. PNG uses lossless compression, so nothing is thrown away. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "bmpToWebp": {
+        "heading": "About BMP to WebP",
+        "paragraphs": [
+          "WebP is a modern image format that compresses better than JPG and PNG. Converting a BMP to WebP replaces its uncompressed pixel grid with efficient lossy or lossless encoding, cutting file size by 50% or more while preserving visual quality.",
+          "This tool converts BMP files to WebP directly in your browser. WebP replaces the uncompressed BMP pixel grid with efficient lossy or lossless encoding. The conversion runs locally using the Canvas API; your images stay on your device.",
+          "Output matches the original in resolution and color, but at a much smaller file size. WebP is supported by all current browsers. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "bmpToIco": {
+        "heading": "About BMP to ICO",
+        "paragraphs": [
+          "ICO is the standard Windows icon format. It is used for application icons, folder icons, and website favicons. A single ICO file can hold multiple image sizes, letting the operating system or browser pick the best one automatically.",
+          "This tool converts BMP files to ICO directly in your browser. It generates common icon sizes and packs them into a single ICO file suitable for favicons and Windows icons. The conversion runs locally using the Canvas API, so your images are not uploaded.",
+          "Sizes larger than your source image are skipped to avoid blurry upscaling. You can also manually select which sizes to include. The result is a single ICO file ready to use for a website or Windows project. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "pdfToJpg": {
+        "heading": "About PDF to JPG",
+        "paragraphs": [
+          "PDFs are great for sharing documents, but many platforms want an image. A screenshot of a page is low resolution and hard to batch. Converting PDF pages to JPG gives you one image per page at the original document size, ready for galleries, email, or social media.",
+          "This tool renders each PDF page directly in your browser. The conversion runs locally using PDF.js, so your files stay on your device. Nothing is uploaded to a server.",
+          "Output keeps the original page dimensions. For multi-page PDFs, each page becomes a separate JPG. Use the quality slider to choose between smaller files and higher fidelity. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "pdfToPng": {
+        "heading": "About PDF to PNG",
+        "paragraphs": [
+          "PDFs preserve document layout, but not every app accepts them. Converting PDF pages to PNG gives you a lossless image per page with transparency support, ready for design tools, presentations, or archival.",
+          "This tool renders each PDF page directly in your browser. Output is PNG, a lossless format that supports transparency. The conversion runs locally using PDF.js, so your files stay on your device.",
+          "Output keeps full page dimensions and exact colors. For multi-page PDFs, each page becomes a separate PNG. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "pdfToWebp": {
+        "heading": "About PDF to WebP",
+        "paragraphs": [
+          "PDFs are heavy for web use. Converting PDF pages to WebP cuts file size while keeping visual quality, which matters when you are embedding pages on a website or inside an app.",
+          "This tool renders each PDF page directly in your browser. Output is WebP, which produces smaller files than JPG at similar quality. The conversion runs locally using PDF.js, so your files stay on your device.",
+          "Output matches the original page dimensions at a smaller file size than JPG. For multi-page PDFs, each page becomes a separate WebP. WebP is supported by all current browsers. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "pdfToMarkdown": {
+        "heading": "About PDF to Markdown",
+        "paragraphs": [
+          "PDFs preserve visual layout, but the text inside them is hard to edit, quote, or reuse. Converting a PDF to Markdown gives you a plain-text version with headings, lists, and paragraphs formatted for editors, wikis, and static site generators.",
+          "This tool extracts the text structure from each PDF directly in your browser. It produces Markdown with headings, paragraphs, lists, code blocks, and links when the original layout makes them clear enough to identify. Nothing is uploaded to a server.",
+          "Output is a single .md file per PDF. Complex layouts, tables, and embedded images may not translate perfectly. We do not add watermarks or impose usage limits."
+        ]
+      },
+      "markdownToPdf": {
+        "heading": "About Markdown to PDF",
+        "paragraphs": [
+          "Markdown is the standard format for README files, documentation, and notes, but not everyone can read raw .md files. Converting Markdown to PDF gives you a formatted document that opens on any device and prints well.",
+          "This tool parses each Markdown file in your browser and renders it as a PDF page. Headings, paragraphs, lists, links, code blocks, and blockquotes are styled consistently. Your files stay on your device; nothing is uploaded.",
+          "Output is a single PDF per Markdown file. The renderer uses standard fonts and a simple A4 layout. We do not add watermarks or impose usage limits."
         ]
       }
     }
@@ -381,11 +787,11 @@
         },
         {
           "question": "Do I need to sign up or pay?",
-          "answer": "No. There is no account, no watermark, no subscription, and no \"upgrade for HD\" trap. Every feature is free and unlimited."
+          "answer": "No. You do not need an account, and we never add watermarks or charge for HD output. Every feature is free and unlimited."
         },
         {
           "question": "Is my photo data safe?",
-          "answer": "Yes. All conversions happen entirely in your browser using WebAssembly. Your photos never leave your device — no uploads, no servers, no logging."
+          "answer": "Yes. All conversions run in your browser using WebAssembly. Your photos stay on your device and are not uploaded or logged."
         }
       ],
       "heicToPng": [
@@ -407,11 +813,11 @@
         },
         {
           "question": "Do I need to sign up or pay?",
-          "answer": "No. There is no account, no watermark, no subscription, and no \"upgrade for HD\" trap. Every feature is free and unlimited."
+          "answer": "No. We do not ask you to subscribe, add watermarks, or hide higher quality behind a paywall. The tool is free to use."
         },
         {
           "question": "Is my photo data safe?",
-          "answer": "Yes. All conversions happen entirely in your browser using WebAssembly. Your photos never leave your device — no uploads, no servers, no logging."
+          "answer": "Yes. The HEIC decoder runs locally in your browser via WebAssembly. Your files never leave your device."
         }
       ],
       "heicToWebp": [
@@ -433,11 +839,11 @@
         },
         {
           "question": "Do I need to sign up or pay?",
-          "answer": "No. There is no account, no watermark, no subscription, and no \"upgrade for HD\" trap. Every feature is free and unlimited."
+          "answer": "No. There are no fees, no subscriptions, and no watermarks. Every feature is free and unlimited."
         },
         {
           "question": "Is my photo data safe?",
-          "answer": "Yes. All conversions happen entirely in your browser using WebAssembly. Your photos never leave your device — no uploads, no servers, no logging."
+          "answer": "Yes. Everything is processed in your browser with WebAssembly. We do not upload, store, or log your photos."
         }
       ],
       "jpgToPng": [
@@ -459,11 +865,11 @@
         },
         {
           "question": "Do I need to sign up or pay?",
-          "answer": "No. There is no account, no watermark, no subscription, and no \"upgrade for HD\" trap. Every feature is free and unlimited."
+          "answer": "No. You can convert as many files as you want without signing up. We do not watermark output or limit usage."
         },
         {
           "question": "Is my photo data safe?",
-          "answer": "Yes. All conversions happen entirely in your browser using the Canvas API. Your photos never leave your device — no uploads, no servers, no logging."
+          "answer": "Yes. All conversions run in your browser using the Canvas API. Your photos stay on your device and are not uploaded or logged."
         }
       ],
       "jpgToWebp": [
@@ -485,11 +891,11 @@
         },
         {
           "question": "Do I need to sign up or pay?",
-          "answer": "No. There is no account, no watermark, no subscription, and no \"upgrade for HD\" trap. Every feature is free and unlimited."
+          "answer": "No. The converter is completely free. We do not charge, subscribe, or watermark your files."
         },
         {
           "question": "Is my photo data safe?",
-          "answer": "Yes. All conversions happen entirely in your browser using the Canvas API. Your photos never leave your device — no uploads, no servers, no logging."
+          "answer": "Yes. The conversion happens locally in your browser via the Canvas API. Your files never leave your device."
         }
       ],
       "jpgToIco": [
@@ -511,11 +917,89 @@
         },
         {
           "question": "Do I need to sign up or pay?",
-          "answer": "No. There is no account, no watermark, no subscription, and no \"upgrade for HD\" trap. Every feature is free and unlimited."
+          "answer": "No. No account is required and no watermark is added. The tool is free to use, with no limits."
         },
         {
           "question": "Is my photo data safe?",
-          "answer": "Yes. All conversions happen entirely in your browser using the Canvas API. Your photos never leave your device — no uploads, no servers, no logging."
+          "answer": "Yes. Everything is processed in your browser with the Canvas API. We do not upload, store, or log your images."
+        }
+      ],
+      "webpToPng": [
+        {
+          "question": "Why convert WebP to PNG?",
+          "answer": "PNG is a lossless format that supports transparency and is accepted by almost every image editor, browser, and design tool. If your WebP file needs to be edited, archived, or opened in software that does not support WebP, PNG is the reliable choice."
+        },
+        {
+          "question": "What is PNG format?",
+          "answer": "PNG is a lossless image format that supports transparency. Unlike JPG or WebP, it does not throw away image data during compression, which makes it ideal for graphics with sharp edges, text, logos, and any image where you need a transparent background."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Yes. PNG uses lossless compression, meaning no image data is thrown away. Resolution, color accuracy, and any transparency from the original WebP are preserved exactly. The trade-off is larger file sizes compared to the original WebP."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most WebP images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. You do not need to register, and we never add watermarks or charge for HD output. Every feature is free and unlimited."
+        },
+        {
+          "question": "Is my photo data safe?",
+          "answer": "Yes. All conversions run in your browser using the Canvas API. Your images stay on your device and are not uploaded or logged."
+        }
+      ],
+      "webpToJpg": [
+        {
+          "question": "Why convert WebP to JPG?",
+          "answer": "JPG is the most widely supported image format. Converting WebP to JPG makes the image compatible with older browsers, social platforms, print services, and any workflow that does not yet accept WebP."
+        },
+        {
+          "question": "What happens to transparency?",
+          "answer": "JPG does not support transparency. Any transparent areas in the source WebP are filled with a white background before conversion. The rest of the image is preserved at the quality level you select."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Resolution and color accuracy are fully preserved. JPG is a lossy format, so some data is discarded during compression. At the default 90% quality, the difference is invisible to the naked eye. You can lower the slider for smaller files, though values below 70% may introduce visible artifacts."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most WebP images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. We do not ask you to subscribe, add watermarks, or hide higher quality behind a paywall. The tool is free to use."
+        },
+        {
+          "question": "Is my photo data safe?",
+          "answer": "Yes. The conversion happens locally in your browser via the Canvas API. Your files never leave your device."
+        }
+      ],
+      "webpToIco": [
+        {
+          "question": "Why convert WebP to ICO?",
+          "answer": "ICO is the standard Windows icon format. It is used for application icons, folder icons, and website favicons. Converting your WebP images to ICO creates multi-size icon files that work across all Windows versions and browsers."
+        },
+        {
+          "question": "What is ICO format?",
+          "answer": "ICO is the standard Windows icon format. It is a container that holds multiple image sizes in one file. Windows uses it for application and folder icons, while websites use it as the favicon displayed in browser tabs."
+        },
+        {
+          "question": "What icon sizes are generated?",
+          "answer": "The tool generates common standard sizes (16×16, 24×24, 32×32, 48×48, 64×64, 128×128, and 256×256) based on your source image. Sizes larger than the source image are automatically skipped to avoid upscaling artifacts. You can also manually select which sizes to include before converting."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most WebP images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. There are no fees, no subscriptions, and no watermarks. Every feature is free and unlimited."
+        },
+        {
+          "question": "Is my photo data safe?",
+          "answer": "Yes. Everything is processed in your browser with the Canvas API. We do not upload, store, or log your images."
         }
       ],
       "textRepeater": [
@@ -538,6 +1022,318 @@
         {
           "question": "Can I use custom separators?",
           "answer": "Yes. Pick Custom from the separator options and type any text, symbol, or emoji you want between repetitions."
+        }
+      ],
+      "pngToJpg": [
+        {
+          "question": "Why convert PNG to JPG?",
+          "answer": "JPG files are smaller and open on every device, browser, and print service. If you do not need transparency and want easier sharing, uploading, or printing, JPG is the more practical format."
+        },
+        {
+          "question": "What happens to transparency?",
+          "answer": "JPG does not support transparency. Any transparent areas in the source PNG are filled with a white background before conversion. The rest of the image is preserved at the quality level you select."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Resolution and color accuracy are fully preserved. JPG is a lossy format, so some data is discarded during compression. At the default 90% quality, the difference is invisible to the naked eye. You can lower the slider for smaller files, though values below 70% may introduce visible artifacts."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most PNG images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. You can convert as many files as you want without signing up. We do not watermark output or limit usage."
+        },
+        {
+          "question": "Is my photo data safe?",
+          "answer": "Yes. All conversions run in your browser using the Canvas API. Your images stay on your device and are not uploaded or logged."
+        }
+      ],
+      "pngToWebp": [
+        {
+          "question": "Why convert PNG to WebP?",
+          "answer": "WebP produces smaller files than PNG at the same visual quality and supports transparency. It is the better choice for images that will be used on websites or in apps."
+        },
+        {
+          "question": "Does WebP support transparency?",
+          "answer": "Yes. If your source PNG has a transparent background, the converted WebP will preserve it. This makes WebP a direct replacement for PNG in many web workflows."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Resolution and color accuracy are fully preserved. WebP uses a more efficient lossy compression than PNG, so you get smaller files at the same visual quality. At the default 90% setting, the difference from the original is invisible. You can adjust the slider to find your preferred balance between size and fidelity."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most PNG images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. The converter is completely free. We do not charge, subscribe, or watermark your files."
+        },
+        {
+          "question": "Is my photo data safe?",
+          "answer": "Yes. The conversion happens locally in your browser via the Canvas API. Your files never leave your device."
+        }
+      ],
+      "pngToIco": [
+        {
+          "question": "Why convert PNG to ICO?",
+          "answer": "ICO is the standard Windows icon format. It is used for application icons, folder icons, and website favicons. Converting your PNG images to ICO creates multi-size icon files that work across all Windows versions and browsers."
+        },
+        {
+          "question": "What is ICO format?",
+          "answer": "ICO is the standard Windows icon format. It is a container that holds multiple image sizes in one file. Windows uses it for application and folder icons, while websites use it as the favicon displayed in browser tabs."
+        },
+        {
+          "question": "What icon sizes are generated?",
+          "answer": "The tool generates common standard sizes (16×16, 24×24, 32×32, 48×48, 64×64, 128×128, and 256×256) based on your source image. Sizes larger than the source image are automatically skipped to avoid upscaling artifacts. You can also manually select which sizes to include before converting."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most PNG images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. No account is required and no watermark is added. The tool is free to use, with no limits."
+        },
+        {
+          "question": "Is my photo data safe?",
+          "answer": "Yes. Everything is processed in your browser with the Canvas API. We do not upload, store, or log your images."
+        }
+      ],
+      "bmpToJpg": [
+        {
+          "question": "Why convert BMP to JPG?",
+          "answer": "BMP files are uncompressed and large. Converting to JPG reduces file size by 80-95% with little visible quality loss, making the image easier to share, upload, or email."
+        },
+        {
+          "question": "What is BMP format?",
+          "answer": "BMP is a Windows bitmap format that stores raw pixels with minimal compression. It keeps full quality but produces large files and has no transparency support in most variants."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Resolution and color accuracy are fully preserved. JPG is a lossy format, so some data is discarded during compression. At the default 90% quality, the difference is invisible to the naked eye."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most BMP images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. You do not need an account, and we never add watermarks or charge for HD output. Every feature is free and unlimited."
+        },
+        {
+          "question": "Is my image data safe?",
+          "answer": "Yes. All conversions run in your browser using the Canvas API. Your images stay on your device and are not uploaded or logged."
+        }
+      ],
+      "bmpToPng": [
+        {
+          "question": "Why convert BMP to PNG?",
+          "answer": "PNG applies lossless compression to the same pixel data, so you get a smaller file with identical quality. PNG is also more widely supported in design tools and web workflows than BMP."
+        },
+        {
+          "question": "What is PNG format?",
+          "answer": "PNG is a lossless image format that supports transparency. Unlike BMP, it compresses the image data, which makes files smaller without throwing away any pixels."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Yes. PNG uses lossless compression, meaning no image data is thrown away. Resolution and color accuracy are preserved exactly."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most BMP images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. We do not ask you to subscribe, add watermarks, or hide higher quality behind a paywall. The tool is free to use."
+        },
+        {
+          "question": "Is my image data safe?",
+          "answer": "Yes. The conversion happens locally in your browser via the Canvas API. Your files never leave your device."
+        }
+      ],
+      "bmpToWebp": [
+        {
+          "question": "Why convert BMP to WebP?",
+          "answer": "WebP produces smaller files than both JPG and PNG. Converting a BMP to WebP is the fastest way to shrink a large uncompressed image for websites and modern apps."
+        },
+        {
+          "question": "What is WebP format?",
+          "answer": "WebP is a modern image format developed by Google. It supports both lossy and lossless compression and typically delivers 25-35% smaller files than JPG at the same visual quality."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Resolution and color accuracy are fully preserved. WebP uses efficient lossy compression, so you get smaller files with no visible difference at the default 90% quality."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most BMP images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. There are no fees, no subscriptions, and no watermarks. Every feature is free and unlimited."
+        },
+        {
+          "question": "Is my image data safe?",
+          "answer": "Yes. Everything is processed in your browser with the Canvas API. We do not upload, store, or log your images."
+        }
+      ],
+      "bmpToIco": [
+        {
+          "question": "Why convert BMP to ICO?",
+          "answer": "ICO is the standard format for Windows icons and website favicons. It packs multiple sizes into one file so the OS can pick the best resolution for each context."
+        },
+        {
+          "question": "What is ICO format?",
+          "answer": "ICO is a container format that holds multiple bitmap sizes in one file. Windows uses it for application and folder icons; websites use it as the favicon shown in browser tabs."
+        },
+        {
+          "question": "What icon sizes are generated?",
+          "answer": "The tool generates common standard sizes (16×16, 24×24, 32×32, 48×48, 64×64, 128×128, and 256×256) based on your source image. Sizes larger than the source image are automatically skipped to avoid upscaling artifacts."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory. Most BMP images convert instantly."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. You can convert as many files as you want without signing up. We do not watermark output or limit usage."
+        },
+        {
+          "question": "Is my image data safe?",
+          "answer": "Yes. All conversions run in your browser using the Canvas API. Your images stay on your device and are not uploaded or logged."
+        }
+      ],
+      "pdfToJpg": [
+        {
+          "question": "Why convert PDF to JPG?",
+          "answer": "JPG is accepted by almost every gallery, email client, social platform, and content management system. Converting PDF pages to JPG turns each page into a universally readable image."
+        },
+        {
+          "question": "What is JPG format?",
+          "answer": "JPG (or JPEG) is a lossy image format that keeps file sizes small while maintaining good visual quality for photographs and scans. Every device, browser, and image editor supports it without extra software."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Resolution and page dimensions are fully preserved. JPG is a lossy format, so some data is discarded during compression. At the default 90% quality setting, the difference is invisible to the naked eye. You can lower the slider if you need smaller files."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory and the number of pages in the PDF."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. The converter is completely free. We do not charge, subscribe, or watermark your files."
+        },
+        {
+          "question": "Is my PDF data safe?",
+          "answer": "Yes. All rendering happens in your browser using PDF.js. Your PDFs stay on your device and are not uploaded or logged."
+        }
+      ],
+      "pdfToPng": [
+        {
+          "question": "Why convert PDF to PNG?",
+          "answer": "PNG is a lossless format that supports transparency and is accepted by almost every image editor and design tool. Converting PDF pages to PNG is the right choice when you need to edit, archive, or place pages on colored backgrounds."
+        },
+        {
+          "question": "What is PNG format?",
+          "answer": "PNG is a lossless image format that supports transparency. Unlike JPG, it does not throw away image data during compression, which makes it ideal for graphics with sharp edges, text, and design assets."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Yes. PNG uses lossless compression, meaning no image data is thrown away. Page dimensions, color accuracy, and any transparent areas are preserved exactly. The trade-off is larger file sizes compared to JPG or WebP."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory and the number of pages in the PDF."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. No account is required and no watermark is added. The tool is free to use, with no limits."
+        },
+        {
+          "question": "Is my PDF data safe?",
+          "answer": "Yes. Each page is rendered locally in your browser via PDF.js. Your files never leave your device."
+        }
+      ],
+      "pdfToWebp": [
+        {
+          "question": "Why convert PDF to WebP?",
+          "answer": "WebP produces smaller files than JPG at the same visual quality, which makes it the better choice for websites, apps, and any digital workflow where file size matters."
+        },
+        {
+          "question": "What is WebP format?",
+          "answer": "WebP is a modern image format developed by Google. It compresses better than both JPG and PNG — smaller files at the same visual quality — and supports both lossy and lossless compression plus transparency. Most modern browsers and platforms support it."
+        },
+        {
+          "question": "Will the image quality be preserved?",
+          "answer": "Resolution and page dimensions are fully preserved. WebP uses a more efficient lossy compression than JPG, so you get smaller files at the same visual quality. At the default 90% setting, the difference from the original is invisible."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory and the number of pages in the PDF."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. You do not need to register, and we never add watermarks or charge for HD output. Every feature is free and unlimited."
+        },
+        {
+          "question": "Is my PDF data safe?",
+          "answer": "Yes. Everything is processed in your browser with PDF.js. We do not upload, store, or log your PDFs."
+        }
+      ],
+      "pdfToMarkdown": [
+        {
+          "question": "Why convert PDF to Markdown?",
+          "answer": "Markdown is easy to edit, search, and publish. Converting a PDF to Markdown gives you structured plain text you can use in editors, wikis, and static site generators."
+        },
+        {
+          "question": "What is Markdown format?",
+          "answer": "Markdown is a lightweight markup language that uses plain text symbols like # for headings and - for lists. It converts cleanly to HTML, PDF, and other formats, and can be edited in any text editor."
+        },
+        {
+          "question": "Will the formatting be preserved?",
+          "answer": "The tool preserves headings, paragraphs, lists, code blocks, and links when the PDF layout makes them clear enough to identify. Complex tables, multi-column layouts, and embedded images may not translate perfectly."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory and the size of the PDF."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. No account is required and no watermark is added. The tool is free to use, with no limits."
+        },
+        {
+          "question": "Is my PDF data safe?",
+          "answer": "Yes. The conversion runs entirely in your browser using pdf2md. Your PDFs are not uploaded, stored, or logged."
+        }
+      ],
+      "markdownToPdf": [
+        {
+          "question": "Why convert Markdown to PDF?",
+          "answer": "PDF is a fixed-layout document format that opens on any device. Converting Markdown to PDF gives you a shareable, printable file from plain text notes or documentation."
+        },
+        {
+          "question": "What is PDF format?",
+          "answer": "PDF (Portable Document Format) preserves fonts, layout, and formatting across different devices and operating systems. It is the standard format for sharing documents that need to look the same everywhere."
+        },
+        {
+          "question": "Will the formatting be preserved?",
+          "answer": "Headings, paragraphs, lists, links, code blocks, and blockquotes are styled consistently in the output PDF. Inline formatting like bold, italic, and strikethrough is also preserved."
+        },
+        {
+          "question": "Is there a file size limit?",
+          "answer": "There is no hard limit. Since processing runs locally in your browser, the practical limit depends on your device's memory and the length of the Markdown file."
+        },
+        {
+          "question": "Do I need to sign up or pay?",
+          "answer": "No. You do not need to register, and we never add watermarks or charge for output. The tool is free to use, with no limits."
+        },
+        {
+          "question": "Is my Markdown data safe?",
+          "answer": "Yes. The conversion runs entirely in your browser. Your Markdown files are not uploaded, stored, or logged."
         }
       ]
     }
@@ -722,7 +1518,7 @@
         "qualityHint": "Minimum 50% to avoid severe artifacts",
         "uploadTitle": "Upload",
         "dropzoneTitle": "Drop HEIC files or folder here",
-        "dropzoneActive": "Release to drop files or folder",
+        "dropzoneActive": "Release to drop files or folders",
         "dropzoneHint": "Click to browse — supports .heic, .heif, .hif",
         "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
         "dropzoneHintWithFiles": "Click to add more files",
@@ -767,7 +1563,7 @@
         "qualityHint": "PNG is lossless — quality setting does not apply",
         "uploadTitle": "Upload",
         "dropzoneTitle": "Drop HEIC files or folder here",
-        "dropzoneActive": "Release to drop files or folder",
+        "dropzoneActive": "Release to drop files or folders",
         "dropzoneHint": "Click to browse — supports .heic, .heif, .hif",
         "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
         "dropzoneHintWithFiles": "Click to add more files",
@@ -812,7 +1608,7 @@
         "qualityHint": "Minimum 50% to avoid severe artifacts",
         "uploadTitle": "Upload",
         "dropzoneTitle": "Drop HEIC files or folder here",
-        "dropzoneActive": "Release to drop files or folder",
+        "dropzoneActive": "Release to drop files or folders",
         "dropzoneHint": "Click to browse — supports .heic, .heif, .hif",
         "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
         "dropzoneHintWithFiles": "Click to add more files",
@@ -856,7 +1652,7 @@
       "qualityHint": "PNG is lossless — quality setting does not apply",
       "uploadTitle": "Upload",
       "dropzoneTitle": "Drop JPG files or folder here",
-      "dropzoneActive": "Release to drop files or folder",
+      "dropzoneActive": "Release to drop files or folders",
       "dropzoneHint": "Click to browse — supports .jpg, .jpeg",
       "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
       "dropzoneHintWithFiles": "Click to add more files",
@@ -899,7 +1695,7 @@
       "qualityHint": "Minimum 50% to avoid severe artifacts",
       "uploadTitle": "Upload",
       "dropzoneTitle": "Drop JPG files or folder here",
-      "dropzoneActive": "Release to drop files or folder",
+      "dropzoneActive": "Release to drop files or folders",
       "dropzoneHint": "Click to browse — supports .jpg, .jpeg",
       "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
       "dropzoneHintWithFiles": "Click to add more files",
@@ -942,7 +1738,7 @@
       "qualityHint": "ICO is lossless — quality setting does not apply",
       "uploadTitle": "Upload",
       "dropzoneTitle": "Drop JPG files or folder here",
-      "dropzoneActive": "Release to drop files or folder",
+      "dropzoneActive": "Release to drop files or folders",
       "dropzoneHint": "Click to browse — supports .jpg, .jpeg",
       "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
       "dropzoneHintWithFiles": "Click to add more files",
@@ -953,6 +1749,137 @@
       "doneCount": "{count} done",
       "failedCount": "{count} failed",
       "noHeicFound": "No JPG files found. Please select files with .jpg or .jpeg extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "iconSizesTitle": "Icon Sizes",
+      "iconSizesHint": "Select which sizes to include in the ICO file. Sizes larger than your source image are automatically skipped.",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      }
+    },
+    "webpToPng": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "qualityHint": "PNG is lossless — quality setting does not apply",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop WebP files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .webp",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} WebP files added",
+      "fileAdded": "1 WebP file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No WebP files found. Please select files with .webp extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      }
+    },
+    "webpToJpg": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "qualityHint": "Minimum 50% to avoid severe artifacts",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop WebP files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .webp",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} WebP files added",
+      "fileAdded": "1 WebP file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No WebP files found. Please select files with .webp extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      }
+    },
+    "webpToIco": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "qualityHint": "ICO is lossless — quality setting does not apply",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop WebP files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .webp",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} WebP files added",
+      "fileAdded": "1 WebP file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No WebP files found. Please select files with .webp extension.",
       "downloadAll": "Download All",
       "clearFailed": "Clear Failed",
       "clearAll": "Clear All",
@@ -1021,6 +1948,450 @@
         "currentSeparatorLabel": "Current separator",
         "copyResultButton": "Copy"
       }
+    },
+    "pngToJpg": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop PNG files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .png",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} PNG files added",
+      "fileAdded": "1 PNG file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No PNG files found. Please select files with .png extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      },
+      "qualityHint": "Minimum 50% to avoid severe artifacts"
+    },
+    "pngToWebp": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop PNG files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .png",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} PNG files added",
+      "fileAdded": "1 PNG file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No PNG files found. Please select files with .png extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      },
+      "qualityHint": "Minimum 50% to avoid severe artifacts"
+    },
+    "pngToIco": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop PNG files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .png",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} PNG files added",
+      "fileAdded": "1 PNG file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No PNG files found. Please select files with .png extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      },
+      "qualityHint": "ICO is lossless — quality setting does not apply",
+      "iconSizesTitle": "Icon Sizes",
+      "iconSizesHint": "Select which sizes to include in the ICO file. Sizes larger than your source image are automatically skipped."
+    },
+    "bmpToJpg": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "qualityHint": "Minimum 50% to avoid severe artifacts",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop BMP files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .bmp",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} BMP files added",
+      "fileAdded": "1 BMP file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No BMP files found. Please select files with .bmp extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      }
+    },
+    "bmpToPng": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "qualityHint": "PNG is lossless — quality setting does not apply",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop BMP files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .bmp",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} BMP files added",
+      "fileAdded": "1 BMP file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No BMP files found. Please select files with .bmp extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      }
+    },
+    "bmpToWebp": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "qualityHint": "Minimum 50% to avoid severe artifacts",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop BMP files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .bmp",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} BMP files added",
+      "fileAdded": "1 BMP file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No BMP files found. Please select files with .bmp extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      }
+    },
+    "bmpToIco": {
+      "chooseImages": "Choose Images",
+      "chooseFolder": "Choose Folder",
+      "convert": "Convert",
+      "quality": "Quality",
+      "qualityHint": "ICO is lossless — quality setting does not apply",
+      "uploadTitle": "Upload",
+      "dropzoneTitle": "Drop BMP files or folder here",
+      "dropzoneActive": "Release to drop files or folders",
+      "dropzoneHint": "Click to browse — supports .bmp",
+      "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+      "dropzoneHintWithFiles": "Click to add more files",
+      "filesAdded": "{count} BMP files added",
+      "fileAdded": "1 BMP file added",
+      "fileListTitle": "Files ({count})",
+      "pendingCount": "{count} ready",
+      "doneCount": "{count} done",
+      "failedCount": "{count} failed",
+      "noHeicFound": "No BMP files found. Please select files with .bmp extension.",
+      "downloadAll": "Download All",
+      "clearFailed": "Clear Failed",
+      "clearAll": "Clear All",
+      "tipsTitle": "Tips",
+      "clearAllModalTitle": "Clear all files?",
+      "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+      "cancel": "Cancel",
+      "confirmClear": "Clear All",
+      "removeModalTitle": "Remove this file?",
+      "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+      "confirmRemove": "Remove",
+      "statusPending": "Ready",
+      "statusQueued": "Waiting",
+      "statusConverting": "Converting",
+      "statusDone": "Done",
+      "statusError": "Failed",
+      "queuedCount": "{count} waiting",
+      "convertingCount": "{count} converting",
+      "iconSizesTitle": "Icon Sizes",
+      "iconSizesHint": "Select which sizes to include in the ICO file. Sizes larger than your source image are automatically skipped.",
+      "error": {
+        "unsupported": "Unsupported format",
+        "actuallyFormat": "File is actually {format}",
+        "conversionFailed": "Conversion failed"
+      }
+    },
+    "pdfToImage": {
+      "hero": {
+        "chooseFiles": "Choose PDFs",
+        "chooseFolder": "Choose Folder",
+        "convert": "Convert",
+        "quality": "Quality",
+        "qualityHint": "Adjust output quality. Ignored for lossless PNG.",
+        "uploadTitle": "Upload",
+        "dropzoneTitle": "Drop PDF files or folders here",
+        "dropzoneActive": "Release to drop files or folders",
+        "dropzoneHint": "Click to browse — supports .pdf",
+        "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+        "dropzoneHintWithFiles": "Click to add more files",
+        "filesAdded": "{count} PDF files added",
+        "fileAdded": "1 PDF file added",
+        "fileListTitle": "Files ({count})",
+        "pendingCount": "{count} ready",
+        "queuedCount": "{count} waiting",
+        "convertingCount": "{count} converting",
+        "doneCount": "{count} done",
+        "failedCount": "{count} failed",
+        "noPdfFound": "No PDF files found. Please select files with .pdf extension.",
+        "downloadAll": "Download All",
+        "clearFailed": "Clear Failed",
+        "clearAll": "Clear All",
+        "tipsTitle": "Tips",
+        "removeModalTitle": "Remove this file?",
+        "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+        "confirmRemove": "Remove",
+        "cancel": "Cancel",
+        "statusPending": "Ready",
+        "statusQueued": "Waiting",
+        "statusConverting": "Converting",
+        "statusDone": "Done",
+        "statusError": "Error",
+        "error": {
+          "conversionFailed": "Conversion failed"
+        },
+        "clearAllModalTitle": "Clear all files?",
+        "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+        "confirmClear": "Clear All"
+      }
+    },
+    "pdfToMarkdown": {
+      "hero": {
+        "chooseFiles": "Choose PDFs",
+        "chooseMarkdownFiles": "Choose Markdown files",
+        "chooseFolder": "Choose Folder",
+        "convert": "Convert",
+        "uploadTitle": "Upload",
+        "dropzoneTitle": "Drop PDF files or folders here",
+        "dropzoneTitleMarkdown": "Drop Markdown files or folders here",
+        "dropzoneActive": "Release to drop files or folders",
+        "dropzoneHint": "Click to browse — supports .pdf",
+        "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+        "dropzoneHintWithFiles": "Click to add more files",
+        "filesAdded": "{count} PDF files added",
+        "fileAdded": "1 PDF file added",
+        "fileListTitle": "Files ({count})",
+        "pendingCount": "{count} ready",
+        "queuedCount": "{count} waiting",
+        "convertingCount": "{count} converting",
+        "doneCount": "{count} done",
+        "failedCount": "{count} failed",
+        "noPdfFound": "No PDF files found. Please select files with .pdf extension.",
+        "noMarkdownFound": "No Markdown files found. Please select files with .md, .markdown, or .mdx extension.",
+        "downloadAll": "Download All",
+        "download": "Download",
+        "clearFailed": "Clear Failed",
+        "clearAll": "Clear All",
+        "preview": "Preview",
+        "close": "Close",
+        "tipsTitle": "Tips",
+        "removeModalTitle": "Remove this file?",
+        "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+        "confirmRemove": "Remove",
+        "cancel": "Cancel",
+        "statusPending": "Ready",
+        "statusQueued": "Waiting",
+        "statusConverting": "Converting",
+        "statusDone": "Done",
+        "statusError": "Error",
+        "pageCount": "{count} pages",
+        "error": {
+          "conversionFailed": "Conversion failed"
+        },
+        "clearAllModalTitle": "Clear all files?",
+        "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+        "confirmClear": "Clear All"
+      }
+    },
+    "markdownToPdf": {
+      "hero": {
+        "chooseFiles": "Choose Markdown files",
+        "chooseMarkdownFiles": "Choose Markdown files",
+        "chooseFolder": "Choose Folder",
+        "convert": "Convert",
+        "uploadTitle": "Upload",
+        "dropzoneTitle": "Drop Markdown files or folders here",
+        "dropzoneTitleMarkdown": "Drop Markdown files or folders here",
+        "dropzoneActive": "Release to drop files or folders",
+        "dropzoneHint": "Click to browse — supports .md, .markdown, .mdx",
+        "dropzoneTitleWithFiles": "{count} files ready — drop more or convert",
+        "dropzoneHintWithFiles": "Click to add more files",
+        "filesAdded": "{count} Markdown files added",
+        "fileAdded": "1 Markdown file added",
+        "fileListTitle": "Files ({count})",
+        "pendingCount": "{count} ready",
+        "queuedCount": "{count} waiting",
+        "convertingCount": "{count} converting",
+        "doneCount": "{count} done",
+        "failedCount": "{count} failed",
+        "noPdfFound": "No PDF files found. Please select files with .pdf extension.",
+        "noMarkdownFound": "No Markdown files found. Please select files with .md, .markdown, or .mdx extension.",
+        "downloadAll": "Download All",
+        "download": "Download",
+        "clearFailed": "Clear Failed",
+        "clearAll": "Clear All",
+        "preview": "Preview",
+        "close": "Close",
+        "tipsTitle": "Tips",
+        "removeModalTitle": "Remove this file?",
+        "removeModalDescription": "This will remove \"{name}\" from the list. If it has been converted, the result will also be deleted.",
+        "confirmRemove": "Remove",
+        "cancel": "Cancel",
+        "statusPending": "Ready",
+        "statusQueued": "Waiting",
+        "statusConverting": "Converting",
+        "statusDone": "Done",
+        "statusError": "Error",
+        "pageCount": "{count} pages",
+        "error": {
+          "conversionFailed": "Conversion failed"
+        },
+        "clearAllModalTitle": "Clear all files?",
+        "clearAllModalDescription": "This will remove all files including converted ones. Make sure you have downloaded what you need.",
+        "confirmClear": "Clear All"
+      }
     }
   },
   "tips": {
@@ -1038,11 +2409,11 @@
           },
           {
             "title": "Privacy",
-            "desc": "Browser-only. Zero uploads, zero server access."
+            "desc": "Everything happens in your browser. Your HEIC files are not uploaded."
           },
           {
             "title": "Batch",
-            "desc": "Folder drops accepted. Failures don't block the queue."
+            "desc": "Drop a folder or pick multiple files. If one fails, the rest still convert."
           }
         ]
       },
@@ -1059,11 +2430,11 @@
           },
           {
             "title": "Privacy",
-            "desc": "Browser-only. Zero uploads, zero server access."
+            "desc": "Your files stay on your device. The browser handles the conversion locally."
           },
           {
             "title": "Batch",
-            "desc": "Folder drops accepted. Failures don't block the queue."
+            "desc": "Add many HEIC files at once. Failed items are skipped automatically."
           }
         ]
       },
@@ -1080,11 +2451,11 @@
           },
           {
             "title": "Privacy",
-            "desc": "Browser-only. Zero uploads, zero server access."
+            "desc": "No server sees your photos. The conversion runs entirely in your browser."
           },
           {
             "title": "Batch",
-            "desc": "Folder drops accepted. Failures don't block the queue."
+            "desc": "You can drop a whole folder. The remaining files keep converting."
           }
         ]
       },
@@ -1101,11 +2472,11 @@
           },
           {
             "title": "Privacy",
-            "desc": "Browser-only. Zero uploads, zero server access."
+            "desc": "Everything happens in your browser. Your JPG files are not uploaded."
           },
           {
             "title": "Batch",
-            "desc": "Folder drops accepted. Failures don't block the queue."
+            "desc": "Select several JPGs or a folder. One failed file will not stop the others."
           }
         ]
       },
@@ -1122,11 +2493,11 @@
           },
           {
             "title": "Privacy",
-            "desc": "Browser-only. Zero uploads, zero server access."
+            "desc": "Your files stay on your device. The browser handles the conversion locally."
           },
           {
             "title": "Batch",
-            "desc": "Folder drops accepted. Failures don't block the queue."
+            "desc": "Batch conversion is supported. Failed files are skipped so the rest finish."
           }
         ]
       },
@@ -1143,11 +2514,74 @@
           },
           {
             "title": "Privacy",
-            "desc": "Browser-only. Zero uploads, zero server access."
+            "desc": "No server sees your images. The conversion runs entirely in your browser."
           },
           {
             "title": "Batch",
-            "desc": "Folder drops accepted. Failures don't block the queue."
+            "desc": "Drop multiple JPGs or a folder. Each source becomes its own ICO file."
+          }
+        ]
+      },
+      "webpToPng": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "WebP",
+            "desc": "Modern format. Smaller files, supports transparency."
+          },
+          {
+            "title": "PNG",
+            "desc": "Lossless with transparency. Ideal for editing and design."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Everything happens in your browser. Your WebP files are not uploaded."
+          },
+          {
+            "title": "Batch",
+            "desc": "Select several WebP files or a folder. One failed file will not stop the others."
+          }
+        ]
+      },
+      "webpToJpg": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "WebP",
+            "desc": "Modern format. Smaller files, supports transparency."
+          },
+          {
+            "title": "JPG",
+            "desc": "Universal format. Works on every device and platform."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Your files stay on your device. The browser handles the conversion locally."
+          },
+          {
+            "title": "Batch",
+            "desc": "Drop a folder or pick multiple files. If one fails, the rest still convert."
+          }
+        ]
+      },
+      "webpToIco": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "WebP",
+            "desc": "Modern format. Smaller files, supports transparency."
+          },
+          {
+            "title": "ICO",
+            "desc": "Windows icon format. Multi-size favicons in one file."
+          },
+          {
+            "title": "Privacy",
+            "desc": "No server sees your images. The conversion runs entirely in your browser."
+          },
+          {
+            "title": "Batch",
+            "desc": "Drop multiple WebP files or a folder. Each source becomes its own ICO file."
           }
         ]
       },
@@ -1171,38 +2605,350 @@
             "desc": "Live character counter tracks the 4,096-character limit."
           }
         ]
+      },
+      "pngToJpg": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "PNG",
+            "desc": "Lossless with transparency. Ideal for editing and design."
+          },
+          {
+            "title": "JPG",
+            "desc": "Universal format. Works on every device and platform."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Everything happens in your browser. Your PNG files are not uploaded."
+          },
+          {
+            "title": "Batch",
+            "desc": "Add many PNG files at once. Failed items are skipped automatically."
+          }
+        ]
+      },
+      "pngToWebp": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "PNG",
+            "desc": "Lossless with transparency. Ideal for editing and design."
+          },
+          {
+            "title": "WebP",
+            "desc": "Modern format. Smaller than PNG with transparency support."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Your files stay on your device. The browser handles the conversion locally."
+          },
+          {
+            "title": "Batch",
+            "desc": "You can drop a whole folder. The remaining files keep converting."
+          }
+        ]
+      },
+      "pngToIco": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "PNG",
+            "desc": "Lossless with transparency. Ideal for icon sources."
+          },
+          {
+            "title": "ICO",
+            "desc": "Windows icon format. Multi-size favicons in one file."
+          },
+          {
+            "title": "Privacy",
+            "desc": "No server sees your images. The conversion runs entirely in your browser."
+          },
+          {
+            "title": "Batch",
+            "desc": "Drop multiple PNGs or a folder. Each source becomes its own ICO file."
+          }
+        ]
+      },
+      "bmpToJpg": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "BMP",
+            "desc": "Windows bitmap. Uncompressed, large files, no transparency."
+          },
+          {
+            "title": "JPG",
+            "desc": "Universal format. Much smaller files for photos and scans."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Everything happens in your browser. Your BMP files are not uploaded."
+          },
+          {
+            "title": "Batch",
+            "desc": "Select several BMP files or a folder. One failed file will not stop the others."
+          }
+        ]
+      },
+      "bmpToPng": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "BMP",
+            "desc": "Windows bitmap. Uncompressed, large files, no transparency."
+          },
+          {
+            "title": "PNG",
+            "desc": "Lossless compression. Smaller than BMP with identical quality."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Your files stay on your device. The browser handles the conversion locally."
+          },
+          {
+            "title": "Batch",
+            "desc": "Drop a folder or pick multiple files. If one fails, the rest still convert."
+          }
+        ]
+      },
+      "bmpToWebp": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "BMP",
+            "desc": "Windows bitmap. Uncompressed, large files, no transparency."
+          },
+          {
+            "title": "WebP",
+            "desc": "Modern format. Smallest file size for web use."
+          },
+          {
+            "title": "Privacy",
+            "desc": "No server sees your images. The conversion runs entirely in your browser."
+          },
+          {
+            "title": "Batch",
+            "desc": "Batch conversion is supported. Failed files are skipped so the rest finish."
+          }
+        ]
+      },
+      "bmpToIco": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "BMP",
+            "desc": "Windows bitmap. Uncompressed, large files, no transparency."
+          },
+          {
+            "title": "ICO",
+            "desc": "Windows icon format. Multi-size favicons in one file."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Everything happens in your browser. Your BMP files are not uploaded."
+          },
+          {
+            "title": "Batch",
+            "desc": "Drop multiple BMPs or a folder. Each source becomes its own ICO file."
+          }
+        ]
+      },
+      "pdfToJpg": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "PDF",
+            "desc": "Portable document format. Fixed layout, one page at a time."
+          },
+          {
+            "title": "JPG",
+            "desc": "Universal image format. Works on every device and platform."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Everything happens in your browser. Your PDFs are not uploaded."
+          },
+          {
+            "title": "Batch",
+            "desc": "Each page becomes a separate JPG. Multi-page PDFs download as a ZIP."
+          }
+        ]
+      },
+      "pdfToPng": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "PDF",
+            "desc": "Portable document format. Fixed layout, one page at a time."
+          },
+          {
+            "title": "PNG",
+            "desc": "Lossless with transparency. Ideal for editing and design."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Your files stay on your device. The browser renders each page locally."
+          },
+          {
+            "title": "Batch",
+            "desc": "Each page becomes a separate PNG. Multi-page PDFs download as a ZIP."
+          }
+        ]
+      },
+      "pdfToWebp": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "PDF",
+            "desc": "Portable document format. Fixed layout, one page at a time."
+          },
+          {
+            "title": "WebP",
+            "desc": "Modern format. Smaller files for websites and apps."
+          },
+          {
+            "title": "Privacy",
+            "desc": "No server sees your PDFs. The conversion runs entirely in your browser."
+          },
+          {
+            "title": "Batch",
+            "desc": "Each page becomes a separate WebP. Multi-page PDFs download as a ZIP."
+          }
+        ]
+      },
+      "pdfToMarkdown": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "PDF",
+            "desc": "Portable Document Format. Great for sharing, harder to edit."
+          },
+          {
+            "title": "Markdown",
+            "desc": "Plain text with simple formatting. Edits in any text editor."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Text extraction runs locally in your browser. Your PDFs are not uploaded."
+          },
+          {
+            "title": "Batch",
+            "desc": "Each PDF becomes one Markdown file. Multiple files download as a ZIP."
+          }
+        ]
+      },
+      "markdownToPdf": {
+        "title": "Tips",
+        "items": [
+          {
+            "title": "Markdown",
+            "desc": "Plain text with simple formatting. Widely used for docs and notes."
+          },
+          {
+            "title": "PDF",
+            "desc": "Fixed-layout document. Opens the same way on any device."
+          },
+          {
+            "title": "Privacy",
+            "desc": "Rendering runs locally in your browser. Your files are not uploaded."
+          },
+          {
+            "title": "Batch",
+            "desc": "Each Markdown file becomes one PDF. Multiple files download as a ZIP."
+          }
+        ]
       }
     }
   },
   "metadata": {
     "tools": {
       "heicToJpg": {
-        "title": "Batch Convert HEIC to JPG — Free, Private, Fast",
-        "description": "Convert multiple HEIC files to JPG in one go. Free batch converter with no upload, no signup. Your photos never leave your browser."
+        "title": "HEIC to JPG Batch Converter (Free)",
+        "description": "Convert HEIC images to JPG in bulk. Keeps original resolution and color. Your files stay on your device; nothing is uploaded."
       },
       "heicToPng": {
-        "title": "Batch Convert HEIC to PNG — Free, Private, Fast",
-        "description": "Convert multiple HEIC files to PNG in one go. Free batch converter with no upload, no signup. Your photos never leave your browser."
+        "title": "HEIC to PNG Batch Converter (Free)",
+        "description": "Convert HEIC images to PNG in bulk. PNG is lossless and keeps transparency. Your files stay on your device; nothing is uploaded."
       },
       "heicToWebp": {
-        "title": "Batch Convert HEIC to WebP — Free, Private",
-        "description": "Convert multiple HEIC files to WebP in one go. Free batch converter with no upload, no signup. Your photos never leave your browser."
+        "title": "HEIC to WebP Batch Converter (Free)",
+        "description": "Convert HEIC images to WebP in bulk. WebP files are smaller than JPG at the same quality. Your files stay on your device; nothing is uploaded."
       },
       "jpgToPng": {
-        "title": "Batch Convert JPG to PNG — Free, Private, Browser-Based",
-        "description": "Convert JPG images to PNG format in bulk. Lossless quality, transparency-ready. No upload, no signup — your files stay on your device."
+        "title": "JPG to PNG Batch Converter (Free)",
+        "description": "Convert JPG images to PNG in bulk. PNG is lossless and supports transparency. Your files stay on your device; nothing is uploaded."
       },
       "jpgToWebp": {
-        "title": "Batch Convert JPG to WebP — Free, Private, Browser-Based",
-        "description": "Convert JPG images to WebP format in bulk. Smaller files, same quality. No upload, no signup — your files stay on your device."
+        "title": "JPG to WebP Batch Converter (Free)",
+        "description": "Convert JPG images to WebP in bulk. WebP produces smaller files than JPG. Your files stay on your device; nothing is uploaded."
       },
       "jpgToIco": {
-        "title": "Batch Convert JPG to ICO — Free Favicon Maker",
-        "description": "Convert JPG images to Windows ICO icons in bulk. Perfect for favicons and app icons. No upload, no signup — your files stay on your device."
+        "title": "JPG to ICO Favicon Maker (Free)",
+        "description": "Convert JPG images to ICO icons in bulk. Generates multiple sizes for favicons and apps. Your files stay on your device; nothing is uploaded."
+      },
+      "webpToPng": {
+        "title": "WebP to PNG Batch Converter (Free)",
+        "description": "Convert WebP images to PNG in bulk. PNG preserves transparency and edits reliably. Your files stay on your device; nothing is uploaded."
+      },
+      "webpToJpg": {
+        "title": "WebP to JPG Batch Converter (Free)",
+        "description": "Convert WebP images to JPG in bulk. JPG opens on virtually every device. Your files stay on your device; nothing is uploaded."
+      },
+      "webpToIco": {
+        "title": "WebP to ICO Favicon Maker (Free)",
+        "description": "Convert WebP images to ICO icons in bulk. Generates multiple sizes for favicons and apps. Your files stay on your device; nothing is uploaded."
       },
       "textRepeater": {
-        "title": "Text Repeater — Free Online Tool | Repeat Text, Emojis & Symbols",
-        "description": "Free online text repeater tool. Repeat any text, emoji, or symbol up to 10,000 times with custom separators. No signup, 100% private — runs in your browser."
+        "title": "Free Online Text Repeater",
+        "description": "Repeat any text, emoji, or symbol up to 10,000 times with custom separators. This tool runs in your browser; your text is never sent to a server."
+      },
+      "pngToJpg": {
+        "title": "PNG to JPG Batch Converter (Free)",
+        "description": "Convert PNG images to JPG in bulk. Transparent backgrounds become white. Your files stay on your device; nothing is uploaded."
+      },
+      "pngToWebp": {
+        "title": "PNG to WebP Batch Converter (Free)",
+        "description": "Convert PNG images to WebP in bulk. WebP keeps transparency while reducing file size. Your files stay on your device; nothing is uploaded."
+      },
+      "pngToIco": {
+        "title": "PNG to ICO Favicon Maker (Free)",
+        "description": "Convert PNG images to ICO icons in bulk. Generates multiple sizes for favicons and apps. Your files stay on your device; nothing is uploaded."
+      },
+      "bmpToJpg": {
+        "title": "BMP to JPG Batch Converter (Free)",
+        "description": "Convert BMP images to JPG in bulk. JPG files are much smaller and open everywhere. Your files stay on your device; nothing is uploaded."
+      },
+      "bmpToPng": {
+        "title": "BMP to PNG Batch Converter (Free)",
+        "description": "Convert BMP images to PNG in bulk. PNG uses lossless compression, so quality is preserved. Your files stay on your device; nothing is uploaded."
+      },
+      "bmpToWebp": {
+        "title": "BMP to WebP Batch Converter (Free)",
+        "description": "Convert BMP images to WebP in bulk. WebP files are smaller than JPG and PNG for web use. Your files stay on your device; nothing is uploaded."
+      },
+      "bmpToIco": {
+        "title": "BMP to ICO Favicon Maker (Free)",
+        "description": "Convert BMP images to ICO icons in bulk. Generates multiple sizes for favicons and apps. Your files stay on your device; nothing is uploaded."
+      },
+      "pdfToJpg": {
+        "title": "PDF to JPG Batch Converter (Free)",
+        "description": "Convert PDF pages to JPG images in bulk. JPG is compatible with every device. Your PDFs stay on your device and are never uploaded."
+      },
+      "pdfToPng": {
+        "title": "PDF to PNG Batch Converter (Free)",
+        "description": "Convert PDF pages to PNG images in bulk. PNG is lossless and supports transparency. Your PDFs stay on your device and are never uploaded."
+      },
+      "pdfToWebp": {
+        "title": "PDF to WebP Batch Converter (Free)",
+        "description": "Convert PDF pages to WebP images in bulk. WebP produces smaller files for embedding. Your PDFs stay on your device and are never uploaded."
+      },
+      "pdfToMarkdown": {
+        "title": "PDF to Markdown Batch Converter (Free)",
+        "description": "Convert PDFs to editable Markdown in bulk. Edit, publish, or archive the content easily. Your PDFs stay on your device and are never uploaded."
+      },
+      "markdownToPdf": {
+        "title": "Markdown to PDF Batch Converter (Free)",
+        "description": "Convert Markdown files to PDF documents in bulk. The output keeps a fixed layout and opens on any device. Your files stay on your device and are never uploaded."
       }
     },
     "blog": {

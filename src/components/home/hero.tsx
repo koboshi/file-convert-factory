@@ -3,12 +3,12 @@
 import { useState, useCallback } from "react"
 import { useTranslations } from "next-intl"
 import { useRouter } from "@/i18n/routing"
-import { Image, ArrowRight } from "lucide-react"
+import { Image, ArrowRight, FileText } from "lucide-react"
 import { COLOR_MAP } from "@/config/tools"
 import HeroDemo from "./hero-demo"
 
-type SourceFormat = "heic" | "jpg"
-type TargetFormat = "jpg" | "png" | "webp" | "ico"
+type SourceFormat = "heic" | "jpg" | "webp" | "png" | "bmp" | "pdf" | "markdown"
+type TargetFormat = "jpg" | "png" | "webp" | "ico" | "pdf" | "markdown"
 
 interface FormatConfigItem {
   label: string
@@ -32,6 +32,8 @@ const SOURCE_CONFIG: Record<
       png: { label: "PNG", href: "/tools/heic-to-png", colorKey: "emerald" },
       webp: { label: "WebP", href: "/tools/heic-to-webp", colorKey: "cyan" },
       ico: { label: "ICO", href: "", colorKey: "zinc" },
+      pdf: { label: "PDF", href: "", colorKey: "zinc" },
+      markdown: { label: "Markdown", href: "", colorKey: "zinc" },
     },
   },
   jpg: {
@@ -42,6 +44,76 @@ const SOURCE_CONFIG: Record<
       webp: { label: "WebP", href: "/tools/jpg-to-webp", colorKey: "rose" },
       ico: { label: "ICO", href: "/tools/jpg-to-ico", colorKey: "violet" },
       jpg: { label: "JPG", href: "", colorKey: "zinc" },
+      pdf: { label: "PDF", href: "", colorKey: "zinc" },
+      markdown: { label: "Markdown", href: "", colorKey: "zinc" },
+    },
+  },
+  webp: {
+    label: "WebP",
+    targetFormats: ["png", "jpg", "ico"],
+    formatConfig: {
+      png: { label: "PNG", href: "/tools/webp-to-png", colorKey: "teal" },
+      jpg: { label: "JPG", href: "/tools/webp-to-jpg", colorKey: "fuchsia" },
+      ico: { label: "ICO", href: "/tools/webp-to-ico", colorKey: "indigo" },
+      webp: { label: "WebP", href: "", colorKey: "zinc" },
+      pdf: { label: "PDF", href: "", colorKey: "zinc" },
+      markdown: { label: "Markdown", href: "", colorKey: "zinc" },
+    },
+  },
+  png: {
+    label: "PNG",
+    targetFormats: ["jpg", "webp", "ico"],
+    formatConfig: {
+      jpg: { label: "JPG", href: "/tools/png-to-jpg", colorKey: "orange" },
+      webp: { label: "WebP", href: "/tools/png-to-webp", colorKey: "lime" },
+      ico: { label: "ICO", href: "/tools/png-to-ico", colorKey: "sky" },
+      png: { label: "PNG", href: "", colorKey: "zinc" },
+      pdf: { label: "PDF", href: "", colorKey: "zinc" },
+      markdown: { label: "Markdown", href: "", colorKey: "zinc" },
+    },
+  },
+  bmp: {
+    label: "BMP",
+    targetFormats: ["jpg", "png", "webp", "ico"],
+    formatConfig: {
+      jpg: { label: "JPG", href: "/tools/bmp-to-jpg", colorKey: "red" },
+      png: { label: "PNG", href: "/tools/bmp-to-png", colorKey: "yellow" },
+      webp: { label: "WebP", href: "/tools/bmp-to-webp", colorKey: "purple" },
+      ico: { label: "ICO", href: "/tools/bmp-to-ico", colorKey: "pink" },
+      pdf: { label: "PDF", href: "", colorKey: "zinc" },
+      markdown: { label: "Markdown", href: "", colorKey: "zinc" },
+    },
+  },
+  pdf: {
+    label: "PDF",
+    targetFormats: ["jpg", "png", "webp", "markdown"],
+    formatConfig: {
+      jpg: { label: "JPG", href: "/tools/pdf-to-jpg", colorKey: "coral" },
+      png: { label: "PNG", href: "/tools/pdf-to-png", colorKey: "mint" },
+      webp: { label: "WebP", href: "/tools/pdf-to-webp", colorKey: "lavender" },
+      markdown: {
+        label: "Markdown",
+        href: "/tools/pdf-to-markdown",
+        colorKey: "ocean",
+      },
+      ico: { label: "ICO", href: "", colorKey: "zinc" },
+      pdf: { label: "PDF", href: "", colorKey: "zinc" },
+    },
+  },
+  markdown: {
+    label: "Markdown",
+    targetFormats: ["pdf"],
+    formatConfig: {
+      pdf: {
+        label: "PDF",
+        href: "/tools/markdown-to-pdf",
+        colorKey: "plum",
+      },
+      jpg: { label: "JPG", href: "", colorKey: "zinc" },
+      png: { label: "PNG", href: "", colorKey: "zinc" },
+      webp: { label: "WebP", href: "", colorKey: "zinc" },
+      ico: { label: "ICO", href: "", colorKey: "zinc" },
+      markdown: { label: "Markdown", href: "", colorKey: "zinc" },
     },
   },
 }
@@ -53,6 +125,78 @@ const CTA_BG_CLASS: Record<string, string> = {
   blue: "bg-blue-500 hover:bg-blue-400",
   rose: "bg-rose-500 hover:bg-rose-400",
   violet: "bg-violet-500 hover:bg-violet-400",
+  teal: "bg-teal-500 hover:bg-teal-400",
+  fuchsia: "bg-fuchsia-500 hover:bg-fuchsia-400",
+  indigo: "bg-indigo-500 hover:bg-indigo-400",
+  orange: "bg-orange-500 hover:bg-orange-400",
+  lime: "bg-lime-500 hover:bg-lime-400",
+  sky: "bg-sky-500 hover:bg-sky-400",
+  red: "bg-red-500 hover:bg-red-400",
+  yellow: "bg-yellow-500 hover:bg-yellow-400",
+  purple: "bg-purple-500 hover:bg-purple-400",
+  pink: "bg-pink-500 hover:bg-pink-400",
+  coral: "bg-coral-500 hover:bg-coral-400",
+  mint: "bg-mint-500 hover:bg-mint-400",
+  lavender: "bg-lavender-500 hover:bg-lavender-400",
+  ocean: "bg-ocean-500 hover:bg-ocean-400",
+  plum: "bg-plum-500 hover:bg-plum-400",
+}
+
+const SOURCE_BUTTON_COLORS: Record<
+  SourceFormat,
+  { active: string; icon: string }
+> = {
+  heic: {
+    active: "bg-amber-500/10 border-amber-500/20 text-amber-400",
+    icon: "text-amber-400",
+  },
+  jpg: {
+    active: "bg-blue-500/10 border-blue-500/20 text-blue-400",
+    icon: "text-blue-400",
+  },
+  webp: {
+    active: "bg-teal-500/10 border-teal-500/20 text-teal-400",
+    icon: "text-teal-400",
+  },
+  png: {
+    active: "bg-emerald-500/10 border-emerald-500/20 text-emerald-400",
+    icon: "text-emerald-400",
+  },
+  bmp: {
+    active: "bg-red-500/10 border-red-500/20 text-red-400",
+    icon: "text-red-400",
+  },
+  pdf: {
+    active: "bg-coral-500/10 border-coral-500/20 text-coral-400",
+    icon: "text-coral-400",
+  },
+  markdown: {
+    active: "bg-ocean-500/10 border-ocean-500/20 text-ocean-400",
+    icon: "text-ocean-400",
+  },
+}
+
+function FormatIcon({
+  format,
+  isActive,
+  className,
+}: {
+  format: SourceFormat
+  isActive: boolean
+  className?: string
+}) {
+  if (format === "markdown") {
+    return (
+      <FileText
+        className={`h-4 w-4 ${isActive ? SOURCE_BUTTON_COLORS[format].icon : "text-zinc-500"} ${className || ""}`}
+      />
+    )
+  }
+  return (
+    <Image
+      className={`h-4 w-4 ${isActive ? SOURCE_BUTTON_COLORS[format].icon : "text-zinc-500"} ${className || ""}`}
+    />
+  )
 }
 
 export default function Hero() {
@@ -108,27 +252,32 @@ export default function Hero() {
             <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-3 sm:gap-4 mb-4">
               {/* 源格式区域 */}
               <div className="flex items-center justify-center sm:justify-start gap-2">
-                {(["heic", "jpg"] as SourceFormat[]).map((format) => {
+                {(
+                  [
+                    "heic",
+                    "jpg",
+                    "webp",
+                    "png",
+                    "bmp",
+                    "pdf",
+                    "markdown",
+                  ] as SourceFormat[]
+                ).map((format) => {
                   const isActive = sourceFormat === format
-                  const activeColorClass =
-                    format === "heic"
-                      ? "bg-amber-500/10 border-amber-500/20 text-amber-400"
-                      : "bg-blue-500/10 border-blue-500/20 text-blue-400"
+                  const colors = SOURCE_BUTTON_COLORS[format]
                   return (
                     <button
                       key={format}
                       onClick={() => handleSourceChange(format)}
                       className={`flex items-center gap-2 px-3.5 py-2.5 rounded-lg text-sm font-medium transition-all duration-base cursor-pointer border ${
                         isActive
-                          ? activeColorClass
+                          ? colors.active
                           : "bg-white/[0.03] border-white/[0.06] text-zinc-400 hover:bg-white/[0.06] hover:border-white/[0.1] hover:text-zinc-300"
                       }`}
                       aria-pressed={isActive}
                     >
-                      <Image
-                        className={`h-4 w-4 ${isActive ? (format === "heic" ? "text-amber-400" : "text-blue-400") : "text-zinc-500"}`}
-                      />
-                      {format.toUpperCase()}
+                      <FormatIcon format={format} isActive={isActive} />
+                      {format === "markdown" ? "MD" : format.toUpperCase()}
                     </button>
                   )
                 })}

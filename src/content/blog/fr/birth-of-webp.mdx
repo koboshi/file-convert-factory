@@ -28,49 +28,49 @@ Ouvrez un fichier WebP dans un éditeur hexadécimal. Les douze premiers octets 
 52 49 46 46 ?? ?? ?? ?? 57 45 42 50
 ```
 
-C'est un **en-tête de conteneur de style RIFF/WAVE**. `52 49 46 46` écrit "RIFF" en ASCII. Les quatre octets suivants sont la taille du fichier en uint32 little-endian. `57 45 42 50` écrit "WEBP". Un fichier WebP n'est pas un flux binaire brut. C'est un conteneur, tout comme l'audio WAV ou la vidéo AVI, construit à partir de la même spécification RIFF que Microsoft a introduite en 1991. À l'intérieur de ce conteneur se trouve une frame vidéo VP8, réutilisée pour une image fixe. Ce choix de conception — utiliser un codec vidéo pour des photos — est la chose la plus importante à comprendre à propos de WebP.
+On reconnaît un en-tête de conteneur RIFF/WAVE. `52 49 46 46` écrit "RIFF" en ASCII. Les quatre octets suivants donnent la taille du fichier en uint32 little-endian. `57 45 42 50` écrit "WEBP". Un fichier WebP n'est pas un flux binaire brut ; c'est un conteneur, comme l'audio WAV ou la vidéo AVI, construit à partir de la spécification RIFF que Microsoft a introduite en 1991. À l'intérieur se trouve une frame vidéo VP8, réutilisée pour une image fixe. Ce choix de conception, utiliser un codec vidéo pour des photos, explique beaucoup du fonctionnement de WebP.
 
-Google a annoncé WebP le 30 septembre 2010. L'argument était simple : même qualité visuelle que JPEG, mais 25-34% plus petit. Pour PNG, l'affirmation était encore plus audacieuse — 26% plus petit pour les images sans perte. Sur un web où les octets d'image représentent environ la moitié de toutes les données transférées, ces chiffres auraient dû suffire à déclencher une adoption massive. Ils ne l'ont pas fait.
+Google a annoncé WebP le 30 septembre 2010. L'argument était simple : même qualité visuelle que JPEG, mais 25-34% plus petit. Pour PNG, les chiffres annoncés étaient encore plus ambitieux, 26% plus petit pour les images sans perte. Sur un web où les images représentent environ la moitié des données transférées, ces économies auraient dû entraîner une adoption massive. Ce n'est pas ce qui s'est passé.
 
 ## L'acquisition qui a créé WebP
 
-WebP ne vient pas d'un laboratoire d'images. Il vient d'un **codec vidéo**.
+WebP n'est pas né dans un laboratoire d'images. Il est né dans un codec vidéo.
 
-En février 2010, **Google a acquis On2 Technologies** pour environ 124 millions de dollars. On2 était une entreprise de compression vidéo avec une longue histoire — leurs codecs alimentaient la vidéo Flash, les appels vidéo Skype et le streaming AOL. Leur produit phare était **VP8**, un codec vidéo conçu pour concurrencer H.264 sans redevances de brevet.
+En février 2010, Google a acquis On2 Technologies pour environ 124 millions de dollars. On2 était une entreprise de compression vidéo avec une longue histoire : ses codecs alimentaient la vidéo Flash, les appels vidéo Skype et le streaming AOL. Son produit phare était VP8, un codec vidéo conçu pour concurrencer H.264 sans redevances de brevet.
 
-Google a rendu VP8 open source en mai 2010 sous le nom **WebM**, en le regroupant avec le codec audio Vorbis et le conteneur Matroska. L'objectif était clair : construire une stack vidéo exempte de brevets pour défier le pool de licences H.264 du MPEG-LA, qui commençait à exiger des redevances pour le streaming vidéo sur le web.
+Google a rendu VP8 open source en mai 2010 sous le nom WebM, en le regroupant avec le codec audio Vorbis et le conteneur Matroska. L'objectif était clair : construire une stack vidéo exempte de brevets pour défier le pool de licences H.264 du MPEG-LA, qui commençait à exiger des redevances pour le streaming vidéo sur le web.
 
-Mais Google avait un deuxième cas d'usage en tête. La compression intra-image de VP8 — la compression d'une seule frame vidéo sans référence aux autres frames — était essentiellement un codec d'image fixe. Les mêmes modes de prédiction, le codage par transformation et le codage entropique qui rendaient VP8 efficace pour la vidéo fonctionnaient aussi pour les photographies. Google a extrait le mode intra-image, l'a enveloppé dans un conteneur RIFF et l'a appelé WebP.
+Mais Google avait un deuxième cas d'usage en tête. La compression intra-image de VP8, la compression d'une seule frame sans référence aux autres frames, fonctionnait essentiellement comme un codec d'image fixe. Les mêmes modes de prédiction, le codage par transformation et le codage entropique qui rendaient VP8 efficace pour la vidéo fonctionnaient aussi pour les photographies. Google a extrait le mode intra-image, l'a enveloppé dans un conteneur RIFF et l'a appelé WebP.
 
-Le nom était un choix marketing. « Web » parce que c'était conçu pour le web. « P » parce que les formats d'image se terminent par P — JPEG, PNG, BMP, TIFF. Le résultat était un format qui était techniquement une frame vidéo faisant semblant d'être une photo.
+Le nom était un choix marketing. « Web » parce que le format était conçu pour le web. « P » parce que les formats d'image se terminent souvent par P : JPEG, PNG, BMP, TIFF. Le résultat était un format qui était, techniquement, une frame vidéo faisant semblant d'être une photo.
 
 ## Pourquoi créer un nouveau format du tout ?
 
-En 2010, JPEG avait dix-huit ans et PNG en avait quatorze. Tous deux étaient ancrés. Pourquoi s'embêter ?
+En 2010, JPEG avait dix-huit ans et PNG en avait quatorze. Les deux étaient bien installés. Pourquoi s'embêter ?
 
-**Les limitations de JPEG étaient réelles et bien connues :**
+JPEG souffrait de limites bien connues :
 
-- Pas de transparence. Un pixel JPEG est soit totalement opaque, soit vous avez besoin d'un masque séparé.
+- Pas de transparence. Un pixel JPEG est soit totalement opaque, soit il faut un masque séparé.
 - Pas d'animation. Le JPEG animé n'existe pas en tant que standard.
-- Avec perte uniquement. La spécification de base de JPEG n'a pas de mode sans perte. (JPEG-LS et JPEG 2000 existent, mais aucun n'est compatible avec le web.)
+- Avec perte uniquement. La spécification de base de JPEG n'a pas de mode sans perte. JPEG-LS et JPEG 2000 existent, mais aucun n'est compatible avec le web.
 - Profondeur de couleur de 8 bits par canal. Pas de support wide-gamut ou HDR dans la spécification de base.
 - Artifacts de blocage à faible qualité. La grille DCT de 8 x 8 est visible à des réglages de qualité inférieurs à 75.
 
-**Les limitations de PNG étaient tout aussi réelles :**
+PNG avait des limites tout aussi marquées :
 
-- Pas de mode avec perte. PNG est toujours sans perte. Une photographie de 12 MP en PNG fait 15-25 Mo.
+- Pas de mode avec perte. PNG est toujours sans perte. Une photographie de 12 MP en PNG fait facilement 15-25 Mo.
 - Fichiers volumineux pour les photographies. La compression DEFLATE de PNG ne peut pas rivaliser avec le discard psycho-visuel basé sur DCT.
-- Pas d'animation dans la spécification de base. APNG existe mais a mis des années à obtenir le support des navigateurs.
+- Pas d'animation dans la spécification de base. APNG existe, mais a mis des années à obtenir le support des navigateurs.
 
-Google a identifié une lacune : un format unique capable de faire de la **compression avec perte et sans perte, de la transparence et de l'animation**, le tout dans des fichiers plus petits que les formats en place. C'était l'argument de vente de WebP.
+Google a identifié une lacune : un format unique capable de faire de la compression avec perte et sans perte, de la transparence et de l'animation, le tout dans des fichiers plus petits que les formats en place. C'était l'argument de vente de WebP.
 
 ## Comment WebP fonctionne réellement
 
-WebP possède deux formats internes fondamentalement différents : **WebP avec perte** (VP8 intra-image) et **WebP sans perte** (un codec séparé, également dérivé de la recherche sur VP8).
+WebP possède deux formats internes fondamentalement différents : WebP avec perte (VP8 intra-image) et WebP sans perte (un codec séparé, également dérivé de la recherche sur VP8).
 
 ### WebP avec perte : VP8 Intra
 
-WebP avec perte stocke un flux binaire VP8 à l'intérieur d'un conteneur RIFF. Le pipeline d'encodage est conceptuellement similaire à JPEG mais avec des différences clés :
+WebP avec perte stocke un flux binaire VP8 à l'intérieur d'un conteneur RIFF. Le pipeline d'encodage est conceptuellement similaire à JPEG, avec quelques différences clés :
 
 | Étape              | JPEG                      | WebP avec perte                                     |
 | ------------------ | ------------------------- | --------------------------------------------------- |
@@ -80,9 +80,9 @@ WebP avec perte stocke un flux binaire VP8 à l'intérieur d'un conteneur RIFF. 
 | Codage entropique  | Huffman                   | Codage arithmétique binaire                         |
 | Profondeur de bits | 8 bits                    | 8 bits                                              |
 
-L'**intra prediction** est le plus grand gain. JPEG encode chaque bloc de 8 x 8 indépendamment. WebP prédit chaque bloc de 4 x 4 à partir de ses voisins déjà encodés — en haut, à gauche, ou les deux — puis n'encode que l'erreur de prédiction. Pour les dégradés lisses et les grandes zones plates, l'erreur est minuscule, et le taux de compression s'améliore significativement.
+L'intra prediction est le principal gain. JPEG encode chaque bloc de 8 x 8 indépendamment. WebP prédit chaque bloc de 4 x 4 à partir de ses voisins déjà encodés, en haut, à gauche, ou les deux, puis n'encode que l'erreur de prédiction. Pour les dégradés lisses et les grandes zones plates, l'erreur est minuscule et le taux de compression s'améliore nettement.
 
-Le codeur arithmétique est également plus efficace que le codage Huffman de JPEG — typiquement 5-10% d'économies supplémentaires pour la même qualité.
+Le codeur arithmétique est également plus efficace que le codage Huffman de JPEG, typiquement 5-10% d'économies supplémentaires pour la même qualité.
 
 Les benchmarks de Google eux-mêmes en 2010 affirmaient :
 
@@ -92,28 +92,28 @@ Les benchmarks de Google eux-mêmes en 2010 affirmaient :
 | Vitesse d'encodage                        | ~8x plus lent que libjpeg |
 | Vitesse de décodage                       | Comparable à libjpeg      |
 
-La vitesse d'encodage était le coût caché. Produire un fichier WebP nécessitait significativement plus de CPU que JPEG. Pour les photographes exportant des centaines d'images, cela comptait.
+La vitesse d'encodage était le coût caché. Produire un fichier WebP demandait significativement plus de CPU que JPEG. Pour les photographes exportant des centaines d'images, cela comptait.
 
 ### WebP sans perte
 
-WebP sans perte utilise un codec complètement différent. Ce n'est pas VP8. C'est un format personnalisé combinant :
+WebP sans perte utilise un codec complètement différent. Ce n'est pas VP8. C'est un format personnalisé qui combine plusieurs techniques :
 
-- **Codage prédictif** : 14 modes de prédiction spatiale différents par pixel.
-- **Color cache** : une table de hachage des couleurs récemment vues pour exploiter la répétition locale.
-- **LZ77 back-references** : comme le DEFLATE de PNG, mais avec une correspondance 2D spatialement consciente.
-- **Hybride Huffman + arithmétique** : le codage entropique s'adapte aux statistiques locales.
+- Codage prédictif : 14 modes de prédiction spatiale différents par pixel.
+- Color cache : une table de hachage des couleurs récemment vues pour exploiter la répétition locale.
+- LZ77 back-references : comme le DEFLATE de PNG, mais avec une correspondance 2D spatialement consciente.
+- Hybride Huffman + arithmétique : le codage entropique s'adapte aux statistiques locales.
 
-Google affirmait des fichiers 26% plus petits que PNG en moyenne. En pratique, les économies varient énormément — les graphiques simples avec de grandes zones plates voient peu de bénéfice, tandis que les photographies avec une texture fine peuvent voir une réduction de 30-40%.
+Google affirmait des fichiers 26% plus petits que PNG en moyenne. En pratique, les économies varient énormément. Les graphiques simples avec de grandes zones plates voient peu de bénéfice, tandis que les photographies avec une texture fine peuvent diminuer de 30-40%.
 
 ### WebP étendu (VP8X)
 
-Le **chunk VP8X** étend WebP avec des fonctionnalités supplémentaires :
+Le chunk VP8X étend WebP avec des fonctionnalités supplémentaires :
 
-- **Canal alpha** : alpha 8 bits encodé séparément, compressé avec le codeur entropique de WebP sans perte.
-- **Animation** : frames multiples avec métadonnées de timing, essentiellement une vidéo VP8 allégée.
-- **Métadonnées EXIF** : données de caméra et de géolocalisation.
-- **Métadonnées XMP** : instructions de traitement de style Adobe.
-- **Profil de couleur ICC** : gestion des couleurs wide-gamut et HDR.
+- Canal alpha : alpha 8 bits encodé séparément, compressé avec le codeur entropique de WebP sans perte.
+- Animation : frames multiples avec métadonnées de timing, essentiellement une vidéo VP8 allégée.
+- Métadonnées EXIF : données de caméra et de géolocalisation.
+- Métadonnées XMP : instructions de traitement de style Adobe.
+- Profil de couleur ICC : gestion des couleurs wide-gamut et HDR.
 
 Un fichier VP8X commence par un en-tête de chunk VP8X, suivi de flags qui indiquent quelles extensions sont présentes.
 
@@ -166,7 +166,7 @@ Les dimensions du canvas sont stockées sous la forme `width - 1` et `height - 1
 
 ## Détecter WebP en lisant la signature de fichier
 
-Ne faites pas confiance à l'extension `.webp`. Lisez les 16 premiers octets et analysez le header RIFF.
+Ne vous fiez pas à l'extension `.webp`. Lisez les 16 premiers octets et analysez le header RIFF.
 
 Disposition exacte des octets d'un WebP avec perte simple :
 
@@ -453,39 +453,39 @@ file image.webp
 
 ## Les forces
 
-WebP est techniquement impressionnant dans des dimensions spécifiques :
+WebP a des avantages concrets sur certains points.
 
-**Fichiers plus petits** : sur le corpus de référence de Google, WebP avec perte était en moyenne 25-34% plus petit que JPEG au même SSIM. WebP sans perte était en moyenne 26% plus petit que PNG. Pour les sites à fort trafic, ces économies se traduisent directement par des coûts de bande passante réduits et des chargements de page plus rapides.
+Les fichiers sont plus petits. Sur le corpus de référence de Google, WebP avec perte était en moyenne 25-34% plus petit que JPEG au même SSIM. WebP sans perte était en moyenne 26% plus petit que PNG. Pour les sites à fort trafic, ces économies se traduisent directement par des coûts de bande passante réduits et des chargements de page plus rapides.
 
-**Consolidation des fonctionnalités** : un format remplace à la fois JPEG et PNG pour la plupart des cas d'usage. Le mode avec perte pour les photos, le mode sans perte pour les graphiques, le canal alpha pour la transparence, l'animation pour les courtes séquences. Un développeur web n'a besoin de connaître qu'un format au lieu de trois.
+Il consolide aussi plusieurs fonctionnalités dans un seul format. Le mode avec perte pour les photos, le mode sans perte pour les graphiques, le canal alpha pour la transparence, l'animation pour les courtes séquences. Un développeur web n'a besoin de connaître qu'un format au lieu de trois.
 
-**Décodage natif dans le navigateur** : Chrome, Firefox, Safari et Edge intègrent tous des décodeurs WebP accélérés par matériel ou hautement optimisés en logiciel. La vitesse de décodage est comparable à JPEG sur desktop et dans une marge de 10-20% sur mobile.
+Le décodage natif dans le navigateur est un autre atout. Chrome, Firefox, Safari et Edge intègrent tous des décodeurs WebP accélérés par matériel ou fortement optimisés en logiciel. La vitesse de décodage est comparable à JPEG sur desktop et dans une marge de 10-20% sur mobile.
 
-**Décodage progressif** : WebP supporte l'affichage incrémental à mesure que les données arrivent, de manière similaire au mode progressive de JPEG. Pour les connexions lentes, une image reconnaissable apparaît après réception d'environ 30% du fichier.
+WebP supporte l'affichage incrémental à mesure que les données arrivent, de manière similaire au mode progressive de JPEG. Pour les connexions lentes, une image reconnaissable apparaît après réception d'environ 30% du fichier.
 
-**Animation** : les fichiers WebP animés sont typiquement 60-80% plus petits que les GIFs animés à qualité visuelle équivalente, avec une couleur 24 bits complète et un alpha 8 bits par frame.
+Enfin, les fichiers WebP animés sont typiquement 60-80% plus petits que les GIFs animés à qualité visuelle équivalente, avec une couleur 24 bits complète et un alpha 8 bits par frame.
 
 ## Les faiblesses
 
-Les problèmes de WebP ne sont pas techniques. Ils sont écologiques.
+WebP souffre surtout de lacunes qui tiennent à son écosystème, pas à sa compression brute.
 
-**Vitesse d'encodage** : en 2010, l'encodage WebP était environ 8 fois plus lent que libjpeg. L'écart s'est réduit — libwebp en 2026 est environ 2-3 fois plus lent que libjpeg-turbo — mais cela compte toujours pour les workflows par lots. Un photographe exportant 1 000 images attendra sensiblement plus longtemps.
+La vitesse d'encodage en est une. En 2010, l'encodage WebP était environ 8 fois plus lent que libjpeg. L'écart s'est réduit : libwebp en 2026 est environ 2-3 fois plus lent que libjpeg-turbo. Cela compte toujours pour les workflows par lots. Un photographe exportant 1 000 images attendra sensiblement plus longtemps.
 
-**Pas de support 16 bits ou HDR** : WebP est strictement 8 bits par canal. Pour la photographie wide-gamut, l'imagerie médicale ou le contenu HDR, WebP est inutilisable. HEIC, AVIF et JPEG XL supportent tous des profondeurs de bits supérieures.
+WebP est strictement 8 bits par canal, donc inutilisable pour la photographie wide-gamut, l'imagerie médicale ou le contenu HDR. HEIC, AVIF et JPEG XL supportent tous des profondeurs de bits supérieures.
 
-**Pas de recompression JPEG sans perte** : JPEG XL peut prendre un JPEG existant et le recompresser sans perte pour environ 20% d'économies. WebP ne le peut pas. Convertir un JPEG en WebP nécessite un ré-encodage complet, ce qui introduit une perte de génération.
+Il ne permet pas non plus de recompresser un JPEG existant sans perte. JPEG XL peut prendre un JPEG et le recompresser sans perte pour environ 20% d'économies. WebP ne le peut pas. Convertir un JPEG en WebP nécessite un ré-encodage complet, ce qui introduit une perte de génération.
 
-**Lacunes en matière d'outils** : Photoshop n'a pas supporté WebP nativement avant 2022. Le support WebP d'ImageMagick nécessitait une compilation de plugin libwebp, que de nombreuses distributions omettaient par défaut. De nombreux systèmes de gestion de contenu génèrent encore JPEG/PNG par défaut.
+Le support des outils a longtemps été incomplet. Photoshop n'a pas supporté WebP nativement avant 2022. Le support WebP d'ImageMagick nécessitait une compilation de plugin libwebp, que de nombreuses distributions omettaient par défaut. De nombreux systèmes de gestion de contenu génèrent encore JPEG/PNG par défaut.
 
-**Le nuage de brevets VP8** : Google a sorti VP8 avec une promesse d'indemnisation de brevets, mais le paysage des brevets du codec n'a jamais été aussi clair que celui de PNG ou JPEG. Certaines organisations ont évité WebP spécifiquement parce qu'elles ne faisaient pas confiance au bouclier juridique de Google pour résister devant les tribunaux.
+Enfin, le nuage de brevets VP8 a freiné certaines adoptions. Google a sorti VP8 avec une promesse d'indemnisation de brevets, mais le paysage des brevets du codec n'a jamais été aussi clair que celui de PNG ou JPEG. Certaines organisations ont évité WebP spécifiquement parce qu'elles ne faisaient pas confiance au bouclier juridique de Google pour résister devant les tribunaux.
 
-## Pourquoi le format « inférieur » a gagné
+## Pourquoi le format inférieur a gagné
 
-JPEG a trente-quatre ans. Il n'a pas de transparence, pas d'animation, pas de mode sans perte, et des artifacts visibles à la qualité 75. WebP le bat sur presque toutes les métriques. Pourtant, le Web Almanac 2025 place JPEG à environ **46%** de toutes les images web contre **19%** pour WebP.
+JPEG a trente-quatre ans. Il n'a pas de transparence, pas d'animation, pas de mode sans perte, et des artifacts visibles à la qualité 75. WebP le bat sur presque toutes les métriques. Pourtant, le Web Almanac 2025 place JPEG à environ 46% de toutes les images web contre 19% pour WebP.
 
-La raison n'est pas technique. C'est **les effets de réseau et les coûts de changement**.
+Ce n'est pas une question de technique, mais d'effets de réseau et de coûts de transition.
 
-JPEG est le QWERTY des formats d'image. Chaque appareil photo enregistre JPEG par défaut. Chaque téléphone affiche JPEG nativement. Chaque imprimante accepte JPEG. Chaque réseau social, CMS, CDN et client de messagerie gère JPEG sans plugin, codec ou conversion. Le format est si universel que « image » et « JPEG » sont fonctionnellement synonymes pour la plupart des utilisateurs.
+JPEG est le QWERTY des formats d'image. Chaque appareil photo enregistre JPEG par défaut. Chaque téléphone l'affiche nativement. Chaque imprimante l'accepte. Chaque réseau social, CMS, CDN et client de messagerie gère JPEG sans plugin, codec ou conversion. Le format est si universel que « image » et « JPEG » sont fonctionnellement synonymes pour la plupart des utilisateurs.
 
 La courbe d'adoption de WebP raconte l'histoire :
 
@@ -501,19 +501,19 @@ La courbe d'adoption de WebP raconte l'histoire :
 | 2022  | Photoshop ajoute l'export WebP natif                 |
 | 2025  | WebP à 19% des images web selon le Web Almanac       |
 
-Chrome a poussé WebP agressivement parce que Google contrôlait à la fois le navigateur et le format. Facebook l'a adopté parce que cela économisait des pétaoctets de bande passante. Mais la longue traîne du web — les blogs WordPress, les petits sites e-commerce, les déploiements de CMS d'entreprise, les newsletters par email — a avancé lentement ou pas du tout.
+Chrome a poussé WebP agressivement parce que Google contrôlait à la fois le navigateur et le format. Facebook l'a adopté parce que cela économisait des pétaoctets de bande passante. Mais la longue traîne du web, les blogs WordPress, les petits sites e-commerce, les déploiements de CMS d'entreprise et les newsletters par email, a avancé lentement ou pas du tout.
 
-Le point d'échec critique était **l'écosystème d'Apple**. Les iPhones enregistraient HEIC par défaut, pas WebP. macOS Preview ne supportait pas WebP avant macOS 11 Big Sur (2020). La feuille de partage iOS n'offrait pas d'export WebP. Pour les photographes, designers et créateurs de contenu sur les réseaux sociaux travaillant principalement sur des appareils Apple, WebP était invisible.
+Le point de blocage principal était l'écosystème d'Apple. Les iPhones enregistraient HEIC par défaut, pas WebP. macOS Preview ne supportait pas WebP avant macOS 11 Big Sur (2020). La feuille de partage iOS n'offrait pas d'export WebP. Pour les photographes, designers et créateurs de contenu sur les réseaux sociaux travaillant principalement sur des appareils Apple, WebP était invisible.
 
-Pendant ce temps, AVIF est arrivé en 2019 avec une meilleure compression que WebP et une licence exempte de redevances de l'Alliance for Open Media. Chrome, Firefox et Safari intègrent tous AVIF. Cloudflare et Cloudinary servent AVIF automatiquement. WebP est devenu une étape intermédiaire — meilleur que JPEG, mais déjà dépassé par la génération suivante.
+Pendant ce temps, AVIF est arrivé en 2019 avec une meilleure compression que WebP et une licence exempte de redevances de l'Alliance for Open Media. Chrome, Firefox et Safari intègrent tous AVIF. Cloudflare et Cloudinary servent AVIF automatiquement. WebP est devenu une étape intermédiaire, meilleur que JPEG, mais déjà dépassé par la génération suivante.
 
 ## Où en est WebP aujourd'hui
 
-WebP n'est pas un échec. C'est un **succès partiel**.
+WebP n'a pas totalement échoué, mais il reste un succès partiel.
 
 Pour les développeurs web construisant de nouveaux projets en 2026, WebP est la valeur par défaut pragmatique pour les images nécessitant de la transparence ou de l'animation. Il est plus petit que PNG pour les graphiques sans perte et plus petit que JPEG pour les photographies. Le support des navigateurs est universel. Les outils d'encodage sont matures.
 
-Mais WebP n'a pas remplacé JPEG. Il s'est taillé une niche à côté — la même niche que PNG occupait déjà, simplement avec des fichiers plus petits. La vision d'un « format unique pour toutes les images » ne s'est pas concrétisée.
+Mais WebP n'a pas remplacé JPEG. Il s'est taillé une niche à côté, la même niche que PNG occupait déjà, simplement avec des fichiers plus petits. La vision d'un « format unique pour toutes les images » ne s'est pas concrétisée.
 
 La réalité pratique pour 2026 :
 
@@ -528,16 +528,16 @@ La réalité pratique pour 2026 :
 | Wide-gamut / HDR         | AVIF ou JPEG XL | Profondeur de 10+ bits, support ICC/ICC v4                |
 | Workflows d'impression   | TIFF ou JPEG XL | CMYK, 16 bits, recompression JPEG sans perte              |
 
-Le véritable héritage de WebP est de prouver que le web **peut** adopter de nouveaux formats d'image quand un éditeur de navigateur majeur pousse assez fort. Il a ouvert la voie à AVIF. Il a forcé Apple à supporter nativement les formats non-JPEG/PNG. Il a montré que la transparence et l'animation ont leur place dans un seul conteneur.
+L'héritage de WebP, c'est d'avoir montré que le web peut adopter un nouveau format d'image quand un grand éditeur de navigateur le pousse. Il a prouvé qu'un format post-JPEG était possible, ce qui a aidé AVIF à entrer dans les navigateurs, poussé Apple à prendre en charge d'autres formats que JPEG/PNG, et démontré que transparence et animation pouvaient tenir dans un même conteneur.
 
-Mais il a aussi prouvé que **la supériorité technique ne suffit pas**. L'ubiquité, l'inertie et l'alignement de l'écosystème comptent plus que les taux de compression. JPEG survivra à WebP non pas parce qu'il est meilleur, mais parce qu'il est déjà partout.
+Mais il a aussi montré qu'un meilleur taux de compression ne suffit pas à imposer un format. L'ubiquité, l'inertie et la cohérence de l'écosystème pèsent plus que les performances brutes. JPEG survivra à WebP non pas parce qu'il est meilleur, mais parce qu'il est déjà partout.
 
-## Le fin mot de l'histoire
+## Ce que cette histoire laisse entendre
 
-WebP a été construit à partir d'un codec vidéo pour résoudre un problème de bande passante. Il a résolu ce problème — pour Google, pour Facebook, pour tout site prêt à convertir son pipeline d'images. La compression est réelle, les fonctionnalités sont utiles, et le support des navigateurs est complet.
+WebP a été construit à partir d'un codec vidéo pour résoudre un problème de bande passante. Il l'a résolu, pour Google, pour Facebook, pour tout site prêt à convertir son pipeline d'images. La compression est réelle, les fonctionnalités sont utiles, et le support des navigateurs est complet.
 
-Mais le web ne change pas de format parce qu'un livre blanc dit que le nouveau est 25% plus petit. Il change quand le nouveau format est **plus facile à utiliser que l'ancien**, ou quand l'ancien échoue si mal que la migration est inévitable. JPEG n'a pas assez mal échoué. WebP n'était pas assez facile. Et au moment où WebP est devenu facile, AVIF était déjà arrivé avec un chiffre plus élevé sur la fiche technique.
+Mais le web ne change pas de format parce qu'un livre blanc dit que le nouveau est 25% plus petit. Il change quand le nouveau format est plus facile à utiliser que l'ancien, ou quand l'ancien échoue si mal que la migration est inévitable. JPEG n'a pas assez mal échoué. WebP n'était pas assez facile. Et au moment où WebP est devenu facile, AVIF était déjà arrivé avec un chiffre plus élevé sur la fiche technique.
 
-WebP est le Betamax des formats d'image — techniquement solide, bien supporté, et finalement dépassé par quelque chose qui est arrivé un peu plus tard avec un meilleur marketing et un soutien plus large. Il ne disparaîtra pas. Il coexistera avec JPEG, PNG, AVIF, et tout ce qui viendra ensuite, jouant le même rôle que PNG joue aujourd'hui : le fallback sûr et capable qui fonctionne partout.
+WebP ressemble au Betamax des formats d'image, techniquement solide, bien supporté, et finalement dépassé par quelque chose qui est arrivé un peu plus tard avec un meilleur marketing et un soutien plus large. Il ne disparaîtra pas. Il coexistera avec JPEG, PNG, AVIF et tout ce qui viendra ensuite, en jouant le même rôle que PNG aujourd'hui : le fallback sûr et capable qui fonctionne partout.
 
-Si vous avez des fichiers PNG qui ont besoin d'empreintes plus petites pour le web, [PNG vers WebP](/tools/png-to-webp) les convertit localement dans votre navigateur — pas d'uploads, pas de traitement serveur. Pour des JPEGs qui ont besoin de transparence ou d'animation, [JPG vers WebP](/tools/jpg-to-webp) gère la conversion avec contrôle de qualité. Et quand vous avez besoin du fallback universel, [WebP vers PNG](/tools/webp-to-png) et [WebP vers JPG](/tools/webp-to-jpg) ramènent les fichiers WebP vers des formats qui s'ouvrent dans chaque visionneuse.
+Si vous avez des fichiers PNG qui ont besoin d'empreintes plus petites pour le web, [PNG vers WebP](/tools/png-to-webp) les convertit localement dans votre navigateur, sans upload ni traitement serveur. Pour des JPEGs qui ont besoin de transparence ou d'animation, [JPG vers WebP](/tools/jpg-to-webp) gère la conversion avec contrôle de qualité. Et quand vous avez besoin du fallback universel, [WebP vers PNG](/tools/webp-to-png) et [WebP vers JPG](/tools/webp-to-jpg) ramènent les fichiers WebP vers des formats qui s'ouvrent dans chaque visionneuse.

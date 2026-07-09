@@ -1,4 +1,4 @@
-import { getCloudflareContext } from "@opennextjs/cloudflare"
+import { getBaseUrl } from "@/lib/env"
 
 /**
  * 生成指定路径的 canonical URL（含 locale 前缀）
@@ -8,8 +8,7 @@ export async function getCanonicalUrl(
   pathWithoutLocale: string,
   locale: string
 ): Promise<string> {
-  const { env } = await getCloudflareContext({ async: true })
-  const baseUrl = env.NEXT_PUBLIC_SITE_URL || "http://localhost:3000"
+  const baseUrl = getBaseUrl()
   if (pathWithoutLocale === "/") {
     return `${baseUrl}/${locale}`
   }

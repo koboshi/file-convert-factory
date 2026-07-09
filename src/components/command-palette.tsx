@@ -1,6 +1,6 @@
 "use client"
 
-import { useCallback, useEffect } from "react"
+import { useCallback, useEffect, useRef, useState } from "react"
 import { Command } from "cmdk"
 import { motion, AnimatePresence, type Variants } from "framer-motion"
 import { useTranslations } from "next-intl"
@@ -41,6 +41,18 @@ export default function CommandPalette({
   const tHeader = useTranslations("header")
   const tSidebar = useTranslations("sidebar")
   const router = useRouter()
+  const [search, setSearch] = useState("")
+  const listRef = useRef<HTMLDivElement>(null)
+
+  // 打开面板时清空搜索词并滚动列表到顶部
+  useEffect(() => {
+    if (open) {
+      setSearch("")
+      if (listRef.current) {
+        listRef.current.scrollTop = 0
+      }
+    }
+  }, [open])
 
   const handleSelect = useCallback(
     (value: string) => {
@@ -117,6 +129,13 @@ export default function CommandPalette({
                   />
                 </svg>
                 <Command.Input
+                  value={search}
+                  onValueChange={(value) => {
+                    setSearch(value)
+                    if (listRef.current) {
+                      listRef.current.scrollTop = 0
+                    }
+                  }}
                   placeholder={tHeader("searchPlaceholder")}
                   className="w-full bg-transparent py-3.5 px-3 text-sm text-zinc-200 placeholder:text-zinc-500 outline-none"
                   autoFocus
@@ -126,7 +145,10 @@ export default function CommandPalette({
                 </kbd>
               </div>
 
-              <Command.List className="max-h-[60vh] sm:max-h-[320px] overflow-y-auto py-1">
+              <Command.List
+                ref={listRef}
+                className="max-h-[60vh] sm:max-h-[320px] overflow-y-auto py-1"
+              >
                 <Command.Empty className="px-4 py-8 text-center text-sm text-zinc-400">
                   {tHeader("noResults")}
                 </Command.Empty>

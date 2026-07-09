@@ -1,10 +1,8 @@
 "use client"
 
-import { Link } from "@/i18n/routing"
 import { useTranslations } from "next-intl"
-import { type LucideIcon } from "lucide-react"
-import * as LucideIcons from "lucide-react"
-import { POPULAR_TOOLS, COLOR_MAP } from "@/config/tools"
+import { POPULAR_TOOLS } from "@/config/tools"
+import ToolCard from "@/components/tools/tool-card"
 
 function StarIcon({ className }: { className?: string }) {
   return (
@@ -21,17 +19,8 @@ function StarIcon({ className }: { className?: string }) {
   )
 }
 
-function getLucideIcon(name?: string): LucideIcon | null {
-  if (!name) return null
-  const icon = (
-    LucideIcons as unknown as Record<string, LucideIcon | undefined>
-  )[name]
-  return icon || null
-}
-
 export default function PopularTools() {
   const t = useTranslations("home.popularTools")
-  const tSidebar = useTranslations("sidebar")
   const popularTools = POPULAR_TOOLS
 
   // 没有 popular 工具时不渲染任何内容
@@ -51,42 +40,9 @@ export default function PopularTools() {
 
       {/* 工具卡片网格 */}
       <div className="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-4 xl:grid-cols-5 gap-2 sm:gap-3">
-        {popularTools.map((tool) => {
-          const colors = COLOR_MAP[tool.color]
-          const IconComponent = getLucideIcon(tool.icon)
-
-          return (
-            <div key={tool.id}>
-              <Link
-                href={tool.href}
-                className="group flex flex-col text-left rounded-xl bg-elevated border border-divider hover:bg-hover hover:border-divider-hover p-3.5 pb-4 sm:p-4 sm:pb-5 cursor-pointer relative transition-colors duration-base"
-              >
-                {/* 图标区域 */}
-                <div className="flex items-center gap-2.5 mb-2.5 sm:mb-3 relative">
-                  <div
-                    className={`h-9 w-9 sm:h-10 sm:w-10 rounded-lg ${colors.bg} ${colors.border} flex items-center justify-center ${colors.text} transition-transform duration-base group-hover:scale-110`}
-                  >
-                    {IconComponent && <IconComponent className="h-5 w-5" />}
-                  </div>
-                  {/* 状态圆点 */}
-                  <div
-                    className={`w-2 h-2 rounded-full ${colors.dot} opacity-50 group-hover:opacity-100 transition-opacity duration-base`}
-                  />
-                </div>
-
-                {/* 工具名称 */}
-                <h3 className="text-sm sm:text-base font-semibold text-zinc-100 mb-1 sm:mb-1.5 relative">
-                  {tSidebar.raw(tool.nameKey) || tool.nameKey}
-                </h3>
-
-                {/* 工具描述 */}
-                <p className="text-xs sm:text-xs text-zinc-400 group-hover:text-zinc-300 leading-relaxed relative transition-colors duration-base">
-                  {tSidebar.raw(tool.descKey) || tool.descKey}
-                </p>
-              </Link>
-            </div>
-          )
-        })}
+        {popularTools.map((tool) => (
+          <ToolCard key={tool.id} tool={tool} heading="h3" />
+        ))}
       </div>
     </section>
   )

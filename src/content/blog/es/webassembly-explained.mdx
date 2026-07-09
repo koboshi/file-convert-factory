@@ -1,0 +1,114 @@
+---
+title: "WebAssembly explicado: qué resuelve y dónde falla"
+description: "Un análisis técnico de WebAssembly: qué es, por qué el navegador lo necesitaba, dónde ayuda y dónde no."
+summary: "WebAssembly no reemplaza a JavaScript. Es un formato binario compacto de instrucciones que permite a los navegadores ejecutar código compilado desde C, C++, Rust y otros lenguajes a velocidad cercana a la nativa. Esta publicación explica las limitaciones de las aplicaciones web puras, qué resuelve WebAssembly, sus compensaciones reales, los casos de uso comunes y por qué la conversión de HEIC en el lado del cliente sería imposible sin él."
+date: "2026-06-16"
+category: "deep-dives"
+tags: ["webassembly", "wasm", "performance", "browser", "heic-to", "deep-dives"]
+featured: false
+coverImage: "https://img.file-convert-factory.org/blog/webassembly-explained.jpg"
+author:
+  name: "koboshi"
+  title: "Co-founder"
+  avatar: "/blog/authors/default-avatar.png"
+---
+
+Arrastra una foto HEIC a un conversor del navegador. El archivo no es más que un contenedor: en su interior hay datos de imagen codificados con HEVC —la misma compresión H.265 que se usa en el vídeo 4K—. El navegador no lleva un decodificador HEVC integrado, y escribir uno desde cero en JavaScript sería lento, frágil y enorme. El decodificador que realmente necesitas es libheif, una biblioteca de C++ mantenida por strukturag. WebAssembly es lo que permite ejecutar ese decodificador de C++ dentro de la pestaña del navegador.
+
+Ese ejemplo lo resume todo. WebAssembly no es un lenguaje de programación nuevo ni un sustituto de JavaScript. Es un formato binario portable de instrucciones y un entorno de ejecución aislado que corre dentro del navegador junto a JavaScript.
+
+## Qué es WebAssembly en realidad
+
+WebAssembly (Wasm) es un estándar del W3C. Define un formato binario compacto de instrucciones y una máquina virtual basada en pila. Normalmente no se escribe Wasm a mano; se compila desde C, C++, Rust, Go, Zig, C# o una lista creciente de otros lenguajes. El resultado es un módulo `.wasm` que el navegador descarga, valida y ejecuta dentro de un espacio aislado seguro.
+
+Todos los navegadores principales admiten WebAssembly desde 2017. El formato del módulo está diseñado para ser:
+
+- **Compacto**: binario, así que se analiza más rápido que el código JavaScript equivalente.
+- **Rápido**: compilado de antemano a código máquina por el navegador.
+- **Seguro**: cada módulo recibe una memoria lineal aislada con comprobaciones de límites.
+- **Independiente del lenguaje**: cualquier lenguaje que pueda compilarse al conjunto de instrucciones Wasm puede ejecutarse en la web.
+
+## Los límites de la web tradicional
+
+JavaScript es un buen lenguaje para interfaces de usuario, peticiones de red y código de pegamento. Es dinámicamente tipado, recolectado por basura y compilado JIT. Esas propiedades lo hacen flexible, pero también impredecible para cálculos intensivos.
+
+Una pausa del recolector de basura puede congelar el hilo de la interfaz en mitad de una animación. El calentamiento del JIT significa que el mismo código puede ejecutarse a distintas velocidades en distintos momentos. Para trabajo numérico o a nivel de bits —decodificación de imágenes, codificación de vídeo, criptografía, simulación de física, operaciones grandes con matrices— JavaScript suele ser uno o más órdenes de magnitud más lento que la misma lógica compilada desde C o Rust.
+
+La otra limitación es el encierro en un ecosistema. Décadas de bibliotecas de imagen, audio, vídeo y ciencias están escritas en C y C++. Reescribirlas en JavaScript no es una forma realista de traer esa capacidad a la web.
+
+## Por qué existe WebAssembly
+
+Wasm fue creado para resolver dos problemas a la vez:
+
+1. **Ejecutar código nativo existente en el navegador** sin reescribirlo en JavaScript.
+2. **Dar a las aplicaciones web una capa de ejecución predecible y de alto rendimiento** para tareas para las que JavaScript no fue concebido.
+
+Es explícitamente un complemento de JavaScript, no un sucesor. El DOM, la pila de red y la mayoría de las API siguen siendo responsabilidad de JavaScript. Wasm se encarga del cálculo aislado; JavaScript se encarga de la orquestación.
+
+## Qué resuelve WebAssembly
+
+- **Cargas de trabajo limitadas por la CPU**: decodificación de imágenes, transcodificación de vídeo, ejecución de física, cifrado de datos.
+- **Rendimiento predecible**: sin recolector de basura, sin curva de calentamiento del JIT.
+- **Reutilización de código**: traer bibliotecas probadas como libheif, FFmpeg, SQLite y OpenCV al navegador.
+- **Privacidad**: los datos sensibles pueden procesarse localmente en lugar de subirse a un servidor.
+- **Ejecución sin conexión**: una vez descargado el módulo `.wasm`, se ejecuta sin ida y vuelta por la red.
+
+## Ventajas y desventajas
+
+| Aspecto      | Ventaja                                                                    | Limitación                                                                       |
+| ------------ | -------------------------------------------------------------------------- | -------------------------------------------------------------------------------- |
+| Rendimiento  | Velocidad cercana a la nativa para tareas numéricas y ligadas a la memoria | No es más rápido que el nativo; sigue limitado por el navegador y el dispositivo |
+| Portabilidad | Un módulo se ejecuta en cualquier navegador y sistema operativo            | Requiere un host de JavaScript para el DOM y la mayoría de las API del navegador |
+| Seguridad    | Memoria lineal aislada con comprobaciones de límites                       | Vulnerable a canales laterales tipo Spectre como cualquier código del navegador  |
+| Ecosistema   | Reutiliza bases de código existentes en C/C++/Rust                         | La interoperabilidad con JavaScript añade complejidad y sobrecarga               |
+| Inicio       | El binario se analiza rápidamente                                          | La descarga e instanciación del módulo pueden ser pesadas en la primera carga    |
+
+La conclusión honesta: Wasm hace que el navegador sea capaz de trabajos que antes no podía hacer, pero no elimina las restricciones de ejecutarse en el dispositivo de un usuario.
+
+## Casos de uso comunes
+
+WebAssembly se ha convertido en la respuesta por defecto cuando una aplicación web necesita hacer el trabajo pesado localmente:
+
+- **Edición de imagen y vídeo**: Figma, Photopea y herramientas similares usan Wasm para renderizado y efectos.
+- **Transcodificación de vídeo**: FFmpeg.wasm ejecuta FFmpeg dentro del navegador para convertir formatos.
+- **Reconocimiento óptico de caracteres**: Tesseract.js porta el motor OCR Tesseract a Wasm.
+- **Videojuegos**: Unity, Godot y Unreal Engine pueden exportar a Wasm para juegos basados en navegador.
+- **Análisis de datos**: Pyodide trae Python y paquetes científicos; sql.js ejecuta SQLite en el navegador.
+- **Inferencia de aprendizaje automático**: ONNX Runtime Web usa un backend de Wasm para inferencia en CPU.
+- **Visores de CAD y 3D**: núcleos de geometría compleja que antes solo estaban disponibles en escritorio.
+- **Criptografía**: hash, cifrado y pruebas de conocimiento cero ejecutados del lado del cliente.
+
+## Bibliotecas comunes basadas en WebAssembly
+
+| Biblioteca           | Origen                       | Qué hace                                                                                  |
+| -------------------- | ---------------------------- | ----------------------------------------------------------------------------------------- |
+| **heic-to**          | libheif vía Emscripten       | Decodifica imágenes HEIC/HEIF y las convierte a JPEG, PNG o mapa de bits en el navegador. |
+| **FFmpeg.wasm**      | FFmpeg vía Emscripten        | Transcodificación, remezcla y filtrado de audio/vídeo completamente del lado del cliente. |
+| **Tesseract.js**     | Tesseract OCR vía Emscripten | Reconocer texto a partir de imágenes en el navegador.                                     |
+| **sql.js**           | SQLite vía Emscripten        | Ejecutar un motor completo de SQLite en el navegador usando un archivo en memoria.        |
+| **Pyodide**          | CPython vía Emscripten       | Ejecutar Python y paquetes como NumPy, Pandas y SciPy sin backend.                        |
+| **ONNX Runtime Web** | ONNX Runtime vía Emscripten  | Ejecutar modelos de aprendizaje automático ONNX en CPU (Wasm) o GPU (WebGL/WebGPU).       |
+
+Todas estas bibliotecas siguen el mismo patrón: toman un proyecto nativo consolidado, lo compilan a Wasm y lo envuelven con una API de JavaScript. Esa es, en la práctica, la utilidad de WebAssembly.
+
+## Por qué la conversión online de HEIC a JPG/PNG/WebP necesita WebAssembly
+
+HEIC es un contenedor, no un códec. Los datos de imagen reales están codificados con HEVC, que es computacionalmente costoso y gravado por patentes. Ningún navegador incluye un decodificador HEVC nativo que las páginas web puedan usar. La conversión en servidor es la alternativa obvia, pero requiere subir las fotos del usuario.
+
+La alternativa es empaquetar libheif —el mismo decodificador que usan las herramientas de escritorio— compilado a WebAssembly. Cuando usas nuestro [conversor de HEIC a JPG](/tools/heic-to-jpg), la decodificación ocurre en tu navegador:
+
+1. El archivo se valida leyendo la firma de la caja `ftyp`.
+2. El módulo Wasm de libheif decodifica el flujo de bits HEVC localmente.
+3. El mapa de bits decodificado se escribe en un lienzo y se exporta como JPEG.
+
+El mismo módulo permite [HEIC a PNG](/tools/heic-to-png) para salida sin pérdidas con transparencia y [HEIC a WebP](/tools/heic-to-webp) para tamaños optimizados para la web. Sin subida, sin procesamiento en servidor y sin que un tercero vea la imagen.
+
+Ese flujo de trabajo solo funciona porque WebAssembly puede ejecutar un decodificador de imágenes real. JavaScript solo no puede analizar HEVC en un tiempo razonable; una subida al servidor rompería la promesa de privacidad. Wasm es el eslabón que hace viable ese proceso.
+
+## El futuro de WebAssembly
+
+Wasm va más allá del navegador. La Interfaz de Sistema de WebAssembly (WASI) define una interfaz de sistema portable que permite a los módulos Wasm ejecutarse en servidores, workers de edge y dispositivos IoT. Runtimes como Wasmtime, Wasmer y WasmEdge ya se despliegan en producción fuera del navegador.
+
+La propuesta del Modelo de Componentes permitirá que los módulos Wasm expongan interfaces tipadas y se compongan como bibliotecas, facilitando conectar un módulo de Rust con un host de Python o un servicio de Go. WebAssembly GC añade un mejor soporte para lenguajes gestionados como Java y Kotlin. Nada de esto trata de reemplazar a JavaScript en el navegador: se trata de hacer de Wasm un objetivo de ejecución universal y ligero.
+
+En el navegador ocurre lo mismo: más funcionalidades nativas se trasladan al cliente, hay más herramientas que preservan la privacidad y más bibliotecas que antes eran exclusivas de escritorio ahora se ejecutan en una pestaña. WebAssembly no es una característica llamativa que los usuarios noten a simple vista, pero cada vez más es lo que permite que cargas exigentes se ejecuten en la web.

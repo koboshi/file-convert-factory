@@ -1,0 +1,15 @@
+diff --git a/node_modules/color-string/package.json b/node_modules/color-string/package.json
+index a24cca8..4b1f41d 100644
+--- a/node_modules/color-string/package.json
++++ b/node_modules/color-string/package.json
+@@ -11,7 +11,9 @@
+   ],
+   "repository": "Qix-/color-string",
+   "type": "module",
+-  "exports": "./index.js",
++  "exports": {
++    ".": "./index.js"
++  },
+   "types": "./index.d.ts",
+   "engines": {
+     "node": ">=18"

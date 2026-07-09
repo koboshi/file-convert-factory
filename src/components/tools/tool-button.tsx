@@ -19,6 +19,20 @@ interface ToolButtonProps extends Omit<ButtonProps, "variant" | "className"> {
     | "rose"
     | "violet"
     | "orange"
+    | "teal"
+    | "fuchsia"
+    | "indigo"
+    | "lime"
+    | "sky"
+    | "red"
+    | "yellow"
+    | "purple"
+    | "pink"
+    | "coral"
+    | "mint"
+    | "lavender"
+    | "ocean"
+    | "plum"
   className?: string
 }
 
@@ -50,6 +64,20 @@ const accentPrimaryMap = {
   rose: "bg-rose-400 hover:bg-rose-300",
   violet: "bg-violet-400 hover:bg-violet-300",
   orange: "bg-orange-400 hover:bg-orange-300",
+  teal: "bg-teal-400 hover:bg-teal-300",
+  fuchsia: "bg-fuchsia-400 hover:bg-fuchsia-300",
+  indigo: "bg-indigo-400 hover:bg-indigo-300",
+  lime: "bg-lime-400 hover:bg-lime-300",
+  sky: "bg-sky-400 hover:bg-sky-300",
+  red: "bg-red-400 hover:bg-red-300",
+  yellow: "bg-yellow-400 hover:bg-yellow-300",
+  purple: "bg-purple-400 hover:bg-purple-300",
+  pink: "bg-pink-400 hover:bg-pink-300",
+  coral: "bg-coral-400 hover:bg-coral-300",
+  mint: "bg-mint-400 hover:bg-mint-300",
+  lavender: "bg-lavender-400 hover:bg-lavender-300",
+  ocean: "bg-ocean-400 hover:bg-ocean-300",
+  plum: "bg-plum-400 hover:bg-plum-300",
 }
 
 function getVariantStyle(

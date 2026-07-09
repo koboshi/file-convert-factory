@@ -10,10 +10,11 @@ import {
   CheckCircle2,
   ArrowRight,
   FileImage,
+  FileText,
 } from "lucide-react"
 
-type SourceFormat = "heic" | "jpg"
-type TargetFormat = "jpg" | "png" | "webp" | "ico"
+type SourceFormat = "heic" | "jpg" | "webp" | "png" | "bmp" | "pdf" | "markdown"
+type TargetFormat = "jpg" | "png" | "webp" | "ico" | "pdf" | "markdown"
 type DemoPhase =
   | "idle"
   | "dropping"
@@ -108,6 +109,236 @@ const FORMAT_STYLES: Record<string, FormatConfig> = {
     rgb: "167 139 250",
     shadow: "rgba(139_92_246_0.06)",
   },
+  "webp-png": {
+    label: "PNG",
+    ext: "png",
+    dot: "bg-teal-400",
+    bg10: "bg-teal-500/10",
+    bg5: "bg-teal-500/5",
+    border40: "border-teal-500/40",
+    text400: "text-teal-400",
+    text300: "text-teal-300",
+    rgb: "45 212 191",
+    shadow: "rgba(20_184_166_0.06)",
+  },
+  "webp-jpg": {
+    label: "JPG",
+    ext: "jpg",
+    dot: "bg-fuchsia-400",
+    bg10: "bg-fuchsia-500/10",
+    bg5: "bg-fuchsia-500/5",
+    border40: "border-fuchsia-500/40",
+    text400: "text-fuchsia-400",
+    text300: "text-fuchsia-300",
+    rgb: "232 121 249",
+    shadow: "rgba(217_70_239_0.06)",
+  },
+  "webp-ico": {
+    label: "ICO",
+    ext: "ico",
+    dot: "bg-indigo-400",
+    bg10: "bg-indigo-500/10",
+    bg5: "bg-indigo-500/5",
+    border40: "border-indigo-500/40",
+    text400: "text-indigo-400",
+    text300: "text-indigo-300",
+    rgb: "129 140 248",
+    shadow: "rgba(99_102_241_0.06)",
+  },
+  "png-jpg": {
+    label: "JPG",
+    ext: "jpg",
+    dot: "bg-orange-400",
+    bg10: "bg-orange-500/10",
+    bg5: "bg-orange-500/5",
+    border40: "border-orange-500/40",
+    text400: "text-orange-400",
+    text300: "text-orange-300",
+    rgb: "251 146 60",
+    shadow: "rgba(249_115_22_0.06)",
+  },
+  "png-webp": {
+    label: "WebP",
+    ext: "webp",
+    dot: "bg-lime-400",
+    bg10: "bg-lime-500/10",
+    bg5: "bg-lime-500/5",
+    border40: "border-lime-500/40",
+    text400: "text-lime-400",
+    text300: "text-lime-300",
+    rgb: "163 230 53",
+    shadow: "rgba(132_204_22_0.06)",
+  },
+  "png-ico": {
+    label: "ICO",
+    ext: "ico",
+    dot: "bg-sky-400",
+    bg10: "bg-sky-500/10",
+    bg5: "bg-sky-500/5",
+    border40: "border-sky-500/40",
+    text400: "text-sky-400",
+    text300: "text-sky-300",
+    rgb: "56 189 248",
+    shadow: "rgba(14_165_233_0.06)",
+  },
+  "bmp-jpg": {
+    label: "JPG",
+    ext: "jpg",
+    dot: "bg-red-400",
+    bg10: "bg-red-500/10",
+    bg5: "bg-red-500/5",
+    border40: "border-red-500/40",
+    text400: "text-red-400",
+    text300: "text-red-300",
+    rgb: "248 113 113",
+    shadow: "rgba(239_68_68_0.06)",
+  },
+  "bmp-png": {
+    label: "PNG",
+    ext: "png",
+    dot: "bg-yellow-400",
+    bg10: "bg-yellow-500/10",
+    bg5: "bg-yellow-500/5",
+    border40: "border-yellow-500/40",
+    text400: "text-yellow-400",
+    text300: "text-yellow-300",
+    rgb: "250 204 21",
+    shadow: "rgba(234_179_8_0.06)",
+  },
+  "bmp-webp": {
+    label: "WebP",
+    ext: "webp",
+    dot: "bg-purple-400",
+    bg10: "bg-purple-500/10",
+    bg5: "bg-purple-500/5",
+    border40: "border-purple-500/40",
+    text400: "text-purple-400",
+    text300: "text-purple-300",
+    rgb: "192 132 252",
+    shadow: "rgba(168_85_247_0.06)",
+  },
+  "bmp-ico": {
+    label: "ICO",
+    ext: "ico",
+    dot: "bg-pink-400",
+    bg10: "bg-pink-500/10",
+    bg5: "bg-pink-500/5",
+    border40: "border-pink-500/40",
+    text400: "text-pink-400",
+    text300: "text-pink-300",
+    rgb: "244 114 182",
+    shadow: "rgba(236_72_153_0.06)",
+  },
+  "pdf-jpg": {
+    label: "JPG",
+    ext: "jpg",
+    dot: "bg-coral-400",
+    bg10: "bg-coral-500/10",
+    bg5: "bg-coral-500/5",
+    border40: "border-coral-500/40",
+    text400: "text-coral-400",
+    text300: "text-coral-300",
+    rgb: "251 138 128",
+    shadow: "rgba(249_112_102_0.06)",
+  },
+  "pdf-png": {
+    label: "PNG",
+    ext: "png",
+    dot: "bg-mint-400",
+    bg10: "bg-mint-500/10",
+    bg5: "bg-mint-500/5",
+    border40: "border-mint-500/40",
+    text400: "text-mint-400",
+    text300: "text-mint-300",
+    rgb: "74 222 128",
+    shadow: "rgba(34_197_94_0.06)",
+  },
+  "pdf-webp": {
+    label: "WebP",
+    ext: "webp",
+    dot: "bg-lavender-400",
+    bg10: "bg-lavender-500/10",
+    bg5: "bg-lavender-500/5",
+    border40: "border-lavender-500/40",
+    text400: "text-lavender-400",
+    text300: "text-lavender-300",
+    rgb: "192 132 252",
+    shadow: "rgba(168_85_247_0.06)",
+  },
+  "pdf-markdown": {
+    label: "MD",
+    ext: "md",
+    dot: "bg-ocean-400",
+    bg10: "bg-ocean-500/10",
+    bg5: "bg-ocean-500/5",
+    border40: "border-ocean-500/40",
+    text400: "text-ocean-400",
+    text300: "text-ocean-300",
+    rgb: "56 189 248",
+    shadow: "rgba(14_165_233_0.06)",
+  },
+  "markdown-pdf": {
+    label: "PDF",
+    ext: "pdf",
+    dot: "bg-plum-400",
+    bg10: "bg-plum-500/10",
+    bg5: "bg-plum-500/5",
+    border40: "border-plum-500/40",
+    text400: "text-plum-400",
+    text300: "text-plum-300",
+    rgb: "217 70 239",
+    shadow: "rgba(217_70_239_0.06)",
+  },
+}
+
+const SOURCE_TYPE: Record<SourceFormat, "image" | "document"> = {
+  heic: "image",
+  jpg: "image",
+  webp: "image",
+  png: "image",
+  bmp: "image",
+  pdf: "document",
+  markdown: "document",
+}
+
+const SOURCE_EXT: Record<SourceFormat, string> = {
+  heic: "heic",
+  jpg: "jpg",
+  webp: "webp",
+  png: "png",
+  bmp: "bmp",
+  pdf: "pdf",
+  markdown: "md",
+}
+
+const DEMO_FILE_NAME: Record<SourceFormat, string> = {
+  heic: "IMG_4521",
+  jpg: "IMG_4521",
+  webp: "IMG_4521",
+  png: "IMG_4521",
+  bmp: "IMG_4521",
+  pdf: "document",
+  markdown: "README",
+}
+
+const DEMO_FILE_SIZE: Record<SourceFormat, string> = {
+  heic: "2.4 MB",
+  jpg: "2.4 MB",
+  webp: "2.4 MB",
+  png: "2.4 MB",
+  bmp: "2.4 MB",
+  pdf: "1.8 MB",
+  markdown: "12 KB",
+}
+
+const SOURCE_LABEL: Record<SourceFormat, string> = {
+  heic: "HEIC",
+  jpg: "JPG",
+  webp: "WebP",
+  png: "PNG",
+  bmp: "BMP",
+  pdf: "PDF",
+  markdown: "MD",
 }
 
 const PHASE_DURATION: Record<DemoPhase, number> = {
@@ -139,6 +370,11 @@ export default function HeroDemo({
   const [key, setKey] = useState(0)
   const timerRef = useRef<NodeJS.Timeout | null>(null)
   const style = FORMAT_STYLES[`${sourceFormat}-${targetFormat}`]
+  const sourceType = SOURCE_TYPE[sourceFormat]
+  const sourceExt = SOURCE_EXT[sourceFormat]
+  const demoFileName = DEMO_FILE_NAME[sourceFormat]
+  const demoFileSize = DEMO_FILE_SIZE[sourceFormat]
+  const sourceLabel = SOURCE_LABEL[sourceFormat]
 
   const advancePhase = useCallback(() => {
     setPhase((prev) => {
@@ -188,7 +424,7 @@ export default function HeroDemo({
           <span className="w-2.5 h-2.5 rounded-full bg-emerald-500/80" />
         </div>
         <span className="text-2xs text-zinc-500 font-mono ml-2">
-          {sourceFormat.toUpperCase()} → {style.label}
+          {sourceLabel} → {style.label}
         </span>
       </div>
 
@@ -227,7 +463,7 @@ export default function HeroDemo({
                     <Upload className={`w-5 h-5 ${style.text400}`} />
                   </div>
                   <p className="text-sm font-medium text-zinc-300">
-                    Drop your {sourceFormat.toUpperCase()} files here
+                    Drop your {sourceLabel} files here
                   </p>
                 </motion.div>
               ) : (
@@ -242,7 +478,7 @@ export default function HeroDemo({
                     <Upload className="w-5 h-5 text-zinc-400" />
                   </div>
                   <p className="text-sm font-medium text-zinc-300">
-                    Drop {sourceFormat.toUpperCase()} files here
+                    Drop {sourceLabel} files here
                   </p>
                   <p className="text-xs text-zinc-500 mt-1">
                     or click to browse
@@ -274,7 +510,11 @@ export default function HeroDemo({
                   className="absolute top-4 left-1/2 -translate-x-1/2 pointer-events-none"
                 >
                   <div className="w-10 h-10 rounded-lg bg-zinc-800 border border-zinc-700 flex items-center justify-center shadow-lg">
-                    <FileImage className="w-5 h-5 text-zinc-300" />
+                    {sourceType === "document" ? (
+                      <FileText className="w-5 h-5 text-zinc-300" />
+                    ) : (
+                      <FileImage className="w-5 h-5 text-zinc-300" />
+                    )}
                   </div>
                 </motion.div>
               )}
@@ -332,7 +572,11 @@ export default function HeroDemo({
                       animate={{ opacity: 1 }}
                       className="w-full h-full flex items-center justify-center"
                     >
-                      <Image className="w-5 h-5 text-zinc-400" />
+                      {sourceType === "document" ? (
+                        <FileText className="w-5 h-5 text-zinc-400" />
+                      ) : (
+                        <Image className="w-5 h-5 text-zinc-400" />
+                      )}
                     </motion.div>
                   )}
                 </AnimatePresence>
@@ -348,7 +592,7 @@ export default function HeroDemo({
                       animate={{ opacity: 1 }}
                       className="text-sm text-zinc-200 truncate font-medium"
                     >
-                      IMG_4521.{style.ext}
+                      {demoFileName}.{style.ext}
                     </motion.p>
                   ) : (
                     <motion.p
@@ -357,12 +601,12 @@ export default function HeroDemo({
                       animate={{ opacity: 1 }}
                       className="text-sm text-zinc-200 truncate font-medium"
                     >
-                      IMG_4521.heic
+                      {demoFileName}.{sourceExt}
                     </motion.p>
                   )}
                 </AnimatePresence>
                 <div className="flex items-center gap-2 mt-1">
-                  <span className="text-xs text-zinc-500">2.4 MB</span>
+                  <span className="text-xs text-zinc-500">{demoFileSize}</span>
                   <AnimatePresence mode="wait">
                     {phase === "fileAdded" && (
                       <motion.span
@@ -463,7 +707,7 @@ export default function HeroDemo({
             >
               <div className="flex items-center justify-between text-xs">
                 <span className="text-zinc-500">
-                  Converting {sourceFormat.toUpperCase()} to {style.label}...
+                  Converting {sourceLabel} to {style.label}...
                 </span>
                 <span className={`${style.text400} font-mono`}>87%</span>
               </div>
